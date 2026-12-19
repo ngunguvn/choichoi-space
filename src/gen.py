@@ -28,6 +28,12 @@ def find(prefix, bbox_y=None):
     if bbox_y is not None: c = [t for t in c if t['bbox'][1] == bbox_y]
     assert c, prefix
     return c[0]
+# Ngu 19/12 23:42: đổi chỗ hai thẻ "cùng viết" và "cùng đọc" (mỗi buổi giữ nguyên chữ, ngày và nút của nó)
+def _swap(a, b):
+    a['runs'], b['runs'] = b['runs'], a['runs']
+    a['name'], b['name'] = b['name'], a['name']
+_swap(find('cùng viết'), find('cùng đọc'))
+_swap(find('và trò chuyện về những điều'), find('và trò chuyện về những cuốn'))
 W = {'CascadiaCode-Light': (300, 0), 'CascadiaCode-Regular': (400, 0), 'CascadiaCode-SemiBold': (600, 0),
      'CascadiaCode-Italic': (400, 1), 'CascadiaCode-LightItalic': (300, 1), 'SquarePeg-Regular': (400, 0)}
 def runs_html(t):
@@ -99,8 +105,8 @@ S.append(f'''<section id="trien-lam" class="cv expo" style="--h:2490">
 </section>''')
 
 top = 7650
-cards = [('viet', 'cùng viết', 'và trò chuyện về những điều', 'blob1', (487, 10906, 1035, 11097)),
-         ('doc', 'cùng đọc', 'và trò chuyện về những cuốn', 'blob2', (1770, 11006, 2319, 11198)),
+cards = [('doc', 'cùng đọc', 'và trò chuyện về những cuốn', 'blob1', (487, 10906, 1035, 11097)),
+         ('viet', 'cùng viết', 'và trò chuyện về những điều', 'blob2', (1770, 11006, 2319, 11198)),
          ('ve', 'cùng vẽ', 'và trò chuyện về những bức', 'blob3', (3027, 10780, 3576, 10972))]
 ch = ''.join(f'''<article class="card" id="c-{a}">
 {img(blob, top, '', 'blob')}
