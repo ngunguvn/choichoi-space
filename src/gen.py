@@ -58,6 +58,12 @@ def img(src, top, alt='', cls='', eager=False):
 def pillbox(bb, top):
     x0, y0, x1, y1 = bb
     return pos(x0, y0, x1-x0, top, f';--h:{y1-y0}')
+def stack(x, y, w, inner, top, cls=''):
+    # chữ và nút đi liền nhau, khoảng cách cố định (Ngu 19/12)
+    return f'<div class="stk{(" " + cls) if cls else ""}" {pos(x, y, w, top)}>\n{inner}\n</div>'
+def tbox(prefix):
+    t = find(prefix)
+    return t['x'], t['y'], t['w']
 def btn(act, bb, top):
     return f'<button type="button" class="pill reg" data-act="{act}" {pillbox(bb, top)}>Đăng ký</button>'
 
@@ -81,10 +87,7 @@ S.append(f'''<header id="top" class="cv hero" style="--h:3100">
 top = 3100
 S.append(f'''<section id="gioi-thieu" class="cv intro" style="--h:2060">
 {text('Người bình thường thường', 'body para', top)}
-<div class="artists">
-{text('Nhóm hoạ sĩ', 'body small', top).replace('<br>', ' <br>')}
-{text('Hải Dương', 'art', top)}
-</div>
+{stack(2919, 3100 + 59, 888, text('Nhóm hoạ sĩ', 'body small', top).replace('<br>', ' <br>') + chr(10) + text('Hải Dương', 'art', top), top, 'artists al')}
 </section>''')
 
 top = 5160
@@ -92,8 +95,7 @@ S.append(f'''<section id="trien-lam" class="cv expo" style="--h:2490">
 {img('supplies', top, 'Bút chì màu và hộp màu nước', 'deco')}
 {text('TRIỂN LÃM TRANH', 'label', top, 'p')}
 {text('người bình thường', 'script', top, 'h2')}
-{text('Giờ mở cửa', 'body info', top)}
-<span class="pill free" {pillbox(B['pill'], top)}>Vào cửa miễn phí</span>
+{stack(*tbox('Giờ mở cửa'), text('Giờ mở cửa', 'body info', top) + chr(10) + f'<span class="pill free" {pillbox(B["pill"], top)}>Vào cửa miễn phí</span>', top)}
 </section>''')
 
 top = 7650
@@ -103,8 +105,7 @@ cards = [('viet', 'cùng viết', 'và trò chuyện về những điều', 'blo
 ch = ''.join(f'''<article class="card" id="c-{a}">
 {img(blob, top, '', 'blob')}
 {text(tt, 'script sub', top, 'h3')}
-{text(body, 'body ctxt', top)}
-{btn(a, pb, top)}
+{stack(*tbox(body), text(body, 'body ctxt', top) + chr(10) + btn(a, pb, top), top)}
 </article>''' for a, tt, body, blob, pb in cards)
 S.append(f'''<section id="gap-go" class="cv gather" style="--h:3750">
 {text('CHUỖI GẶP GỠ', 'label', top, 'p')}
@@ -124,8 +125,7 @@ S.append(f'''<section id="xem-phim" class="cv film" style="--h:4000">
 <div class="fbody">
 {img('poster', top, 'Poster phim All of a Sudden của Ryusuke Hamaguchi', 'poster')}
 <div class="fcol">
-{text('Ở ngoại ô Paris', 'body ftxt', top)}
-{btn('film', (2132, 14427, 2681, 14619), top)}
+{stack(*tbox('Ở ngoại ô Paris'), text('Ở ngoại ô Paris', 'body ftxt', top) + chr(10) + btn('film', (2132, 14427, 2681, 14619), top), top, 'al')}
 </div>
 </div>
 </section>''')
@@ -134,11 +134,10 @@ top = 15400
 S.append(f'''<footer id="ve-choi-choi" class="cv about" style="--h:1680">
 {text('VỀ', 'label', top, 'p')}
 {img('logo2c', top, 'Chơi Chơi', 'logo2')}
-{text('Chơi Chơi là một', 'body abt', top)}
-<div class="lienhe">
+{stack(*tbox('Chơi Chơi là một'), text('Chơi Chơi là một', 'body abt', top) + chr(10) + '''<div class="lienhe">
 <a class="pill lh" href="mailto:choichoi.space@gmail.com" style="--x:1521;--y:1216;--w:549;--h:192" aria-label="Gửi email cho Chơi Chơi: choichoi.space@gmail.com">Email</a>
 <a class="pill lh fb" href="https://www.facebook.com/choichoispace/" target="_blank" rel="noopener" style="--x:2150;--y:1216;--w:549;--h:192" aria-label="Facebook của Chơi Chơi (mở thẻ mới)">Facebook</a>
-</div>
+</div>''', top)}
 </footer>''')
 body = '\n'.join(S)
 tpl = open(os.path.join(HERE, 'template.html')).read()

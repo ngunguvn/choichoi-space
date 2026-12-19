@@ -30,7 +30,14 @@ a{color:inherit}
 #bg{position:fixed;inset:0;z-index:-1;background:#0b3b5e url(i/bgfix.jpg) center/cover no-repeat}
 .stage{container-type:inline-size;max-width:1800px;margin:0 auto}
 .cv{--u:calc(100cqw / 4080);position:relative;height:calc(var(--h) * var(--u))}
-.hcanvas,.nav,.artists,.lead,.cards,.card,.fbody,.fcol,.lienhe{display:contents}
+.hcanvas,.nav,.lead,.cards,.card,.fbody,.fcol{display:contents}
+.stk{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u));display:flex;flex-direction:column;align-items:center}
+.stk.al{align-items:flex-start}
+.stk>.t,.stk>.pill{position:relative;left:auto;top:auto;flex:none}
+.stk>.pill,.stk>.lienhe{margin-top:calc(110 * var(--u))}
+.stk>.art{margin-top:calc(60 * var(--u))}
+.lienhe{display:flex;gap:calc(80 * var(--u))}
+.lienhe>.pill{position:relative;left:auto;top:auto}
 .im,.t,.pill{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u));margin:0}
 .im{height:auto;display:block}
 .logo img{display:block;width:100%;height:auto}
@@ -59,6 +66,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:760px){
  .cv{height:auto;padding:44px 20px}
  .cv .t,.cv .pill,.cv .im{position:static;width:auto;transform:none}
+ .cv .stk{position:static;width:auto;display:contents}
+ .cv .stk.artists{display:block}
+ .cv .card .stk>*{position:relative;z-index:1;left:auto;top:auto}
  .hero{padding:0}
  .hcanvas{margin-top:86px}
  .cv .hcanvas .logo{top:-72px;left:50%;width:120px;transform:translateX(-50%)}
@@ -172,7 +182,7 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
 </header>
 <section id="gioi-thieu" class="cv intro" style="--h:2060">
 <div class="t body para a-left" style="--x:432;--y:59;--w:2277;--fs:75.0"><span class="l"><i class="ind"></i>Người bình thường thường không sống được bằng nghề vẽ tranh, nhưng vẽ tranh là để </span><span class="l it">được sống</span><span class="l">. <br><br><i class="ind"></i>Sống thôi mà, sao phải vẽ? – có lẽ bạn sẽ hỏi. Nhưng nếu thay “vẽ” bằng bất kỳ hành vi nào khác, chẳng phải cũng như rứa cả sao? Sống thôi mà, sao phải bận rộn thế? Sống thôi mà, sao phải yêu ghét sân si? Sống thôi mà, sao phải hỏi lằm hỏi lốn? <br><br><i class="ind"></i>Những tác phẩm trong triển lãm này không nhất thiết là câu trả lời, cũng chẳng gắng đặt vấn đề gì lớn lao ghê gớm. Chúng hết sức bình thường, y như những người vẽ chúng. Chúng vốn là một phần đời sống của họ. Tranh treo lên rồi, ai đồng thanh thì tương ứng, ai đồng khí thì tương cầu, ai nghĩ rằng mấy thứ này AI cũng vẽ được thì… thôi?<br><br><i class="ind"></i>Cùng diễn ra trong tuần triển lãm là vài sự kiện nhỏ nhắn để người bình thường gặp gỡ, trò chuyện, tiếp ứng nhau, để thấy vẻ đẹp kỳ lạ phi thường trong mỗi người đều có thể chạm đến, và điều đó, xét cho cùng, cũng bình thường.</span></div>
-<div class="artists">
+<div class="stk artists al" style="--x:2919;--y:59;--w:888">
 <div class="t body small a-left" style="--x:2919;--y:170;--w:701;--fs:83.3"><span class="l it">Nhóm hoạ sĩ <br>tham gia <br>triển lãm:</span></div>
 <div class="t art a-left" style="--x:2920;--y:568;--w:888;--fs:91.7">Hải Dương<br>Nha Đam<br>Daila Vân<br>Khánh Linh <br>Trang Nguyễn<br>Xanh Biếc<br>Thuỳ Dương<br>Nam Phương<br>Phương Thảo<br>Hồ An <br>Bút Chì</div>
 </div>
@@ -181,8 +191,10 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
 <img class="im deco" src="i/supplies.webp" alt="Bút chì màu và hộp màu nước" style="--x:1754;--y:37;--w:837" width="837" height="465" loading="lazy" decoding="async">
 <p class="t label a-center" style="--x:1370;--y:584;--w:1236;--fs:107.7">TRIỂN LÃM TRANH</p>
 <h2 class="t script a-center" style="--x:777;--y:751;--w:2513;--fs:496.3;--r:-1.14deg">người bình thường</h2>
+<div class="stk" style="--x:1330;--y:1210;--w:1416">
 <div class="t body info a-center" style="--x:1330;--y:1210;--w:1416;--fs:75.0"><span class="l">Giờ mở cửa<br></span><span class="b">10:00 - 17:00<br></span><br><span class="l">Thời gian<br></span><span class="b">26/12/2026 - 3/1/2027<br></span><br><span class="l">Địa điểm:<br></span><span class="b">TIPSY ART<br>Lầu 2, Số 6B Nguyễn Cảnh Chân,<br>P. Cầu Ông Lãnh, Tp. HCM</span></div>
 <span class="pill free" style="--x:1544;--y:2231;--w:963;--h:190">Vào cửa miễn phí</span>
+</div>
 </section>
 <section id="gap-go" class="cv gather" style="--h:3750">
 <p class="t label a-center" style="--x:1358;--y:186;--w:1236;--fs:107.7">CHUỖI GẶP GỠ</p>
@@ -194,18 +206,24 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
 <div class="cards"><article class="card" id="c-viet">
 <img class="im blob" src="i/blob1.webp" alt="" style="--x:128;--y:1095;--w:1346" width="1346" height="2494" loading="lazy" decoding="async">
 <h3 class="t script sub a-center" style="--x:213;--y:1268;--w:1178;--fs:496.3;--r:-1.14deg">cùng viết</h3>
+<div class="stk" style="--x:314;--y:1794;--w:865">
 <div class="t body ctxt a-center" style="--x:314;--y:1794;--w:865;--fs:75.0"><span class="it">và trò chuyện về những điều mình đang viết.<br></span><span class="l"><br>Thời gian<br></span><span class="b">14:00 - 16:00 <br>26/12/2026<br></span><br><span class="l">Số lượng tối đa<br></span><span class="b">20 chỗ<br><br></span><span class="l">Phí tham gia<br></span><span class="b">100K<br>(bao gồm <br>01 đồ uống)</span></div>
 <button type="button" class="pill reg" data-act="viet" style="--x:487;--y:3256;--w:548;--h:191">Đăng ký</button>
+</div>
 </article><article class="card" id="c-doc">
 <img class="im blob" src="i/blob2.webp" alt="" style="--x:1417;--y:1179;--w:1396" width="1396" height="2520" loading="lazy" decoding="async">
 <h3 class="t script sub a-center" style="--x:1454;--y:1381;--w:1178;--fs:496.3;--r:-1.14deg">cùng đọc</h3>
+<div class="stk" style="--x:1619;--y:1927;--w:807">
 <div class="t body ctxt a-center" style="--x:1619;--y:1927;--w:807;--fs:75.0"><span class="it">và trò chuyện về những cuốn sách mình đang đọc.<br></span><span class="l"><br>Thời gian<br></span><span class="b">14:00 - 16:00 <br>27/12/2026<br></span><br><span class="l">Số lượng tối đa<br></span><span class="b">20 chỗ<br><br></span><span class="l">Phí tham gia<br></span><span class="b">100K<br>(bao gồm <br>01 đồ uống)</span></div>
 <button type="button" class="pill reg" data-act="doc" style="--x:1770;--y:3356;--w:549;--h:192">Đăng ký</button>
+</div>
 </article><article class="card" id="c-ve">
 <img class="im blob" src="i/blob3.webp" alt="" style="--x:2758;--y:977;--w:1213" width="1213" height="2543" loading="lazy" decoding="async">
 <h3 class="t script sub a-center" style="--x:2707;--y:1112;--w:1178;--fs:496.3;--r:-1.14deg">cùng vẽ</h3>
+<div class="stk" style="--x:2897;--y:1666;--w:880">
 <div class="t body ctxt a-center" style="--x:2897;--y:1666;--w:880;--fs:75.0"><span class="it">và trò chuyện về những bức tranh mình đang vẽ.<br></span><span class="l"><br>Thời gian<br></span><span class="b">14:00 - 16:00 <br>26/12/2026<br></span><br><span class="l">Số lượng tối đa<br></span><span class="b">20 chỗ<br><br></span><span class="l">Phí tham gia<br></span><span class="b">100K<br>(bao gồm <br>01 đồ uống)</span></div>
 <button type="button" class="pill reg" data-act="ve" style="--x:3027;--y:3130;--w:549;--h:192">Đăng ký</button>
+</div>
 </article></div>
 </section>
 <section id="xem-phim" class="cv film" style="--h:4000">
@@ -215,18 +233,22 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
 <div class="fbody">
 <img class="im poster" src="i/poster.webp" alt="Poster phim All of a Sudden của Ryusuke Hamaguchi" style="--x:332;--y:1052;--w:1689" width="1689" height="2502" loading="lazy" decoding="async">
 <div class="fcol">
+<div class="stk al" style="--x:2142;--y:1055;--w:1733">
 <div class="t body ftxt a-left" style="--x:2142;--y:1055;--w:1733;--fs:75.0"><span class="l it">Ở ngoại ô Paris, Marie-Lou (Virginie Efira) điều hành viện dưỡng lão &quot;Khu Vườn Tự Do&quot;. Cô đang cố đưa vào một cách chăm sóc mới, lấy việc lắng nghe và giữ phẩm giá cho người già làm gốc, dù chính nhân viên của cô phản đối. Rồi cô tình cờ gặp Mari (Tao Okamoto), một đạo diễn sân khấu người Nhật đang mang bệnh nan y. Từ đó hai người phụ nữ thành bạn thân. Họ nói chuyện với nhau bằng tiếng Pháp, tiếng Nhật và cả những khoảng lặng, về sự sống, cái chết và cách con người chăm sóc nhau.</span><span class="l"> <br><br>Đây là phim đầu tiên Ryusuke Hamaguchi làm ngoài Nhật Bản. Phim giúp Efira và Okamoto cùng nhận giải Nữ diễn viên xuất sắc tại Cannes 2026, và được Nhật Bản chọn gửi đi tranh giải Oscar.<br><br>Phim dài 196 phút. Trò chuyện 45 phút.<br>Host bởi đạo diễn Sĩ Đăng.<br><br>Đây là buổi chiếu phim không thu phí, chỉ dành cho mục đích thưởng thức và nghiên cứu. <br><br>Thời gian: Từ 18:15 - 22:30<br>Ngày: 2/1/2027<br><br>Số chỗ ngồi tối đa: 35 chỗ</span></div>
 <button type="button" class="pill reg" data-act="film" style="--x:2132;--y:3027;--w:549;--h:192">Đăng ký</button>
+</div>
 </div>
 </div>
 </section>
 <footer id="ve-choi-choi" class="cv about" style="--h:1680">
 <p class="t label a-center" style="--x:1889;--y:122;--w:358;--fs:107.7">VỀ</p>
 <img class="im logo2" src="i/logo2c.webp" alt="Chơi Chơi" style="--x:1688;--y:248;--w:823" width="823" height="365" loading="lazy" decoding="async">
+<div class="stk" style="--x:1031;--y:716;--w:2151">
 <div class="t body abt a-center" style="--x:1031;--y:716;--w:2151;--fs:75.0">Chơi Chơi là một không gian sáng tạo tại Sài Gòn, Việt Nam. Là phiên bản mới nhất của Toa Tàu (2014-2018) và Chơi Studio (2019-2026), Chơi Chơi mở các lớp học nghệ thuật, khởi xướng các hoạt động cộng đồng, và cung cấp các sản phẩm/tác phẩm như sách, tranh, workshop, show diễn...vv...</div>
 <div class="lienhe">
 <a class="pill lh" href="mailto:choichoi.space@gmail.com" style="--x:1521;--y:1216;--w:549;--h:192" aria-label="Gửi email cho Chơi Chơi: choichoi.space@gmail.com">Email</a>
 <a class="pill lh fb" href="https://www.facebook.com/choichoispace/" target="_blank" rel="noopener" style="--x:2150;--y:1216;--w:549;--h:192" aria-label="Facebook của Chơi Chơi (mở thẻ mới)">Facebook</a>
+</div>
 </div>
 </footer>
 </main>
