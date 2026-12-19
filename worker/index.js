@@ -7,7 +7,7 @@ const ACTS = {
   viet: { cap: 20, name: "cùng viết", title: "Cùng Viết", p: "VI", price: 100000, when: "Thứ Ba 29/12/2026", time: "19:00 – 21:00" },
   doc: { cap: 20, name: "cùng đọc", title: "Cùng Đọc", p: "DO", price: 100000, when: "Thứ Bảy 26/12/2026", time: "14:00 – 16:00" },
   ve: { cap: 20, name: "cùng vẽ", title: "Cùng Vẽ", p: "VE", price: 100000, when: "Thứ Bảy 2/1/2027", time: "10:00 – 12:00" },
-  film: { cap: 35, name: "All of a Sudden", p: "PH", price: 0 },
+  film: { cap: 35, name: "All of a Sudden", title: "All of a Sudden", p: "PH", price: 0, when: "Thứ Sáu 1/1/2027", time: "18:00 – 22:30" },
 };
 // Paid registrations get a SePay payment code: prefix CC + 6 digits (set the same template in SePay).
 const PAY_CODE = /CC\d{6}/;
@@ -79,7 +79,8 @@ export class Bookings extends DurableObject {
       code, b.act, b.name, b.phone, b.email, b.qty, b.note, total, now.toISOString()
     );
     t[b.act] += b.qty;
-    return { ok: true, code, total, qty: b.qty, hold_until: total > 0 ? now.getTime() + this.hold * 60e3 : null, taken: t };
+    return { ok: true, code, total, qty: b.qty, hold_until: total > 0 ? now.getTime() + this.hold * 60e3 : null, taken: t,
+      booking: total === 0 && b.email ? this.get(code) : null }; // free: confirm by email right away
   }
 
   expired(r) { return r.total > 0 && !r.paid && !r.cancelled && r.created_at < this.cutoff(); }
@@ -154,7 +155,7 @@ async function isAdmin(request, env) {
   return crypto.subtle.timingSafeEqual(a, b);
 }
 
-async function book(request, env) {
+async function book(request, env, ctx) {
   const d = await readJson(request);
   if (!d) return json({ ok: false, error: "input" }, 400);
   const act = String(d.act || "");
@@ -167,10 +168,13 @@ async function book(request, env) {
     note: clean(d.note, 500),
   };
   if (!ACTS[act] || !b.name || !/^0\d{9,10}$/.test(b.phone) || !(b.qty >= 1 && b.qty <= 5) ||
-      (b.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)) || (ACTS[act].price > 0 && !b.email)) {
+      (b.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)) || !b.email) {
     return json({ ok: false, error: "input" }, 400);
   }
-  return json(await store(env).book(b));
+  const r = await store(env).book(b);
+  if (r.booking) ctx.waitUntil(sendConfirmation(env, r.booking));
+  delete r.booking;
+  return json(r);
 }
 
 async function bookings(request, env) {
@@ -184,7 +188,7 @@ async function bookings(request, env) {
     if (d.resend) {
       // "Gửi lại email" in the manager view.
       const b = await s.get(code);
-      r = b && b.paid && !b.cancelled && b.email ? { ok: true, booking: b } : { ok: false, error: "noemail" };
+      r = b && (b.paid || b.total === 0) && !b.cancelled && b.email ? { ok: true, booking: b } : { ok: false, error: "noemail" };
     } else r = "paid" in d ? await s.setPaid(code, !!d.paid) : await s.setCancelled(code, !!d.cancelled);
     if (r.booking) await sendConfirmation(env, r.booking);
     delete r.booking;
@@ -226,9 +230,17 @@ const escHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;
 function confirmationEmail(b) {
   const a = ACTS[b.act] || { name: b.act, title: b.act, when: "", time: "" };
   const title = a.title || a.name;
+  const free = !(b.total > 0);
+  const kind = free ? "Xem phim" : "No-Phone Gatherings";
   const subject = `Chơi Chơi xác nhận chỗ ${a.name} · ${b.code}`;
-  const text =
-    `Chào ${b.name},\n\n` +
+  const text = free
+    ? `Chào ${b.name},\n\n` +
+      `Chơi Chơi đã nhận đăng ký ${b.qty} chỗ của bạn ở buổi chiếu phim ${title} (Soudain, 2026) của đạo diễn Ryusuke Hamaguchi.\n\n` +
+      `Mã đăng ký: ${b.code}\nNgày: ${a.when}\nGiờ: ${a.time}\nĐịa điểm: ${VENUE}\nBản đồ: ${MAP}\n` +
+      `Buổi chiếu không thu phí.\n\n` +
+      `Khi đến, bạn chỉ cần đọc tên hoặc mã đăng ký.\n` +
+      `Có gì cần hỏi, bạn cứ trả lời email này nhé.\n\nHẹn gặp bạn!\nChơi Chơi\nhttps://choichoi.space`
+    : `Chào ${b.name},\n\n` +
     `Chơi Chơi đã nhận được ${money(b.paid_amount || b.total)} cho ${b.qty} chỗ ở buổi No-Phone Gatherings - ${title}.\n\n` +
     `Mã đăng ký: ${b.code}\nNgày: ${a.when}\nGiờ: ${a.time}\nĐịa điểm: ${VENUE}\nBản đồ: ${MAP}\n` +
     `Phí tham gia đã bao gồm 01 đồ uống cho mỗi người.\n\n` +
@@ -238,6 +250,7 @@ function confirmationEmail(b) {
     .replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="color:#d9452f;text-decoration:underline">${u === MAP ? "Xem trên Google Maps" : u}</a>`)
     .split(escHtml(b.code)).join(`<b style="background-color:#f4614a;color:#ffffff;padding:2px 8px;border-radius:6px">${escHtml(b.code)}</b>`)
     .split(`No-Phone Gatherings - ${escHtml(title)}`).join(`No-Phone Gatherings - <i>${escHtml(title)}</i>`)
+    .split(`phim ${escHtml(title)} `).join(`phim <i>${escHtml(title)}</i> `)
     .replace(/\n/g, "<br>");
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"></head>
 <body style="margin:0;padding:0;background-color:#eef5f6">
@@ -245,7 +258,7 @@ function confirmationEmail(b) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:520px;background-color:#ffffff;border-radius:18px;border:1px solid #d9e6e8">
 <tr><td style="padding:28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#173a45">
 <div style="font-size:22px;font-weight:bold;color:#f4614a;margin-bottom:4px">Xác nhận đăng ký thành công</div>
-<div style="font-size:14px;color:#5b7780;margin-bottom:18px">No-Phone Gatherings - <i>${escHtml(title)}</i></div>
+<div style="font-size:14px;color:#5b7780;margin-bottom:18px">${kind} - <i>${escHtml(title)}</i></div>
 <div style="color:#173a45">${body}</div>
 </td></tr></table></td></tr></table></body></html>`;
   return { subject, text, html };
@@ -302,7 +315,7 @@ export default {
     }
     if (m === "GET" && pathname === "/api/booking-status") return bookingStatus(request, env);
     if (m === "POST" && pathname === "/api/sepay") return sepay(request, env, ctx);
-    if (m === "POST" && pathname === "/api/book") return book(request, env);
+    if (m === "POST" && pathname === "/api/book") return book(request, env, ctx);
     if ((m === "GET" || m === "POST") && pathname === "/api/bookings") return bookings(request, env);
     if (pathname.startsWith("/api/")) return json({ ok: false, error: "not found" }, 404);
     return env.ASSETS.fetch(request);

@@ -368,7 +368,7 @@ function openBk(a){
  cur=a;const A=ACT[a];
  $('#bk-k').textContent=A.k;$('#bk-t').textContent=A.t;
  $('#bk-meta').innerHTML=`<li>Ngày: <b>${esc(A.when)}</b></li><li>Giờ: <b>${esc(A.time)}</b></li><li>Địa điểm: <b>Tipsy Art, Lầu 2, 6B Nguyễn Cảnh Chân</b></li><li>Phí tham gia: <b>${esc(A.fee)}</b></li>`;
- $('#bk-em-h').textContent=API&&A.price?'(để nhận email xác nhận)':'(không bắt buộc)';$('#bk-email').required=!!(API&&A.price);
+ $('#bk-em-h').textContent=API?'(để nhận email xác nhận)':'(không bắt buộc)';$('#bk-email').required=!!API;
  $('#bk-qty').value='1';setLeft(a);$('#bk-err').textContent='';
  $('#bk-form-v').hidden=false;$('#bk-done-v').hidden=true;
  dlg.showModal();setTimeout(()=>$('#bk-name').focus(),30);
@@ -418,7 +418,7 @@ $('#bk-f').addEventListener('submit',async e=>{
  const name=$('#bk-name').value.trim(),phone=$('#bk-phone').value.replace(/[\s.\-]/g,''),email=$('#bk-email').value.trim(),qty=+$('#bk-qty').value||1,note=$('#bk-note').value.trim();
  if(!name){err.textContent='Bạn cho biết họ tên nhé.';$('#bk-name').focus();return}
  if(!/^(\+?84|0)\d{9,10}$/.test(phone)){err.textContent='Số điện thoại chưa đúng (ví dụ 0901234567).';$('#bk-phone').focus();return}
- if(API&&ACT[cur].price&&!email){err.textContent='Bạn cho biết email để nhận xác nhận nhé.';$('#bk-email').focus();return}
+ if(API&&!email){err.textContent='Bạn cho biết email để nhận xác nhận nhé.';$('#bk-email').focus();return}
  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Email chưa đúng định dạng.';$('#bk-email').focus();return}
  if(API){
   const go=$('#bk-go'),a=cur;sending=true;go.disabled=true;go.textContent='Đang gửi…';
@@ -462,13 +462,14 @@ async function openAdm(){
 }
 $('#adm-login').addEventListener('submit',e=>{e.preventDefault();admKey=$('#adm-key').value.trim();if(!admKey)return;try{sessionStorage.setItem('nbt-adm',admKey)}catch(x){};$('#adm-key').value='';openAdm()});
 const payState=b=>!(b.total>0)?'Miễn phí':b.paid?'Đã trả':b.expired?'Hết hạn giữ chỗ':'Chờ chuyển khoản';
-const payCell=b=>!(b.total>0)?'<span class="pst">Miễn phí</span>':`<span class="pst ${b.paid?'ok':b.expired?'exp':'wait'}">${esc(payState(b))}</span><br><small>${b.paid_amount>0&&b.paid_amount!==b.total?'Đã nhận '+esc(money(b.paid_amount))+' / '+esc(money(b.total)):esc(money(b.total))}</small>${b.paid&&b.email?(b.emailed?'<br><small class="pst ok">Đã gửi email</small>':b.email_error?`<br><small class="pst exp" title="${esc(b.email_error)}">Email chưa gửi được</small>`:''):''}`;
+const mailSt=b=>b.email?(b.emailed?'<br><small class="pst ok">Đã gửi email</small>':b.email_error?`<br><small class="pst exp" title="${esc(b.email_error)}">Email chưa gửi được</small>`:''):'';
+const payCell=b=>!(b.total>0)?'<span class="pst">Miễn phí</span>'+mailSt(b):`<span class="pst ${b.paid?'ok':b.expired?'exp':'wait'}">${esc(payState(b))}</span><br><small>${b.paid_amount>0&&b.paid_amount!==b.total?'Đã nhận '+esc(money(b.paid_amount))+' / '+esc(money(b.total)):esc(money(b.total))}</small>${b.paid?mailSt(b):''}`;
 function renderAdm(){
  const list=admData();
  $('#adm-stats').innerHTML=Object.entries(ACT).map(([k,A])=>{const t=cnt(k,list),n=list.filter(b=>b.act===k&&!b.cx&&!b.expired).length,rev=list.filter(b=>b.act===k&&!b.cx&&b.paid).reduce((s,b)=>s+(+b.total||0),0);return `<div class="st"><h4>${esc(A.t)}</h4><p>${esc(A.when)} · ${esc(A.time)}</p><div class="n"><span>Đã đặt <b>${t}</b> / ${A.cap}</span><span>${n} lượt · còn ${A.cap-t}${A.price&&API?` · đã thu ${money(rev)}`:''}</span></div><div class="bar"><i style="width:${Math.min(100,t/A.cap*100)}%"></i></div></div>`}).join('');
  const q=$('#adm-q').value.trim().toLowerCase(),f=$('#adm-f').value;
  const rows=list.filter(b=>(!f||b.act===f)&&(!q||[b.code,b.name,b.phone,b.email].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.at-a.at);
- $('#adm-rows').innerHTML=rows.length?rows.map(b=>`<tr class="${b.cx?'cx':''}"><td><b>${esc(b.code)}</b></td><td>${esc(fmt(b.at))}</td><td>${esc(ACT[b.act]?.t||b.act)}</td><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td>${esc(b.email)}</td><td>${esc(b.qty)}</td><td>${payCell(b)}</td><td>${esc(b.note)}</td><td class="act">${API&&b.total>0&&!b.cx?`<button type="button" data-paid="${esc(b.code)}">${b.paid?'Bỏ đã trả':'Đã trả'}</button> `:''}${API&&b.paid&&b.email&&!b.cx?`<button type="button" data-mail="${esc(b.code)}">${b.emailed?'Gửi lại email':'Gửi email'}</button> `:''}<button type="button" data-tog="${esc(b.code)}">${b.cx?'Khôi phục':'Huỷ'}</button></td></tr>`).join(''):`<tr><td colspan="10" class="empty">Chưa có lượt đăng ký nào.</td></tr>`;
+ $('#adm-rows').innerHTML=rows.length?rows.map(b=>`<tr class="${b.cx?'cx':''}"><td><b>${esc(b.code)}</b></td><td>${esc(fmt(b.at))}</td><td>${esc(ACT[b.act]?.t||b.act)}</td><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td>${esc(b.email)}</td><td>${esc(b.qty)}</td><td>${payCell(b)}</td><td>${esc(b.note)}</td><td class="act">${API&&b.total>0&&!b.cx?`<button type="button" data-paid="${esc(b.code)}">${b.paid?'Bỏ đã trả':'Đã trả'}</button> `:''}${API&&(b.paid||!(b.total>0))&&b.email&&!b.cx?`<button type="button" data-mail="${esc(b.code)}">${b.emailed?'Gửi lại email':'Gửi email'}</button> `:''}<button type="button" data-tog="${esc(b.code)}">${b.cx?'Khôi phục':'Huỷ'}</button></td></tr>`).join(''):`<tr><td colspan="10" class="empty">Chưa có lượt đăng ký nào.</td></tr>`;
 }
 $('#adm-q').addEventListener('input',renderAdm);$('#adm-f').addEventListener('change',renderAdm);
 $('#adm-rows').addEventListener('click',async e=>{
