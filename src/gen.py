@@ -34,6 +34,14 @@ def _swap(a, b):
     a['name'], b['name'] = b['name'], a['name']
 _swap(find('cùng viết'), find('cùng đọc'))
 _swap(find('và trò chuyện về những điều'), find('và trò chuyện về những cuốn'))
+# Ngu 19/12 23:46: lịch mới. cùng đọc 26/12 14:00-16:00, cùng viết 29/12 19:00-21:00, cùng vẽ 2/1/2027 10:00-12:00
+def _when(prefix, old, new):
+    t = find(prefix); hit = [r for r in t['runs'] if old in r['t']]
+    assert len(hit) == 1, prefix
+    hit[0]['t'] = hit[0]['t'].replace(old, new)
+_when('và trò chuyện về những cuốn', '14:00 - 16:00 \r27/12/2026', '14:00 - 16:00 \r26/12/2026')
+_when('và trò chuyện về những điều', '14:00 - 16:00 \r26/12/2026', '19:00 - 21:00 \r29/12/2026')
+_when('và trò chuyện về những bức', '14:00 - 16:00 \r26/12/2026', '10:00 - 12:00 \r2/1/2027')
 W = {'CascadiaCode-Light': (300, 0), 'CascadiaCode-Regular': (400, 0), 'CascadiaCode-SemiBold': (600, 0),
      'CascadiaCode-Italic': (400, 1), 'CascadiaCode-LightItalic': (300, 1), 'SquarePeg-Regular': (400, 0)}
 def runs_html(t):
