@@ -371,7 +371,7 @@ async function openAdm(){
 }
 $('#adm-login').addEventListener('submit',e=>{e.preventDefault();admKey=$('#adm-key').value.trim();if(!admKey)return;try{sessionStorage.setItem('nbt-adm',admKey)}catch(x){};$('#adm-key').value='';openAdm()});
 const payState=b=>!(b.total>0)?'Miễn phí':b.paid?'Đã trả':b.expired?'Hết hạn giữ chỗ':'Chờ chuyển khoản';
-const payCell=b=>!(b.total>0)?'<span class="pst">Miễn phí</span>':`<span class="pst ${b.paid?'ok':b.expired?'exp':'wait'}">${esc(payState(b))}</span><br><small>${esc(money(b.total))}</small>`;
+const payCell=b=>!(b.total>0)?'<span class="pst">Miễn phí</span>':`<span class="pst ${b.paid?'ok':b.expired?'exp':'wait'}">${esc(payState(b))}</span><br><small>${b.paid_amount>0&&b.paid_amount!==b.total?'Đã nhận '+esc(money(b.paid_amount))+' / '+esc(money(b.total)):esc(money(b.total))}</small>`;
 function renderAdm(){
  const list=admData();
  $('#adm-stats').innerHTML=Object.entries(ACT).map(([k,A])=>{const t=cnt(k,list),n=list.filter(b=>b.act===k&&!b.cx&&!b.expired).length,rev=list.filter(b=>b.act===k&&!b.cx&&b.paid).reduce((s,b)=>s+(+b.total||0),0);return `<div class="st"><h4>${esc(A.t)}</h4><p>${esc(A.when)} · ${esc(A.time)}</p><div class="n"><span>Đã đặt <b>${t}</b> / ${A.cap}</span><span>${n} lượt · còn ${A.cap-t}${A.price&&API?` · đã thu ${money(rev)}`:''}</span></div><div class="bar"><i style="width:${Math.min(100,t/A.cap*100)}%"></i></div></div>`}).join('');
