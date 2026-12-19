@@ -117,7 +117,7 @@ S.append(f'''<section id="gap-go" class="cv gather" style="--h:3750">
 </section>''')
 
 top = 11400
-S.append(f'''<section id="xem-phim" class="cv film" style="--h:4272">
+S.append(f'''<section id="xem-phim" class="cv film" style="--h:4000">
 {text('XEM PHIM', 'label', top, 'p')}
 {text('All of a Sudden', 'script', top, 'h2')}
 {text('(Soudain, 2026)', 'label sub2', top, 'p')}
@@ -125,19 +125,19 @@ S.append(f'''<section id="xem-phim" class="cv film" style="--h:4272">
 {img('poster', top, 'Poster phim All of a Sudden của Ryusuke Hamaguchi', 'poster')}
 <div class="fcol">
 {text('Ở ngoại ô Paris', 'body ftxt', top)}
-{btn('film', (2132, 15043+272, 2681, 15235+272), top)}
+{btn('film', (2132, 14427, 2681, 14619), top)}
 </div>
 </div>
 </section>''')
 
 top = 15400
-S.append(f'''<footer id="ve-choi-choi" class="cv about" style="--h:1910">
+S.append(f'''<footer id="ve-choi-choi" class="cv about" style="--h:1680">
 {text('VỀ', 'label', top, 'p')}
 {img('logo2c', top, 'Chơi Chơi', 'logo2')}
 {text('Chơi Chơi là một', 'body abt', top)}
 <div class="lienhe">
-<a class="pill lh" href="mailto:choichoi.space@gmail.com" style="--x:1521;--y:1450;--w:549;--h:192" aria-label="Gửi email cho Chơi Chơi: choichoi.space@gmail.com">Email</a>
-<a class="pill lh fb" href="https://www.facebook.com/choichoispace/" target="_blank" rel="noopener" style="--x:2150;--y:1450;--w:549;--h:192" aria-label="Facebook của Chơi Chơi (mở thẻ mới)">Facebook</a>
+<a class="pill lh" href="mailto:choichoi.space@gmail.com" style="--x:1521;--y:1216;--w:549;--h:192" aria-label="Gửi email cho Chơi Chơi: choichoi.space@gmail.com">Email</a>
+<a class="pill lh fb" href="https://www.facebook.com/choichoispace/" target="_blank" rel="noopener" style="--x:2150;--y:1216;--w:549;--h:192" aria-label="Facebook của Chơi Chơi (mở thẻ mới)">Facebook</a>
 </div>
 </footer>''')
 body = '\n'.join(S)

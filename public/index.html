@@ -34,11 +34,11 @@ a{color:inherit}
 .im,.t,.pill{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u));margin:0}
 .im{height:auto;display:block}
 .logo img{display:block;width:100%;height:auto}
-.t{font-size:calc(var(--fs) * var(--u));line-height:1.2;font-weight:400;transform:rotate(var(--r,0deg));transform-origin:center}
+.t{font-size:calc(var(--fs) * var(--u) * var(--k,1));line-height:1.2;font-weight:400;transform:rotate(var(--r,0deg));transform-origin:center}
 .a-center{text-align:center}.a-left{text-align:left}
 .l{font-weight:300}.b{font-weight:600}.it{font-style:italic}
 .ind{display:inline-block;width:calc(230 * var(--u))}
-.t:not(.script){margin-top:calc(-10 * var(--u))}
+.t:not(.script){margin-top:calc(-10 * var(--u));--k:.8}
 .script{font-family:"Square Peg",cursive;line-height:1.1;white-space:nowrap;margin-top:-.2em}
 .navl{text-decoration:none;border-radius:8px}
 .navl:hover{text-decoration:underline;text-underline-offset:.2em}
@@ -208,7 +208,7 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
 <button type="button" class="pill reg" data-act="ve" style="--x:3027;--y:3130;--w:549;--h:192">Đăng ký</button>
 </article></div>
 </section>
-<section id="xem-phim" class="cv film" style="--h:4272">
+<section id="xem-phim" class="cv film" style="--h:4000">
 <p class="t label a-center" style="--x:1366;--y:196;--w:1236;--fs:107.7">XEM PHIM</p>
 <h2 class="t script a-center" style="--x:937;--y:333;--w:2368;--fs:496.3;--r:-1.14deg">All of a Sudden</h2>
 <p class="t label sub2 a-center" style="--x:532;--y:764;--w:3227;--fs:107.7">(Soudain, 2026), đạo diễn Ryusuke Hamaguchi</p>
@@ -216,17 +216,17 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
 <img class="im poster" src="i/poster.webp" alt="Poster phim All of a Sudden của Ryusuke Hamaguchi" style="--x:332;--y:1052;--w:1689" width="1689" height="2502" loading="lazy" decoding="async">
 <div class="fcol">
 <div class="t body ftxt a-left" style="--x:2142;--y:1055;--w:1733;--fs:75.0"><span class="l it">Ở ngoại ô Paris, Marie-Lou (Virginie Efira) điều hành viện dưỡng lão &quot;Khu Vườn Tự Do&quot;. Cô đang cố đưa vào một cách chăm sóc mới, lấy việc lắng nghe và giữ phẩm giá cho người già làm gốc, dù chính nhân viên của cô phản đối. Rồi cô tình cờ gặp Mari (Tao Okamoto), một đạo diễn sân khấu người Nhật đang mang bệnh nan y. Từ đó hai người phụ nữ thành bạn thân. Họ nói chuyện với nhau bằng tiếng Pháp, tiếng Nhật và cả những khoảng lặng, về sự sống, cái chết và cách con người chăm sóc nhau.</span><span class="l"> <br><br>Đây là phim đầu tiên Ryusuke Hamaguchi làm ngoài Nhật Bản. Phim giúp Efira và Okamoto cùng nhận giải Nữ diễn viên xuất sắc tại Cannes 2026, và được Nhật Bản chọn gửi đi tranh giải Oscar.<br><br>Phim dài 196 phút. Trò chuyện 45 phút.<br>Host bởi đạo diễn Sĩ Đăng.<br><br>Đây là buổi chiếu phim không thu phí, chỉ dành cho mục đích thưởng thức và nghiên cứu. <br><br>Thời gian: Từ 18:15 - 22:30<br>Ngày: 2/1/2027<br><br>Số chỗ ngồi tối đa: 35 chỗ</span></div>
-<button type="button" class="pill reg" data-act="film" style="--x:2132;--y:3915;--w:549;--h:192">Đăng ký</button>
+<button type="button" class="pill reg" data-act="film" style="--x:2132;--y:3027;--w:549;--h:192">Đăng ký</button>
 </div>
 </div>
 </section>
-<footer id="ve-choi-choi" class="cv about" style="--h:1910">
+<footer id="ve-choi-choi" class="cv about" style="--h:1680">
 <p class="t label a-center" style="--x:1889;--y:122;--w:358;--fs:107.7">VỀ</p>
 <img class="im logo2" src="i/logo2c.webp" alt="Chơi Chơi" style="--x:1688;--y:248;--w:823" width="823" height="365" loading="lazy" decoding="async">
 <div class="t body abt a-center" style="--x:1031;--y:716;--w:2151;--fs:75.0">Chơi Chơi là một không gian sáng tạo tại Sài Gòn, Việt Nam. Là phiên bản mới nhất của Toa Tàu (2014-2018) và Chơi Studio (2019-2026), Chơi Chơi mở các lớp học nghệ thuật, khởi xướng các hoạt động cộng đồng, và cung cấp các sản phẩm/tác phẩm như sách, tranh, workshop, show diễn...vv...</div>
 <div class="lienhe">
-<a class="pill lh" href="mailto:choichoi.space@gmail.com" style="--x:1521;--y:1450;--w:549;--h:192" aria-label="Gửi email cho Chơi Chơi: choichoi.space@gmail.com">Email</a>
-<a class="pill lh fb" href="https://www.facebook.com/choichoispace/" target="_blank" rel="noopener" style="--x:2150;--y:1450;--w:549;--h:192" aria-label="Facebook của Chơi Chơi (mở thẻ mới)">Facebook</a>
+<a class="pill lh" href="mailto:choichoi.space@gmail.com" style="--x:1521;--y:1216;--w:549;--h:192" aria-label="Gửi email cho Chơi Chơi: choichoi.space@gmail.com">Email</a>
+<a class="pill lh fb" href="https://www.facebook.com/choichoispace/" target="_blank" rel="noopener" style="--x:2150;--y:1216;--w:549;--h:192" aria-label="Facebook của Chơi Chơi (mở thẻ mới)">Facebook</a>
 </div>
 </footer>
 </main>
