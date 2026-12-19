@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "choichoi-space",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "workers_dev": true,
+  // Registrations live in one SQLite-backed Durable Object (free plan, created automatically on deploy).
+  "durable_objects": { "bindings": [{ "name": "BOOKINGS", "class_name": "Bookings" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Bookings"] }],
+  // ADMIN_KEY (the password for /#quan-ly) is a secret set in the dashboard only: Settings > Variables and secrets.
+  "keep_vars": true
+}

@@ -1,0 +1,148 @@
+# Dựng index.html từ chữ và lớp lấy ra từ file PSD.
+# Cách chạy: python3 gen.py <thư mục ra> [/api]
+#   không có /api: bản chạy thử, lượt đăng ký lưu trong trình duyệt
+#   có /api: bản thật trên choichoi.space, lượt đăng ký lưu trên Cloudflare (worker/index.js)
+import json, html, re, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/site'
+API = sys.argv[2] if len(sys.argv) > 2 else ''
+assert API in ('', '/api'), API
+T = json.load(open(os.path.join(HERE, 'texts.json')))
+M = json.load(open(os.path.join(HERE, 'meta.json')))
+B = {k: v['bbox'] for k, v in M.items()}
+B['logo2c'] = B['logo2']  # cả hai logo cùng màu nút #f4614a (Ngu 19/12)
+# Ngu 19/12: tách hình bảng màu khỏi chữ "no-phone gatherings", sửa đoạn dẫn
+_p = B['palette']; B['palette'] = [_p[0]-28, _p[1]+27, _p[2]-28, _p[3]+27]
+for _t in T:
+    if _t['name'].startswith('cất điện thoại'):
+        _t['x'] += 21; _t['y'] -= 48
+        _t['runs'] = [dict(_t['runs'][0], t='host bởi\rhoạ sĩ Bút Chì')]
+    if _t['name'].startswith('Ở ngoại ô'):
+        _r = _t['runs'][1]
+        assert '\r\rSố chỗ ngồi' in _r['t']
+        _t['runs'][1] = dict(_r, t=_r['t'].replace('\r\rSố chỗ ngồi', '\r\rThời gian: Từ 18:15 - 22:30\rNgày: 2/1/2027\r\rSố chỗ ngồi'))
+    if _t['name'].strip() == 'no-phone gatherings':
+        _t['y'] -= 24
+def find(prefix, bbox_y=None):
+    c = [t for t in T if t['name'].strip().startswith(prefix)]
+    if bbox_y is not None: c = [t for t in c if t['bbox'][1] == bbox_y]
+    assert c, prefix
+    return c[0]
+W = {'CascadiaCode-Light': (300, 0), 'CascadiaCode-Regular': (400, 0), 'CascadiaCode-SemiBold': (600, 0),
+     'CascadiaCode-Italic': (400, 1), 'CascadiaCode-LightItalic': (300, 1), 'SquarePeg-Regular': (400, 0)}
+def runs_html(t):
+    out = []
+    for r in t['runs']:
+        wt, it = W[r['f'].strip("'")]
+        s = html.escape(r['t'])
+        s = re.sub(r'(^|\r)\t+', lambda m: m.group(1) + '<i class="ind"></i>', s)
+        s = s.replace('\r', '<br>')
+        cls = (['l'] if wt == 300 else ['b'] if wt == 600 else []) + (['it'] if it else [])
+        out.append(f'<span class="{" ".join(cls)}">{s}</span>' if cls else s)
+    h = ''.join(out)
+    h = re.sub(r'(?:<br>)+((?:</span>)?)$', r'\1', h)
+    return h
+def pos(x, y, w, top, extra=''):
+    return f'style="--x:{x:.0f};--y:{y-top:.0f};--w:{w:.0f}{extra}"'
+def text(prefix, role, top, tag='div', bbox_y=None, attrs=''):
+    t = find(prefix, bbox_y)
+    fs = t['runs'][0]['s']
+    align = {0: 'left', 1: 'right', 2: 'center'}[t['j']]
+    ex = f';--fs:{fs:.1f}'
+    if abs(t['rot']) > 0.01: ex += f';--r:{t["rot"]:.2f}deg'
+    return f'<{tag} class="t {role} a-{align}" {pos(t["x"], t["y"], t["w"], top, ex)}{attrs}>{runs_html(t)}</{tag}>'
+def img(src, top, alt='', cls='', eager=False):
+    x0, y0, x1, y1 = B[src]
+    return (f'<img class="im {cls}" src="i/{src}.webp" alt="{html.escape(alt)}" {pos(x0, y0, x1-x0, top)} '
+            f'width="{x1-x0}" height="{y1-y0}"{"" if eager else " loading=\"lazy\" decoding=\"async\""}>')
+def pillbox(bb, top):
+    x0, y0, x1, y1 = bb
+    return pos(x0, y0, x1-x0, top, f';--h:{y1-y0}')
+def btn(act, bb, top):
+    return f'<button type="button" class="pill reg" data-act="{act}" {pillbox(bb, top)}>Đăng ký</button>'
+
+S = []
+top = 0
+nav = [('Giới thiệu', 'gioi-thieu'), ('Triển lãm', 'trien-lam'), ('Gặp gỡ', 'gap-go'), ('Xem Phim', 'xem-phim'), ('Về Chơi Chơi', 've-choi-choi')]
+lx0, ly0, lx1, ly1 = B['logo']
+S.append(f'''<header id="top" class="cv hero" style="--h:3100">
+<div class="hcanvas">
+{img('photo', top, 'Bốn người ngồi quanh cuộn tranh dài nhiều màu, cùng vẽ trên sàn', 'photo', True)}
+{img('title', top, 'người bình thường', 'ttl', True)}
+{img('dates', top, 'Từ 26.12.2026 đến 3.1.2027', 'dts', True)}
+{img('khaimac', top, 'Khai mạc 10:00 Thứ Bảy 26.12', 'km', True)}
+<a class="im logo" href="#top" {pos(lx0, ly0, lx1-lx0, top)}><img src="i/logoc.webp" alt="Chơi Chơi" width="{lx1-lx0}" height="{ly1-ly0}"></a>
+</div>
+<nav class="nav" aria-label="Các phần của trang">
+{"".join(text(n, 'navl', top, 'a', attrs=f' href="#{h}"') for n, h in nav)}
+</nav>
+</header>''')
+
+top = 3100
+S.append(f'''<section id="gioi-thieu" class="cv intro" style="--h:2060">
+{text('Người bình thường thường', 'body para', top)}
+<div class="artists">
+{text('Nhóm hoạ sĩ', 'body small', top).replace('<br>', ' <br>')}
+{text('Hải Dương', 'art', top)}
+</div>
+</section>''')
+
+top = 5160
+S.append(f'''<section id="trien-lam" class="cv expo" style="--h:2490">
+{img('supplies', top, 'Bút chì màu và hộp màu nước', 'deco')}
+{text('TRIỂN LÃM TRANH', 'label', top, 'p')}
+{text('người bình thường', 'script', top, 'h2')}
+{text('Giờ mở cửa', 'body info', top)}
+<span class="pill free" {pillbox(B['pill'], top)}>Vào cửa miễn phí</span>
+</section>''')
+
+top = 7650
+cards = [('viet', 'cùng viết', 'và trò chuyện về những điều', 'blob1', (487, 10906, 1035, 11097)),
+         ('doc', 'cùng đọc', 'và trò chuyện về những cuốn', 'blob2', (1770, 11006, 2319, 11198)),
+         ('ve', 'cùng vẽ', 'và trò chuyện về những bức', 'blob3', (3027, 10780, 3576, 10972))]
+ch = ''.join(f'''<article class="card" id="c-{a}">
+{img(blob, top, '', 'blob')}
+{text(tt, 'script sub', top, 'h3')}
+{text(body, 'body ctxt', top)}
+{btn(a, pb, top)}
+</article>''' for a, tt, body, blob, pb in cards)
+S.append(f'''<section id="gap-go" class="cv gather" style="--h:3750">
+{text('CHUỖI GẶP GỠ', 'label', top, 'p')}
+{text('no-phone gatherings', 'script', top, 'h2')}
+<div class="lead">
+{img('palette', top, 'Hộp màu nước và bảng pha màu', 'deco pal')}
+{text('cất điện thoại', 'body tease', top)}
+</div>
+<div class="cards">{ch}</div>
+</section>''')
+
+top = 11400
+S.append(f'''<section id="xem-phim" class="cv film" style="--h:4272">
+{text('XEM PHIM', 'label', top, 'p')}
+{text('All of a Sudden', 'script', top, 'h2')}
+{text('(Soudain, 2026)', 'label sub2', top, 'p')}
+<div class="fbody">
+{img('poster', top, 'Poster phim All of a Sudden của Ryusuke Hamaguchi', 'poster')}
+<div class="fcol">
+{text('Ở ngoại ô Paris', 'body ftxt', top)}
+{btn('film', (2132, 15043+272, 2681, 15235+272), top)}
+</div>
+</div>
+</section>''')
+
+top = 15400
+S.append(f'''<footer id="ve-choi-choi" class="cv about" style="--h:1910">
+{text('VỀ', 'label', top, 'p')}
+{img('logo2c', top, 'Chơi Chơi', 'logo2')}
+{text('Chơi Chơi là một', 'body abt', top)}
+<div class="lienhe">
+<a class="pill lh" href="mailto:choichoi.space@gmail.com" style="--x:1521;--y:1450;--w:549;--h:192" aria-label="Gửi email cho Chơi Chơi: choichoi.space@gmail.com">Email</a>
+<a class="pill lh fb" href="https://www.facebook.com/choichoispace/" target="_blank" rel="noopener" style="--x:2150;--y:1450;--w:549;--h:192" aria-label="Facebook của Chơi Chơi (mở thẻ mới)">Facebook</a>
+</div>
+</footer>''')
+body = '\n'.join(S)
+tpl = open(os.path.join(HERE, 'template.html')).read()
+ff = open(os.path.join(HERE, 'ff.css')).read()
+out = tpl.replace('/*FONTS*/', ff).replace('<!--BODY-->', body).replace('/*API*/', API)
+open(os.path.join(OUT, 'index.html'), 'w').write(out)
+print('ok', OUT, API or 'demo', len(out))

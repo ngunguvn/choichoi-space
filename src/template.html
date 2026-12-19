@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Người Bình Thường</title>
+<meta name="description" content="Triển lãm tranh Người Bình Thường, 26.12.2026 – 3.1.2027 tại Tipsy Art, Sài Gòn. Vào cửa miễn phí. Kèm chuỗi gặp gỡ no-phone gatherings và buổi chiếu phim All of a Sudden.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Người Bình Thường: triển lãm tranh">
+<meta property="og:description" content="26.12.2026 – 3.1.2027, Tipsy Art, Lầu 2, 6B Nguyễn Cảnh Chân. Vào cửa miễn phí.">
+<meta property="og:image" content="https://choichoi.space/i/og.jpg">
+<meta property="og:url" content="https://choichoi.space/">
+<link rel="icon" type="image/png" href="i/icon.png">
+<link rel="apple-touch-icon" href="i/apple-touch-icon.png">
+<meta name="claude:search" content="Trang web triển lãm tranh Người Bình Thường tại Sài Gòn, kèm chuỗi gặp gỡ no-phone gatherings (cùng viết, cùng đọc, cùng vẽ), buổi chiếu phim All of a Sudden và giới thiệu không gian sáng tạo Chơi Chơi. Người xem bấm menu để đi tới từng phần và bấm Đăng ký để mở khung đặt chỗ, xem số chỗ còn lại. Nền mặt nước vẽ tay xanh biển chuyển ngọc, chữ viết tay trắng, chữ máy đánh chữ và nút hồng đỏ.">
+<style>
+/*FONTS*/
+@font-face{font-family:"Square Peg";src:url(f/squarepeg.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--red:#f4614a;--ink:#fff;--soft:#cfe6ee;--deep:#06263f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#0b3b5e}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--ink);font:400 16px/1.5 "Cascadia",ui-monospace,Menlo,Consolas,monospace;overflow-x:clip;background:transparent}
+a{color:inherit}
+#bg{position:fixed;inset:0;z-index:-1;background:#0b3b5e url(i/bgfix.jpg) center/cover no-repeat}
+.stage{container-type:inline-size;max-width:1800px;margin:0 auto}
+.cv{--u:calc(100cqw / 4080);position:relative;height:calc(var(--h) * var(--u))}
+.hcanvas,.nav,.artists,.lead,.cards,.card,.fbody,.fcol,.lienhe{display:contents}
+.im,.t,.pill{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u));margin:0}
+.im{height:auto;display:block}
+.logo img{display:block;width:100%;height:auto}
+.t{font-size:calc(var(--fs) * var(--u));line-height:1.2;font-weight:400;transform:rotate(var(--r,0deg));transform-origin:center}
+.a-center{text-align:center}.a-left{text-align:left}
+.l{font-weight:300}.b{font-weight:600}.it{font-style:italic}
+.ind{display:inline-block;width:calc(230 * var(--u))}
+.t:not(.script){margin-top:calc(-10 * var(--u))}
+.script{font-family:"Square Peg",cursive;line-height:1.1;white-space:nowrap;margin-top:-.2em}
+.navl{text-decoration:none;border-radius:8px}
+.navl:hover{text-decoration:underline;text-underline-offset:.2em}
+.blob{opacity:.302;mix-blend-mode:multiply;pointer-events:none}
+.pill{height:calc(var(--h) * var(--u));border-radius:0;background:url(i/btn-viet.webp) center/100% 100% no-repeat;color:#fff;border:0;font:400 calc(75 * var(--u))/1 "Cascadia",monospace;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.pill{padding:calc(14 * var(--u)) 0 0}
+.pill.free{background-image:url(i/btn-pill.webp)}
+.reg[data-act=doc]{background-image:url(i/btn-doc.webp)}.reg[data-act=ve]{background-image:url(i/btn-ve.webp)}.reg[data-act=film]{background-image:url(i/btn-film.webp)}
+.lh.fb{background-image:url(i/btn-doc.webp)}
+.lh{transition:transform .15s,filter .15s}.lh:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.reg{cursor:pointer;transition:transform .15s,filter .15s}
+.reg:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.reg[disabled]{cursor:not-allowed;transform:none;filter:grayscale(1) brightness(.75)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.reg{transition:none}}
+
+/* phone: the hero stays as designed, the rest reflows */
+@media(max-width:760px){
+ .cv{height:auto;padding:44px 20px}
+ .cv .t,.cv .pill,.cv .im{position:static;width:auto;transform:none}
+ .hero{padding:0}
+ .hcanvas{margin-top:86px}
+ .cv .hcanvas .logo{top:-72px;left:50%;width:120px;transform:translateX(-50%)}
+ .hcanvas{display:block;position:relative;height:calc(3100 * var(--u))}
+ .hcanvas .im{position:absolute;width:calc(var(--w) * var(--u))}
+ .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px 16px 0}
+ .cv .navl{font-size:15px;line-height:1;padding:12px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+ .cv .t{font-size:15px;line-height:1.55;margin-top:0}
+ .cv .label{font-size:17px;text-align:center;margin:0}
+ .cv .script{font-size:64px;text-align:center;line-height:1;white-space:normal;margin:4px 0 18px}
+ .cv .card .script{font-size:66px;margin:0 0 12px}
+ .cv .art{font-size:18px;line-height:1.45;column-count:2;column-gap:18px;text-align:center;max-width:340px;margin:0 auto}
+ .cv .small{font-size:15px;margin-bottom:12px;text-align:center;white-space:nowrap}
+ .cv .small br{display:none}
+ .intro{display:flex;flex-direction:column}
+ .ind{width:2.5em}
+ .artists{display:block;margin:36px 0 0}
+ .deco{width:62%;max-width:260px;margin:0 auto 10px}
+ .cv .pill{width:fit-content;height:auto;min-height:48px;padding:0 30px;font-size:15px;margin:22px auto 0}
+ .lead{display:flex;align-items:center;justify-content:center;gap:14px}
+ .cv .pal{width:120px;flex:none;margin:0}
+ .tease{text-align:left}
+ .cards{display:grid;gap:22px;margin-top:30px}
+ .card{display:flex;flex-direction:column;justify-content:center;position:relative;width:min(100%,330px);aspect-ratio:.56;margin:0 auto;padding:40px 34px 46px;box-sizing:border-box;text-align:center}
+ .cv .card .blob{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:0}
+ .card>:not(.blob){position:relative;z-index:1;left:auto;top:auto}
+ .fbody,.fcol{display:block}
+ .cv .poster{width:100%;max-width:420px;margin:24px auto}
+ .ftxt{text-align:left}
+ .cv .logo2{width:210px;margin:14px auto 18px}
+ .about{text-align:center;padding-bottom:64px}
+ .lienhe{display:flex;justify-content:center;gap:14px;margin-top:26px}
+ .cv .lienhe .pill{margin:0;min-width:128px}
+}
+
+/* dialogs */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);width:calc(100% - 24px);max-width:520px;max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:rgba(2,16,30,.8)}
+.box{position:relative;background:linear-gradient(170deg,#0d4468,#06263f 70%);border:1px solid rgba(255,255,255,.22);border-radius:28px;padding:30px 26px 26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+.x:hover{background:var(--red)}
+.box h3{font:400 58px/1 "Square Peg",cursive;margin:0 46px 4px 0}
+.kick{font-size:14px;color:var(--soft);margin:0}
+.meta{list-style:none;padding:0;margin:14px 0 16px;display:grid;gap:4px;font-size:15px}
+.meta b{font-weight:600}
+.seats{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;margin-bottom:18px}
+.seats p{display:flex;justify-content:space-between;gap:10px;margin:0 0 8px;font-size:14px}
+.seats p b{font-size:18px;font-weight:600}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:99px}
+form{display:grid;gap:12px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+label small{font-weight:300;color:var(--soft)}
+input,select,textarea{width:100%;font:16px "Cascadia",monospace;color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.3);border-radius:12px;padding:11px 14px;min-height:46px}
+select option{color:#000}
+textarea{min-height:72px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+.err{color:#ffb3ba;font-size:14px;font-weight:600;min-height:1.2em;margin:0}
+.go{min-height:50px;border:0;border-radius:999px;background:var(--red);color:#fff;font:600 16px "Cascadia",monospace;cursor:pointer}
+.go:hover{filter:brightness(1.1)}
+.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.5)}
+.demo{font-size:12.5px;color:var(--soft);margin:12px 0 0;line-height:1.4}
+.done{text-align:center}
+.code{display:inline-block;font:600 28px "Cascadia",monospace;background:#fff;color:var(--deep);padding:6px 18px;border-radius:12px;transform:rotate(-2deg);margin:10px 0 14px}
+.sum{text-align:left;background:rgba(255,255,255,.08);border-radius:16px;padding:6px 16px;margin:6px 0 16px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.sum div:last-child{border:0}
+.sum span{color:var(--soft)}.sum b{text-align:right;font-weight:600}
+[hidden]{display:none!important}
+
+/* manager view */
+#adm{max-width:1100px}
+#adm .box{padding:28px 24px}
+#adm h3{font-size:56px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0 20px}
+.st{background:rgba(255,255,255,.08);border-radius:16px;padding:14px}
+.st h4{font:400 40px/1 "Square Peg",cursive;margin:0}
+.st p{margin:2px 0 10px;font-size:13px;color:var(--soft)}
+.st .n{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:13px}
+.st .n b{font-size:24px;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center}
+.tools input,.tools select{width:auto;flex:1 1 180px}
+.tools .go{padding:0 18px;min-height:46px;font-size:14px}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.15)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:13.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+th{font-weight:600;color:var(--soft);background:rgba(255,255,255,.05)}
+tr.cx td{opacity:.45;text-decoration:line-through}tr.cx td.act{opacity:1;text-decoration:none}
+td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:34px}
+.empty{text-align:center;color:var(--soft);padding:26px}
+#csv{min-height:110px;font-size:12.5px;margin-top:12px}
+.danger{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--soft)}
+.danger .go{min-height:40px;font-size:13px;padding:0 14px}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main class="stage">
+<!--BODY-->
+</main>
+
+<dialog id="bk" aria-labelledby="bk-t">
+ <div class="box">
+  <button class="x" type="button" data-close aria-label="Đóng">✕</button>
+  <div id="bk-form-v">
+   <p class="kick" id="bk-k">No-phone gatherings</p>
+   <h3 id="bk-t">cùng viết</h3>
+   <ul class="meta" id="bk-meta"></ul>
+   <div class="seats"><p><span>Chỗ còn lại</span><b id="bk-left">20 / 20</b></p><div class="bar"><i id="bk-bar" style="width:0%"></i></div></div>
+   <form id="bk-f" novalidate>
+    <label>Họ và tên<input id="bk-name" autocomplete="name" required></label>
+    <div class="row2">
+     <label>Số điện thoại<input id="bk-phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+     <label>Số người<select id="bk-qty"></select></label>
+    </div>
+    <label>Email <small>(để nhận thông tin xác nhận)</small><input id="bk-email" type="email" autocomplete="email"></label>
+    <label>Lời nhắn <small>(không bắt buộc)</small><textarea id="bk-note"></textarea></label>
+    <p class="err" id="bk-err" aria-live="polite"></p>
+    <button class="go" type="submit" id="bk-go">Xác nhận đăng ký</button>
+   </form>
+   <p class="demo">Bản chạy thử: lượt đăng ký hiện chỉ lưu trong trình duyệt này.</p>
+  </div>
+  <div id="bk-done-v" class="done" hidden aria-live="polite">
+   <p class="kick">Đăng ký thành công</p>
+   <h3 style="margin-right:0">hẹn gặp bạn!</h3>
+   <div class="code" id="bk-code">NBT-0000</div>
+   <div class="sum" id="bk-sum"></div>
+   <button class="go" type="button" data-close style="width:100%">Xong</button>
+   <p class="demo">Bản chạy thử: lượt đăng ký hiện chỉ lưu trong trình duyệt này.</p>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="adm" aria-labelledby="adm-t">
+ <div class="box">
+  <button class="x" type="button" data-close aria-label="Đóng">✕</button>
+  <h3 id="adm-t">danh sách đăng ký</h3>
+  <form id="adm-login" hidden><p class="kick">Nhập mã quản lý để xem danh sách.</p><div class="tools"><input id="adm-key" type="password" autocomplete="current-password" aria-label="Mã quản lý" placeholder="Mã quản lý"><button class="go" type="submit">Xem danh sách</button></div><p id="adm-lerr" class="err" aria-live="polite"></p></form>
+  <div id="adm-main">
+  <p class="kick" id="adm-kick">Thống kê theo từng hoạt động. Bản chạy thử: dữ liệu chỉ nằm trong trình duyệt này.</p>
+  <div class="stats" id="adm-stats"></div>
+  <div class="tools">
+   <input id="adm-q" type="search" placeholder="Tìm tên, số điện thoại, mã…" aria-label="Tìm">
+   <select id="adm-f" aria-label="Lọc theo hoạt động"></select>
+   <button class="go" type="button" id="adm-copy">Sao chép CSV</button>
+  </div>
+  <div class="tw"><table><thead><tr><th>Mã</th><th>Lúc đặt</th><th>Hoạt động</th><th>Họ tên</th><th>Điện thoại</th><th>Email</th><th>Số người</th><th>Lời nhắn</th><th></th></tr></thead><tbody id="adm-rows"></tbody></table></div>
+  <textarea id="csv" readonly aria-label="Dữ liệu CSV" hidden></textarea>
+  <div class="danger"><button class="go ghost" type="button" id="adm-clear">Xoá toàn bộ dữ liệu thử</button><span id="adm-msg" aria-live="polite"></span></div>
+  </div>
+ </div>
+</dialog>
+
+<script>
+{
+const ACT={
+ viet:{k:'No-phone gatherings',t:'cùng viết',when:'Thứ Bảy 26/12/2026',time:'14:00 – 16:00',cap:20,fee:'100K (bao gồm 01 đồ uống)',p:'VI'},
+ doc:{k:'No-phone gatherings',t:'cùng đọc',when:'Chủ Nhật 27/12/2026',time:'14:00 – 16:00',cap:20,fee:'100K (bao gồm 01 đồ uống)',p:'DO'},
+ ve:{k:'No-phone gatherings',t:'cùng vẽ',when:'Thứ Bảy 26/12/2026',time:'14:00 – 16:00',cap:20,fee:'100K (bao gồm 01 đồ uống)',p:'VE'},
+ film:{k:'Xem phim',t:'All of a Sudden',when:'Thứ Bảy 2/1/2027',time:'18:15 – 22:30',cap:35,fee:'Miễn phí, donation-based',p:'PH'}
+};
+const KEY='nbt-dangky-v1';
+const API='/*API*/';
+let remote=null;
+if(API)document.querySelectorAll('.demo').forEach(p=>p.hidden=true);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mem=[];
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return mem}};
+const save=a=>{mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+const taken=(a,list)=>API?((remote&&+remote[a])||0):(list||load()).filter(b=>b.act===a&&!b.cx).reduce((s,b)=>s+(+b.qty||0),0);
+const cnt=(a,list)=>list.filter(b=>b.act===a&&!b.cx).reduce((s,b)=>s+(+b.qty||0),0);
+const left=a=>Math.max(0,ACT[a].cap-taken(a));
+const fmt=ts=>{const d=new Date(ts);const p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`};
+
+function syncButtons(){
+ document.querySelectorAll('.reg').forEach(b=>{const l=left(b.dataset.act);b.disabled=l<=0;b.textContent=l<=0?'Hết chỗ':'Đăng ký'});
+}
+
+
+/* booking dialog */
+const dlg=$('#bk');let cur=null;
+function setLeft(a){
+ const A=ACT[a],l=left(a),q=$('#bk-qty'),was=+q.value||1;
+ $('#bk-left').textContent=`${l} / ${A.cap}`;$('#bk-bar').style.width=`${(A.cap-l)/A.cap*100}%`;
+ q.innerHTML=Array.from({length:Math.max(1,Math.min(5,l))},(_,i)=>`<option>${i+1}</option>`).join('');q.value=String(Math.min(was,q.options.length));
+ $('#bk-go').disabled=l<=0;$('#bk-go').textContent=l<=0?'Đã hết chỗ':'Xác nhận đăng ký';
+}
+async function refresh(){
+ if(!API)return;
+ try{const r=await fetch(API+'/seats',{cache:'no-store'});const j=await r.json();if(j&&j.taken){remote=j.taken;syncButtons();if(dlg.open&&cur&&!$('#bk-form-v').hidden)setLeft(cur)}}catch(e){}
+}
+function openBk(a){
+ cur=a;const A=ACT[a];
+ $('#bk-k').textContent=A.k;$('#bk-t').textContent=A.t;
+ $('#bk-meta').innerHTML=`<li>Ngày: <b>${esc(A.when)}</b></li><li>Giờ: <b>${esc(A.time)}</b></li><li>Địa điểm: <b>Tipsy Art, Lầu 2, 6B Nguyễn Cảnh Chân</b></li><li>Phí tham gia: <b>${esc(A.fee)}</b></li>`;
+ $('#bk-qty').value='1';setLeft(a);$('#bk-err').textContent='';
+ $('#bk-form-v').hidden=false;$('#bk-done-v').hidden=true;
+ dlg.showModal();setTimeout(()=>$('#bk-name').focus(),30);
+ refresh();
+}
+function showDone(code,name,qty){
+ const A=ACT[cur];$('#bk-f').reset();$('#bk-code').textContent=code;
+ $('#bk-sum').innerHTML=[['Hoạt động',A.t],['Thời gian',`${A.when}, ${A.time}`],['Họ tên',name],['Số người',qty],['Phí tham gia',A.fee],['Chỗ còn lại',`${left(cur)} / ${A.cap}`]].map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+ $('#bk-form-v').hidden=true;$('#bk-done-v').hidden=false;
+ syncButtons();if(!API)renderAdm();
+}
+let sending=false;
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.reg');if(r&&!r.disabled){openBk(r.dataset.act);return}
+ const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close()}
+});
+[dlg,$('#adm')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+const mkCode=p=>{const s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<4;i++)c+=s[Math.floor(Math.random()*s.length)];return `${p}-${c}`};
+$('#bk-f').addEventListener('submit',async e=>{
+ e.preventDefault();if(sending)return;const err=$('#bk-err');err.textContent='';
+ const name=$('#bk-name').value.trim(),phone=$('#bk-phone').value.replace(/[\s.\-]/g,''),email=$('#bk-email').value.trim(),qty=+$('#bk-qty').value||1,note=$('#bk-note').value.trim();
+ if(!name){err.textContent='Bạn cho biết họ tên nhé.';$('#bk-name').focus();return}
+ if(!/^(\+?84|0)\d{9,10}$/.test(phone)){err.textContent='Số điện thoại chưa đúng (ví dụ 0901234567).';$('#bk-phone').focus();return}
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Email chưa đúng định dạng.';$('#bk-email').focus();return}
+ if(API){
+  const go=$('#bk-go'),a=cur;sending=true;go.disabled=true;go.textContent='Đang gửi…';
+  try{
+   const r=await fetch(API+'/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({act:a,name,phone,email,qty,note})});
+   const j=await r.json();if(j&&j.taken){remote=j.taken;syncButtons()}
+   if(j&&j.ok){sending=false;showDone(j.code,name,qty);return}
+   err.textContent=j&&j.error==='dup'?`Số điện thoại này đã đăng ký buổi này rồi (mã ${j.code}).`:j&&j.error==='full'?(j.left<=0?'Rất tiếc, buổi này vừa hết chỗ.':`Chỉ còn ${j.left} chỗ.`):'Thông tin chưa hợp lệ, bạn kiểm tra lại giúp mình nhé.';
+  }catch(x){err.textContent='Chưa gửi được. Bạn kiểm tra kết nối mạng rồi thử lại nhé.'}
+  sending=false;setLeft(a);return;
+ }
+ const list=load();
+ const dup=list.find(b=>b.act===cur&&!b.cx&&b.phone===phone);
+ if(dup){err.textContent=`Số điện thoại này đã đăng ký buổi này rồi (mã ${dup.code}).`;return}
+ const l=ACT[cur].cap-taken(cur,list);
+ if(qty>l){err.textContent=l<=0?'Rất tiếc, buổi này vừa hết chỗ.':`Chỉ còn ${l} chỗ.`;return}
+ let code;do{code=mkCode(ACT[cur].p)}while(list.some(b=>b.code===code));
+ list.push({code,act:cur,name,phone,email,qty,note,at:Date.now(),cx:false});save(list);
+ showDone(code,name,qty);
+});
+
+/* manager view, opened with #quan-ly */
+const adm=$('#adm');
+$('#adm-f').innerHTML='<option value="">Tất cả hoạt động</option>'+Object.entries(ACT).map(([k,A])=>`<option value="${k}">${esc(A.t)}</option>`).join('');
+let admList=[],admKey='';
+try{admKey=sessionStorage.getItem('nbt-adm')||''}catch(e){}
+const admData=()=>API?admList:load();
+async function admFetch(opt){
+ const r=await fetch(API+'/bookings',{cache:'no-store',...opt,headers:{authorization:'Bearer '+admKey,'content-type':'application/json'}});
+ if(r.status===401){admKey='';try{sessionStorage.removeItem('nbt-adm')}catch(e){};showLogin('Mã quản lý chưa đúng.');return null}
+ const j=await r.json();if(j&&j.bookings){admList=j.bookings;renderAdm()}return j;
+}
+function showLogin(msg){$('#adm-login').hidden=false;$('#adm-main').hidden=true;$('#adm-lerr').textContent=msg||'';setTimeout(()=>$('#adm-key').focus(),30)}
+async function openAdm(){
+ if(!API){renderAdm();return}
+ $('#adm-kick').textContent='Thống kê theo từng hoạt động. Dữ liệu lưu trên máy chủ, cập nhật mỗi khi mở trang này.';
+ $('#adm-clear').hidden=true;
+ if(!admKey){showLogin();return}
+ $('#adm-login').hidden=true;$('#adm-main').hidden=false;
+ try{await admFetch()}catch(e){$('#adm-msg').textContent='Chưa tải được danh sách, bạn thử lại nhé.'}
+}
+$('#adm-login').addEventListener('submit',e=>{e.preventDefault();admKey=$('#adm-key').value.trim();if(!admKey)return;try{sessionStorage.setItem('nbt-adm',admKey)}catch(x){};$('#adm-key').value='';openAdm()});
+function renderAdm(){
+ const list=admData();
+ $('#adm-stats').innerHTML=Object.entries(ACT).map(([k,A])=>{const t=cnt(k,list),n=list.filter(b=>b.act===k&&!b.cx).length;return `<div class="st"><h4>${esc(A.t)}</h4><p>${esc(A.when)} · ${esc(A.time)}</p><div class="n"><span>Đã đặt <b>${t}</b> / ${A.cap}</span><span>${n} lượt · còn ${A.cap-t}</span></div><div class="bar"><i style="width:${Math.min(100,t/A.cap*100)}%"></i></div></div>`}).join('');
+ const q=$('#adm-q').value.trim().toLowerCase(),f=$('#adm-f').value;
+ const rows=list.filter(b=>(!f||b.act===f)&&(!q||[b.code,b.name,b.phone,b.email].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.at-a.at);
+ $('#adm-rows').innerHTML=rows.length?rows.map(b=>`<tr class="${b.cx?'cx':''}"><td><b>${esc(b.code)}</b></td><td>${esc(fmt(b.at))}</td><td>${esc(ACT[b.act]?.t||b.act)}</td><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td>${esc(b.email)}</td><td>${esc(b.qty)}</td><td>${esc(b.note)}</td><td class="act"><button type="button" data-tog="${esc(b.code)}">${b.cx?'Khôi phục':'Huỷ'}</button></td></tr>`).join(''):`<tr><td colspan="9" class="empty">Chưa có lượt đăng ký nào.</td></tr>`;
+}
+$('#adm-q').addEventListener('input',renderAdm);$('#adm-f').addEventListener('change',renderAdm);
+$('#adm-rows').addEventListener('click',async e=>{const b=e.target.closest('[data-tog]');if(!b)return;const list=admData(),it=list.find(x=>x.code===b.dataset.tog);if(!it)return;
+ if(it.cx&&it.qty>ACT[it.act].cap-cnt(it.act,list)){$('#adm-msg').textContent='Không đủ chỗ để khôi phục lượt này.';return}
+ if(API){b.disabled=true;try{const j=await admFetch({method:'POST',body:JSON.stringify({code:it.code,cancelled:!it.cx})});if(j&&!j.ok)$('#adm-msg').textContent=j.error==='full'?'Không đủ chỗ để khôi phục lượt này.':'Chưa cập nhật được.';else $('#adm-msg').textContent='';refresh()}catch(x){$('#adm-msg').textContent='Chưa cập nhật được, bạn thử lại nhé.'}b.disabled=false;return}
+ it.cx=!it.cx;save(list);renderAdm();syncButtons();$('#adm-msg').textContent='';});
+$('#adm-copy').addEventListener('click',async()=>{
+ const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+ const csv=['Mã,Lúc đặt,Hoạt động,Họ tên,Điện thoại,Email,Số người,Lời nhắn,Trạng thái',...admData().map(b=>[b.code,fmt(b.at),ACT[b.act]?.t,b.name,b.phone,b.email,b.qty,b.note,b.cx?'Đã huỷ':'Giữ chỗ'].map(q).join(','))].join('\n');
+ const ta=$('#csv');ta.value=csv;ta.hidden=false;
+ try{await navigator.clipboard.writeText(csv);$('#adm-msg').textContent='Đã sao chép CSV.'}catch(e){ta.select();$('#adm-msg').textContent='Hãy chọn và sao chép dữ liệu trong ô bên trên.'}
+});
+let armed=false;
+$('#adm-clear').addEventListener('click',()=>{if(!armed){armed=true;$('#adm-clear').textContent='Bấm lần nữa để xoá hết';$('#adm-msg').textContent='Thao tác này không hoàn tác được.';return}
+ armed=false;save([]);$('#adm-clear').textContent='Xoá toàn bộ dữ liệu thử';$('#adm-msg').textContent='Đã xoá.';renderAdm();syncButtons();});
+function route(){if(location.hash==='#quan-ly'){if(!adm.open)adm.showModal();openAdm()}}
+adm.addEventListener('close',()=>{if(location.hash==='#quan-ly'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
+addEventListener('hashchange',route);
+addEventListener('storage',e=>{if(e.key===KEY){syncButtons();if(adm.open)renderAdm()}});
+syncButtons();route();refresh();
+}
+</script>
+</body>
+</html>

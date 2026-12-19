@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Người Bình Thường</title>
+<meta name="description" content="Triển lãm tranh Người Bình Thường, 26.12.2026 – 3.1.2027 tại Tipsy Art, Sài Gòn. Vào cửa miễn phí. Kèm chuỗi gặp gỡ no-phone gatherings và buổi chiếu phim All of a Sudden.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Người Bình Thường: triển lãm tranh">
+<meta property="og:description" content="26.12.2026 – 3.1.2027, Tipsy Art, Lầu 2, 6B Nguyễn Cảnh Chân. Vào cửa miễn phí.">
+<meta property="og:image" content="https://choichoi.space/i/og.jpg">
+<meta property="og:url" content="https://choichoi.space/">
+<link rel="icon" type="image/png" href="i/icon.png">
+<link rel="apple-touch-icon" href="i/apple-touch-icon.png">
+<meta name="claude:search" content="Trang web triển lãm tranh Người Bình Thường tại Sài Gòn, kèm chuỗi gặp gỡ no-phone gatherings (cùng viết, cùng đọc, cùng vẽ), buổi chiếu phim All of a Sudden và giới thiệu không gian sáng tạo Chơi Chơi. Người xem bấm menu để đi tới từng phần và bấm Đăng ký để mở khung đặt chỗ, xem số chỗ còn lại. Nền mặt nước vẽ tay xanh biển chuyển ngọc, chữ viết tay trắng, chữ máy đánh chữ và nút hồng đỏ.">
+<style>
+@font-face{font-family:"Cascadia";font-style:italic;font-weight:300 700;font-display:swap;src:url(f/cc-italic-vietnamese.woff2) format("woff2");unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:"Cascadia";font-style:italic;font-weight:300 700;font-display:swap;src:url(f/cc-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Cascadia";font-style:italic;font-weight:300 700;font-display:swap;src:url(f/cc-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Cascadia";font-style:normal;font-weight:300 700;font-display:swap;src:url(f/cc-normal-vietnamese.woff2) format("woff2");unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:"Cascadia";font-style:normal;font-weight:300 700;font-display:swap;src:url(f/cc-normal-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Cascadia";font-style:normal;font-weight:300 700;font-display:swap;src:url(f/cc-normal-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Square Peg";src:url(f/squarepeg.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--red:#f4614a;--ink:#fff;--soft:#cfe6ee;--deep:#06263f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#0b3b5e}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--ink);font:400 16px/1.5 "Cascadia",ui-monospace,Menlo,Consolas,monospace;overflow-x:clip;background:transparent}
+a{color:inherit}
+#bg{position:fixed;inset:0;z-index:-1;background:#0b3b5e url(i/bgfix.jpg) center/cover no-repeat}
+.stage{container-type:inline-size;max-width:1800px;margin:0 auto}
+.cv{--u:calc(100cqw / 4080);position:relative;height:calc(var(--h) * var(--u))}
+.hcanvas,.nav,.artists,.lead,.cards,.card,.fbody,.fcol,.lienhe{display:contents}
+.im,.t,.pill{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u));margin:0}
+.im{height:auto;display:block}
+.logo img{display:block;width:100%;height:auto}
+.t{font-size:calc(var(--fs) * var(--u));line-height:1.2;font-weight:400;transform:rotate(var(--r,0deg));transform-origin:center}
+.a-center{text-align:center}.a-left{text-align:left}
+.l{font-weight:300}.b{font-weight:600}.it{font-style:italic}
+.ind{display:inline-block;width:calc(230 * var(--u))}
+.t:not(.script){margin-top:calc(-10 * var(--u))}
+.script{font-family:"Square Peg",cursive;line-height:1.1;white-space:nowrap;margin-top:-.2em}
+.navl{text-decoration:none;border-radius:8px}
+.navl:hover{text-decoration:underline;text-underline-offset:.2em}
+.blob{opacity:.302;mix-blend-mode:multiply;pointer-events:none}
+.pill{height:calc(var(--h) * var(--u));border-radius:0;background:url(i/btn-viet.webp) center/100% 100% no-repeat;color:#fff;border:0;font:400 calc(75 * var(--u))/1 "Cascadia",monospace;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.pill{padding:calc(14 * var(--u)) 0 0}
+.pill.free{background-image:url(i/btn-pill.webp)}
+.reg[data-act=doc]{background-image:url(i/btn-doc.webp)}.reg[data-act=ve]{background-image:url(i/btn-ve.webp)}.reg[data-act=film]{background-image:url(i/btn-film.webp)}
+.lh.fb{background-image:url(i/btn-doc.webp)}
+.lh{transition:transform .15s,filter .15s}.lh:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.reg{cursor:pointer;transition:transform .15s,filter .15s}
+.reg:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.reg[disabled]{cursor:not-allowed;transform:none;filter:grayscale(1) brightness(.75)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.reg{transition:none}}
+
+/* phone: the hero stays as designed, the rest reflows */
+@media(max-width:760px){
+ .cv{height:auto;padding:44px 20px}
+ .cv .t,.cv .pill,.cv .im{position:static;width:auto;transform:none}
+ .hero{padding:0}
+ .hcanvas{margin-top:86px}
+ .cv .hcanvas .logo{top:-72px;left:50%;width:120px;transform:translateX(-50%)}
+ .hcanvas{display:block;position:relative;height:calc(3100 * var(--u))}
+ .hcanvas .im{position:absolute;width:calc(var(--w) * var(--u))}
+ .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px 16px 0}
+ .cv .navl{font-size:15px;line-height:1;padding:12px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+ .cv .t{font-size:15px;line-height:1.55;margin-top:0}
+ .cv .label{font-size:17px;text-align:center;margin:0}
+ .cv .script{font-size:64px;text-align:center;line-height:1;white-space:normal;margin:4px 0 18px}
+ .cv .card .script{font-size:66px;margin:0 0 12px}
+ .cv .art{font-size:18px;line-height:1.45;column-count:2;column-gap:18px;text-align:center;max-width:340px;margin:0 auto}
+ .cv .small{font-size:15px;margin-bottom:12px;text-align:center;white-space:nowrap}
+ .cv .small br{display:none}
+ .intro{display:flex;flex-direction:column}
+ .ind{width:2.5em}
+ .artists{display:block;margin:36px 0 0}
+ .deco{width:62%;max-width:260px;margin:0 auto 10px}
+ .cv .pill{width:fit-content;height:auto;min-height:48px;padding:0 30px;font-size:15px;margin:22px auto 0}
+ .lead{display:flex;align-items:center;justify-content:center;gap:14px}
+ .cv .pal{width:120px;flex:none;margin:0}
+ .tease{text-align:left}
+ .cards{display:grid;gap:22px;margin-top:30px}
+ .card{display:flex;flex-direction:column;justify-content:center;position:relative;width:min(100%,330px);aspect-ratio:.56;margin:0 auto;padding:40px 34px 46px;box-sizing:border-box;text-align:center}
+ .cv .card .blob{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:0}
+ .card>:not(.blob){position:relative;z-index:1;left:auto;top:auto}
+ .fbody,.fcol{display:block}
+ .cv .poster{width:100%;max-width:420px;margin:24px auto}
+ .ftxt{text-align:left}
+ .cv .logo2{width:210px;margin:14px auto 18px}
+ .about{text-align:center;padding-bottom:64px}
+ .lienhe{display:flex;justify-content:center;gap:14px;margin-top:26px}
+ .cv .lienhe .pill{margin:0;min-width:128px}
+}
+
+/* dialogs */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);width:calc(100% - 24px);max-width:520px;max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:rgba(2,16,30,.8)}
+.box{position:relative;background:linear-gradient(170deg,#0d4468,#06263f 70%);border:1px solid rgba(255,255,255,.22);border-radius:28px;padding:30px 26px 26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+.x:hover{background:var(--red)}
+.box h3{font:400 58px/1 "Square Peg",cursive;margin:0 46px 4px 0}
+.kick{font-size:14px;color:var(--soft);margin:0}
+.meta{list-style:none;padding:0;margin:14px 0 16px;display:grid;gap:4px;font-size:15px}
+.meta b{font-weight:600}
+.seats{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;margin-bottom:18px}
+.seats p{display:flex;justify-content:space-between;gap:10px;margin:0 0 8px;font-size:14px}
+.seats p b{font-size:18px;font-weight:600}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:99px}
+form{display:grid;gap:12px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+label small{font-weight:300;color:var(--soft)}
+input,select,textarea{width:100%;font:16px "Cascadia",monospace;color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.3);border-radius:12px;padding:11px 14px;min-height:46px}
+select option{color:#000}
+textarea{min-height:72px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+.err{color:#ffb3ba;font-size:14px;font-weight:600;min-height:1.2em;margin:0}
+.go{min-height:50px;border:0;border-radius:999px;background:var(--red);color:#fff;font:600 16px "Cascadia",monospace;cursor:pointer}
+.go:hover{filter:brightness(1.1)}
+.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.5)}
+.demo{font-size:12.5px;color:var(--soft);margin:12px 0 0;line-height:1.4}
+.done{text-align:center}
+.code{display:inline-block;font:600 28px "Cascadia",monospace;background:#fff;color:var(--deep);padding:6px 18px;border-radius:12px;transform:rotate(-2deg);margin:10px 0 14px}
+.sum{text-align:left;background:rgba(255,255,255,.08);border-radius:16px;padding:6px 16px;margin:6px 0 16px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.sum div:last-child{border:0}
+.sum span{color:var(--soft)}.sum b{text-align:right;font-weight:600}
+[hidden]{display:none!important}
+
+/* manager view */
+#adm{max-width:1100px}
+#adm .box{padding:28px 24px}
+#adm h3{font-size:56px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0 20px}
+.st{background:rgba(255,255,255,.08);border-radius:16px;padding:14px}
+.st h4{font:400 40px/1 "Square Peg",cursive;margin:0}
+.st p{margin:2px 0 10px;font-size:13px;color:var(--soft)}
+.st .n{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:13px}
+.st .n b{font-size:24px;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center}
+.tools input,.tools select{width:auto;flex:1 1 180px}
+.tools .go{padding:0 18px;min-height:46px;font-size:14px}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.15)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:13.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+th{font-weight:600;color:var(--soft);background:rgba(255,255,255,.05)}
+tr.cx td{opacity:.45;text-decoration:line-through}tr.cx td.act{opacity:1;text-decoration:none}
+td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:34px}
+.empty{text-align:center;color:var(--soft);padding:26px}
+#csv{min-height:110px;font-size:12.5px;margin-top:12px}
+.danger{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--soft)}
+.danger .go{min-height:40px;font-size:13px;padding:0 14px}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main class="stage">
+<header id="top" class="cv hero" style="--h:3100">
+<div class="hcanvas">
+<img class="im photo" src="i/photo.webp" alt="Bốn người ngồi quanh cuộn tranh dài nhiều màu, cùng vẽ trên sàn" style="--x:727;--y:0;--w:3353" width="3353" height="3058">
+<img class="im ttl" src="i/title.webp" alt="người bình thường" style="--x:241;--y:411;--w:2040" width="2040" height="1052">
+<img class="im dts" src="i/dates.webp" alt="Từ 26.12.2026 đến 3.1.2027" style="--x:452;--y:1401;--w:1018" width="1018" height="326">
+<img class="im km" src="i/khaimac.webp" alt="Khai mạc 10:00 Thứ Bảy 26.12" style="--x:2830;--y:2444;--w:888" width="888" height="464">
+<a class="im logo" href="#top" style="--x:266;--y:169;--w:637"><img src="i/logoc.webp" alt="Chơi Chơi" width="637" height="282"></a>
+</div>
+<nav class="nav" aria-label="Các phần của trang">
+<a class="t navl a-center" style="--x:921;--y:267;--w:534;--fs:75.0" href="#gioi-thieu">Giới thiệu</a><a class="t navl a-center" style="--x:1433;--y:210;--w:534;--fs:75.0" href="#trien-lam">Triển lãm</a><a class="t navl a-center" style="--x:1871;--y:306;--w:534;--fs:75.0" href="#gap-go">Gặp gỡ</a><a class="t navl a-center" style="--x:2286;--y:220;--w:534;--fs:75.0" href="#xem-phim">Xem Phim</a><a class="t navl a-center" style="--x:3179;--y:290;--w:742;--fs:75.0" href="#ve-choi-choi">Về Chơi Chơi</a>
+</nav>
+</header>
+<section id="gioi-thieu" class="cv intro" style="--h:2060">
+<div class="t body para a-left" style="--x:432;--y:59;--w:2277;--fs:75.0"><span class="l"><i class="ind"></i>Người bình thường thường không sống được bằng nghề vẽ tranh, nhưng vẽ tranh là để </span><span class="l it">được sống</span><span class="l">. <br><br><i class="ind"></i>Sống thôi mà, sao phải vẽ? – có lẽ bạn sẽ hỏi. Nhưng nếu thay “vẽ” bằng bất kỳ hành vi nào khác, chẳng phải cũng như rứa cả sao? Sống thôi mà, sao phải bận rộn thế? Sống thôi mà, sao phải yêu ghét sân si? Sống thôi mà, sao phải hỏi lằm hỏi lốn? <br><br><i class="ind"></i>Những tác phẩm trong triển lãm này không nhất thiết là câu trả lời, cũng chẳng gắng đặt vấn đề gì lớn lao ghê gớm. Chúng hết sức bình thường, y như những người vẽ chúng. Chúng vốn là một phần đời sống của họ. Tranh treo lên rồi, ai đồng thanh thì tương ứng, ai đồng khí thì tương cầu, ai nghĩ rằng mấy thứ này AI cũng vẽ được thì… thôi?<br><br><i class="ind"></i>Cùng diễn ra trong tuần triển lãm là vài sự kiện nhỏ nhắn để người bình thường gặp gỡ, trò chuyện, tiếp ứng nhau, để thấy vẻ đẹp kỳ lạ phi thường trong mỗi người đều có thể chạm đến, và điều đó, xét cho cùng, cũng bình thường.</span></div>
+<div class="artists">
+<div class="t body small a-left" style="--x:2919;--y:170;--w:701;--fs:83.3"><span class="l it">Nhóm hoạ sĩ <br>tham gia <br>triển lãm:</span></div>
+<div class="t art a-left" style="--x:2920;--y:568;--w:888;--fs:91.7">Hải Dương<br>Nha Đam<br>Daila Vân<br>Khánh Linh <br>Trang Nguyễn<br>Xanh Biếc<br>Thuỳ Dương<br>Nam Phương<br>Phương Thảo<br>Hồ An <br>Bút Chì</div>
+</div>
+</section>
+<section id="trien-lam" class="cv expo" style="--h:2490">
+<img class="im deco" src="i/supplies.webp" alt="Bút chì màu và hộp màu nước" style="--x:1754;--y:37;--w:837" width="837" height="465" loading="lazy" decoding="async">
+<p class="t label a-center" style="--x:1370;--y:584;--w:1236;--fs:107.7">TRIỂN LÃM TRANH</p>
+<h2 class="t script a-center" style="--x:777;--y:751;--w:2513;--fs:496.3;--r:-1.14deg">người bình thường</h2>
+<div class="t body info a-center" style="--x:1330;--y:1210;--w:1416;--fs:75.0"><span class="l">Giờ mở cửa<br></span><span class="b">10:00 - 17:00<br></span><br><span class="l">Thời gian<br></span><span class="b">26/12/2026 - 3/1/2027<br></span><br><span class="l">Địa điểm:<br></span><span class="b">TIPSY ART<br>Lầu 2, Số 6B Nguyễn Cảnh Chân,<br>P. Cầu Ông Lãnh, Tp. HCM</span></div>
+<span class="pill free" style="--x:1544;--y:2231;--w:963;--h:190">Vào cửa miễn phí</span>
+</section>
+<section id="gap-go" class="cv gather" style="--h:3750">
+<p class="t label a-center" style="--x:1358;--y:186;--w:1236;--fs:107.7">CHUỖI GẶP GỠ</p>
+<h2 class="t script a-center" style="--x:25;--y:303;--w:4026;--fs:496.3;--r:-1.14deg">no-phone gatherings</h2>
+<div class="lead">
+<img class="im deco pal" src="i/palette.webp" alt="Hộp màu nước và bảng pha màu" style="--x:1412;--y:736;--w:695" width="695" height="610" loading="lazy" decoding="async">
+<div class="t body tease a-left" style="--x:2216;--y:702;--w:802;--fs:75.0">host bởi<br>hoạ sĩ Bút Chì</div>
+</div>
+<div class="cards"><article class="card" id="c-viet">
+<img class="im blob" src="i/blob1.webp" alt="" style="--x:128;--y:1095;--w:1346" width="1346" height="2494" loading="lazy" decoding="async">
+<h3 class="t script sub a-center" style="--x:213;--y:1268;--w:1178;--fs:496.3;--r:-1.14deg">cùng viết</h3>
+<div class="t body ctxt a-center" style="--x:314;--y:1794;--w:865;--fs:75.0"><span class="it">và trò chuyện về những điều mình đang viết.<br></span><span class="l"><br>Thời gian<br></span><span class="b">14:00 - 16:00 <br>26/12/2026<br></span><br><span class="l">Số lượng tối đa<br></span><span class="b">20 chỗ<br><br></span><span class="l">Phí tham gia<br></span><span class="b">100K<br>(bao gồm <br>01 đồ uống)</span></div>
+<button type="button" class="pill reg" data-act="viet" style="--x:487;--y:3256;--w:548;--h:191">Đăng ký</button>
+</article><article class="card" id="c-doc">
+<img class="im blob" src="i/blob2.webp" alt="" style="--x:1417;--y:1179;--w:1396" width="1396" height="2520" loading="lazy" decoding="async">
+<h3 class="t script sub a-center" style="--x:1454;--y:1381;--w:1178;--fs:496.3;--r:-1.14deg">cùng đọc</h3>
+<div class="t body ctxt a-center" style="--x:1619;--y:1927;--w:807;--fs:75.0"><span class="it">và trò chuyện về những cuốn sách mình đang đọc.<br></span><span class="l"><br>Thời gian<br></span><span class="b">14:00 - 16:00 <br>27/12/2026<br></span><br><span class="l">Số lượng tối đa<br></span><span class="b">20 chỗ<br><br></span><span class="l">Phí tham gia<br></span><span class="b">100K<br>(bao gồm <br>01 đồ uống)</span></div>
+<button type="button" class="pill reg" data-act="doc" style="--x:1770;--y:3356;--w:549;--h:192">Đăng ký</button>
+</article><article class="card" id="c-ve">
+<img class="im blob" src="i/blob3.webp" alt="" style="--x:2758;--y:977;--w:1213" width="1213" height="2543" loading="lazy" decoding="async">
+<h3 class="t script sub a-center" style="--x:2707;--y:1112;--w:1178;--fs:496.3;--r:-1.14deg">cùng vẽ</h3>
+<div class="t body ctxt a-center" style="--x:2897;--y:1666;--w:880;--fs:75.0"><span class="it">và trò chuyện về những bức tranh mình đang vẽ.<br></span><span class="l"><br>Thời gian<br></span><span class="b">14:00 - 16:00 <br>26/12/2026<br></span><br><span class="l">Số lượng tối đa<br></span><span class="b">20 chỗ<br><br></span><span class="l">Phí tham gia<br></span><span class="b">100K<br>(bao gồm <br>01 đồ uống)</span></div>
+<button type="button" class="pill reg" data-act="ve" style="--x:3027;--y:3130;--w:549;--h:192">Đăng ký</button>
+</article></div>
+</section>
+<section id="xem-phim" class="cv film" style="--h:4272">
+<p class="t label a-center" style="--x:1366;--y:196;--w:1236;--fs:107.7">XEM PHIM</p>
+<h2 class="t script a-center" style="--x:937;--y:333;--w:2368;--fs:496.3;--r:-1.14deg">All of a Sudden</h2>
+<p class="t label sub2 a-center" style="--x:532;--y:764;--w:3227;--fs:107.7">(Soudain, 2026), đạo diễn Ryusuke Hamaguchi</p>
+<div class="fbody">
+<img class="im poster" src="i/poster.webp" alt="Poster phim All of a Sudden của Ryusuke Hamaguchi" style="--x:332;--y:1052;--w:1689" width="1689" height="2502" loading="lazy" decoding="async">
+<div class="fcol">
+<div class="t body ftxt a-left" style="--x:2142;--y:1055;--w:1733;--fs:75.0"><span class="l it">Ở ngoại ô Paris, Marie-Lou (Virginie Efira) điều hành viện dưỡng lão &quot;Khu Vườn Tự Do&quot;. Cô đang cố đưa vào một cách chăm sóc mới, lấy việc lắng nghe và giữ phẩm giá cho người già làm gốc, dù chính nhân viên của cô phản đối. Rồi cô tình cờ gặp Mari (Tao Okamoto), một đạo diễn sân khấu người Nhật đang mang bệnh nan y. Từ đó hai người phụ nữ thành bạn thân. Họ nói chuyện với nhau bằng tiếng Pháp, tiếng Nhật và cả những khoảng lặng, về sự sống, cái chết và cách con người chăm sóc nhau.</span><span class="l"> <br><br>Đây là phim đầu tiên Ryusuke Hamaguchi làm ngoài Nhật Bản. Phim giúp Efira và Okamoto cùng nhận giải Nữ diễn viên xuất sắc tại Cannes 2026, và được Nhật Bản chọn gửi đi tranh giải Oscar.<br><br>Phim dài 196 phút. Trò chuyện 45 phút.<br>Host bởi đạo diễn Sĩ Đăng.<br><br>Đây là buổi chiếu phim không thu phí, chỉ dành cho mục đích thưởng thức và nghiên cứu. <br><br>Thời gian: Từ 18:15 - 22:30<br>Ngày: 2/1/2027<br><br>Số chỗ ngồi tối đa: 35 chỗ</span></div>
+<button type="button" class="pill reg" data-act="film" style="--x:2132;--y:3915;--w:549;--h:192">Đăng ký</button>
+</div>
+</div>
+</section>
+<footer id="ve-choi-choi" class="cv about" style="--h:1910">
+<p class="t label a-center" style="--x:1889;--y:122;--w:358;--fs:107.7">VỀ</p>
+<img class="im logo2" src="i/logo2c.webp" alt="Chơi Chơi" style="--x:1688;--y:248;--w:823" width="823" height="365" loading="lazy" decoding="async">
+<div class="t body abt a-center" style="--x:1031;--y:716;--w:2151;--fs:75.0">Chơi Chơi là một không gian sáng tạo tại Sài Gòn, Việt Nam. Là phiên bản mới nhất của Toa Tàu (2014-2018) và Chơi Studio (2019-2026), Chơi Chơi mở các lớp học nghệ thuật, khởi xướng các hoạt động cộng đồng, và cung cấp các sản phẩm/tác phẩm như sách, tranh, workshop, show diễn...vv...</div>
+<div class="lienhe">
+<a class="pill lh" href="mailto:choichoi.space@gmail.com" style="--x:1521;--y:1450;--w:549;--h:192" aria-label="Gửi email cho Chơi Chơi: choichoi.space@gmail.com">Email</a>
+<a class="pill lh fb" href="https://www.facebook.com/choichoispace/" target="_blank" rel="noopener" style="--x:2150;--y:1450;--w:549;--h:192" aria-label="Facebook của Chơi Chơi (mở thẻ mới)">Facebook</a>
+</div>
+</footer>
+</main>
+
+<dialog id="bk" aria-labelledby="bk-t">
+ <div class="box">
+  <button class="x" type="button" data-close aria-label="Đóng">✕</button>
+  <div id="bk-form-v">
+   <p class="kick" id="bk-k">No-phone gatherings</p>
+   <h3 id="bk-t">cùng viết</h3>
+   <ul class="meta" id="bk-meta"></ul>
+   <div class="seats"><p><span>Chỗ còn lại</span><b id="bk-left">20 / 20</b></p><div class="bar"><i id="bk-bar" style="width:0%"></i></div></div>
+   <form id="bk-f" novalidate>
+    <label>Họ và tên<input id="bk-name" autocomplete="name" required></label>
+    <div class="row2">
+     <label>Số điện thoại<input id="bk-phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+     <label>Số người<select id="bk-qty"></select></label>
+    </div>
+    <label>Email <small>(để nhận thông tin xác nhận)</small><input id="bk-email" type="email" autocomplete="email"></label>
+    <label>Lời nhắn <small>(không bắt buộc)</small><textarea id="bk-note"></textarea></label>
+    <p class="err" id="bk-err" aria-live="polite"></p>
+    <button class="go" type="submit" id="bk-go">Xác nhận đăng ký</button>
+   </form>
+   <p class="demo">Bản chạy thử: lượt đăng ký hiện chỉ lưu trong trình duyệt này.</p>
+  </div>
+  <div id="bk-done-v" class="done" hidden aria-live="polite">
+   <p class="kick">Đăng ký thành công</p>
+   <h3 style="margin-right:0">hẹn gặp bạn!</h3>
+   <div class="code" id="bk-code">NBT-0000</div>
+   <div class="sum" id="bk-sum"></div>
+   <button class="go" type="button" data-close style="width:100%">Xong</button>
+   <p class="demo">Bản chạy thử: lượt đăng ký hiện chỉ lưu trong trình duyệt này.</p>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="adm" aria-labelledby="adm-t">
+ <div class="box">
+  <button class="x" type="button" data-close aria-label="Đóng">✕</button>
+  <h3 id="adm-t">danh sách đăng ký</h3>
+  <form id="adm-login" hidden><p class="kick">Nhập mã quản lý để xem danh sách.</p><div class="tools"><input id="adm-key" type="password" autocomplete="current-password" aria-label="Mã quản lý" placeholder="Mã quản lý"><button class="go" type="submit">Xem danh sách</button></div><p id="adm-lerr" class="err" aria-live="polite"></p></form>
+  <div id="adm-main">
+  <p class="kick" id="adm-kick">Thống kê theo từng hoạt động. Bản chạy thử: dữ liệu chỉ nằm trong trình duyệt này.</p>
+  <div class="stats" id="adm-stats"></div>
+  <div class="tools">
+   <input id="adm-q" type="search" placeholder="Tìm tên, số điện thoại, mã…" aria-label="Tìm">
+   <select id="adm-f" aria-label="Lọc theo hoạt động"></select>
+   <button class="go" type="button" id="adm-copy">Sao chép CSV</button>
+  </div>
+  <div class="tw"><table><thead><tr><th>Mã</th><th>Lúc đặt</th><th>Hoạt động</th><th>Họ tên</th><th>Điện thoại</th><th>Email</th><th>Số người</th><th>Lời nhắn</th><th></th></tr></thead><tbody id="adm-rows"></tbody></table></div>
+  <textarea id="csv" readonly aria-label="Dữ liệu CSV" hidden></textarea>
+  <div class="danger"><button class="go ghost" type="button" id="adm-clear">Xoá toàn bộ dữ liệu thử</button><span id="adm-msg" aria-live="polite"></span></div>
+  </div>
+ </div>
+</dialog>
+
+<script>
+{
+const ACT={
+ viet:{k:'No-phone gatherings',t:'cùng viết',when:'Thứ Bảy 26/12/2026',time:'14:00 – 16:00',cap:20,fee:'100K (bao gồm 01 đồ uống)',p:'VI'},
+ doc:{k:'No-phone gatherings',t:'cùng đọc',when:'Chủ Nhật 27/12/2026',time:'14:00 – 16:00',cap:20,fee:'100K (bao gồm 01 đồ uống)',p:'DO'},
+ ve:{k:'No-phone gatherings',t:'cùng vẽ',when:'Thứ Bảy 26/12/2026',time:'14:00 – 16:00',cap:20,fee:'100K (bao gồm 01 đồ uống)',p:'VE'},
+ film:{k:'Xem phim',t:'All of a Sudden',when:'Thứ Bảy 2/1/2027',time:'18:15 – 22:30',cap:35,fee:'Miễn phí, donation-based',p:'PH'}
+};
+const KEY='nbt-dangky-v1';
+const API='/api';
+let remote=null;
+if(API)document.querySelectorAll('.demo').forEach(p=>p.hidden=true);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mem=[];
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return mem}};
+const save=a=>{mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+const taken=(a,list)=>API?((remote&&+remote[a])||0):(list||load()).filter(b=>b.act===a&&!b.cx).reduce((s,b)=>s+(+b.qty||0),0);
+const cnt=(a,list)=>list.filter(b=>b.act===a&&!b.cx).reduce((s,b)=>s+(+b.qty||0),0);
+const left=a=>Math.max(0,ACT[a].cap-taken(a));
+const fmt=ts=>{const d=new Date(ts);const p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`};
+
+function syncButtons(){
+ document.querySelectorAll('.reg').forEach(b=>{const l=left(b.dataset.act);b.disabled=l<=0;b.textContent=l<=0?'Hết chỗ':'Đăng ký'});
+}
+
+
+/* booking dialog */
+const dlg=$('#bk');let cur=null;
+function setLeft(a){
+ const A=ACT[a],l=left(a),q=$('#bk-qty'),was=+q.value||1;
+ $('#bk-left').textContent=`${l} / ${A.cap}`;$('#bk-bar').style.width=`${(A.cap-l)/A.cap*100}%`;
+ q.innerHTML=Array.from({length:Math.max(1,Math.min(5,l))},(_,i)=>`<option>${i+1}</option>`).join('');q.value=String(Math.min(was,q.options.length));
+ $('#bk-go').disabled=l<=0;$('#bk-go').textContent=l<=0?'Đã hết chỗ':'Xác nhận đăng ký';
+}
+async function refresh(){
+ if(!API)return;
+ try{const r=await fetch(API+'/seats',{cache:'no-store'});const j=await r.json();if(j&&j.taken){remote=j.taken;syncButtons();if(dlg.open&&cur&&!$('#bk-form-v').hidden)setLeft(cur)}}catch(e){}
+}
+function openBk(a){
+ cur=a;const A=ACT[a];
+ $('#bk-k').textContent=A.k;$('#bk-t').textContent=A.t;
+ $('#bk-meta').innerHTML=`<li>Ngày: <b>${esc(A.when)}</b></li><li>Giờ: <b>${esc(A.time)}</b></li><li>Địa điểm: <b>Tipsy Art, Lầu 2, 6B Nguyễn Cảnh Chân</b></li><li>Phí tham gia: <b>${esc(A.fee)}</b></li>`;
+ $('#bk-qty').value='1';setLeft(a);$('#bk-err').textContent='';
+ $('#bk-form-v').hidden=false;$('#bk-done-v').hidden=true;
+ dlg.showModal();setTimeout(()=>$('#bk-name').focus(),30);
+ refresh();
+}
+function showDone(code,name,qty){
+ const A=ACT[cur];$('#bk-f').reset();$('#bk-code').textContent=code;
+ $('#bk-sum').innerHTML=[['Hoạt động',A.t],['Thời gian',`${A.when}, ${A.time}`],['Họ tên',name],['Số người',qty],['Phí tham gia',A.fee],['Chỗ còn lại',`${left(cur)} / ${A.cap}`]].map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+ $('#bk-form-v').hidden=true;$('#bk-done-v').hidden=false;
+ syncButtons();if(!API)renderAdm();
+}
+let sending=false;
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.reg');if(r&&!r.disabled){openBk(r.dataset.act);return}
+ const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close()}
+});
+[dlg,$('#adm')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+const mkCode=p=>{const s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<4;i++)c+=s[Math.floor(Math.random()*s.length)];return `${p}-${c}`};
+$('#bk-f').addEventListener('submit',async e=>{
+ e.preventDefault();if(sending)return;const err=$('#bk-err');err.textContent='';
+ const name=$('#bk-name').value.trim(),phone=$('#bk-phone').value.replace(/[\s.\-]/g,''),email=$('#bk-email').value.trim(),qty=+$('#bk-qty').value||1,note=$('#bk-note').value.trim();
+ if(!name){err.textContent='Bạn cho biết họ tên nhé.';$('#bk-name').focus();return}
+ if(!/^(\+?84|0)\d{9,10}$/.test(phone)){err.textContent='Số điện thoại chưa đúng (ví dụ 0901234567).';$('#bk-phone').focus();return}
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Email chưa đúng định dạng.';$('#bk-email').focus();return}
+ if(API){
+  const go=$('#bk-go'),a=cur;sending=true;go.disabled=true;go.textContent='Đang gửi…';
+  try{
+   const r=await fetch(API+'/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({act:a,name,phone,email,qty,note})});
+   const j=await r.json();if(j&&j.taken){remote=j.taken;syncButtons()}
+   if(j&&j.ok){sending=false;showDone(j.code,name,qty);return}
+   err.textContent=j&&j.error==='dup'?`Số điện thoại này đã đăng ký buổi này rồi (mã ${j.code}).`:j&&j.error==='full'?(j.left<=0?'Rất tiếc, buổi này vừa hết chỗ.':`Chỉ còn ${j.left} chỗ.`):'Thông tin chưa hợp lệ, bạn kiểm tra lại giúp mình nhé.';
+  }catch(x){err.textContent='Chưa gửi được. Bạn kiểm tra kết nối mạng rồi thử lại nhé.'}
+  sending=false;setLeft(a);return;
+ }
+ const list=load();
+ const dup=list.find(b=>b.act===cur&&!b.cx&&b.phone===phone);
+ if(dup){err.textContent=`Số điện thoại này đã đăng ký buổi này rồi (mã ${dup.code}).`;return}
+ const l=ACT[cur].cap-taken(cur,list);
+ if(qty>l){err.textContent=l<=0?'Rất tiếc, buổi này vừa hết chỗ.':`Chỉ còn ${l} chỗ.`;return}
+ let code;do{code=mkCode(ACT[cur].p)}while(list.some(b=>b.code===code));
+ list.push({code,act:cur,name,phone,email,qty,note,at:Date.now(),cx:false});save(list);
+ showDone(code,name,qty);
+});
+
+/* manager view, opened with #quan-ly */
+const adm=$('#adm');
+$('#adm-f').innerHTML='<option value="">Tất cả hoạt động</option>'+Object.entries(ACT).map(([k,A])=>`<option value="${k}">${esc(A.t)}</option>`).join('');
+let admList=[],admKey='';
+try{admKey=sessionStorage.getItem('nbt-adm')||''}catch(e){}
+const admData=()=>API?admList:load();
+async function admFetch(opt){
+ const r=await fetch(API+'/bookings',{cache:'no-store',...opt,headers:{authorization:'Bearer '+admKey,'content-type':'application/json'}});
+ if(r.status===401){admKey='';try{sessionStorage.removeItem('nbt-adm')}catch(e){};showLogin('Mã quản lý chưa đúng.');return null}
+ const j=await r.json();if(j&&j.bookings){admList=j.bookings;renderAdm()}return j;
+}
+function showLogin(msg){$('#adm-login').hidden=false;$('#adm-main').hidden=true;$('#adm-lerr').textContent=msg||'';setTimeout(()=>$('#adm-key').focus(),30)}
+async function openAdm(){
+ if(!API){renderAdm();return}
+ $('#adm-kick').textContent='Thống kê theo từng hoạt động. Dữ liệu lưu trên máy chủ, cập nhật mỗi khi mở trang này.';
+ $('#adm-clear').hidden=true;
+ if(!admKey){showLogin();return}
+ $('#adm-login').hidden=true;$('#adm-main').hidden=false;
+ try{await admFetch()}catch(e){$('#adm-msg').textContent='Chưa tải được danh sách, bạn thử lại nhé.'}
+}
+$('#adm-login').addEventListener('submit',e=>{e.preventDefault();admKey=$('#adm-key').value.trim();if(!admKey)return;try{sessionStorage.setItem('nbt-adm',admKey)}catch(x){};$('#adm-key').value='';openAdm()});
+function renderAdm(){
+ const list=admData();
+ $('#adm-stats').innerHTML=Object.entries(ACT).map(([k,A])=>{const t=cnt(k,list),n=list.filter(b=>b.act===k&&!b.cx).length;return `<div class="st"><h4>${esc(A.t)}</h4><p>${esc(A.when)} · ${esc(A.time)}</p><div class="n"><span>Đã đặt <b>${t}</b> / ${A.cap}</span><span>${n} lượt · còn ${A.cap-t}</span></div><div class="bar"><i style="width:${Math.min(100,t/A.cap*100)}%"></i></div></div>`}).join('');
+ const q=$('#adm-q').value.trim().toLowerCase(),f=$('#adm-f').value;
+ const rows=list.filter(b=>(!f||b.act===f)&&(!q||[b.code,b.name,b.phone,b.email].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.at-a.at);
+ $('#adm-rows').innerHTML=rows.length?rows.map(b=>`<tr class="${b.cx?'cx':''}"><td><b>${esc(b.code)}</b></td><td>${esc(fmt(b.at))}</td><td>${esc(ACT[b.act]?.t||b.act)}</td><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td>${esc(b.email)}</td><td>${esc(b.qty)}</td><td>${esc(b.note)}</td><td class="act"><button type="button" data-tog="${esc(b.code)}">${b.cx?'Khôi phục':'Huỷ'}</button></td></tr>`).join(''):`<tr><td colspan="9" class="empty">Chưa có lượt đăng ký nào.</td></tr>`;
+}
+$('#adm-q').addEventListener('input',renderAdm);$('#adm-f').addEventListener('change',renderAdm);
+$('#adm-rows').addEventListener('click',async e=>{const b=e.target.closest('[data-tog]');if(!b)return;const list=admData(),it=list.find(x=>x.code===b.dataset.tog);if(!it)return;
+ if(it.cx&&it.qty>ACT[it.act].cap-cnt(it.act,list)){$('#adm-msg').textContent='Không đủ chỗ để khôi phục lượt này.';return}
+ if(API){b.disabled=true;try{const j=await admFetch({method:'POST',body:JSON.stringify({code:it.code,cancelled:!it.cx})});if(j&&!j.ok)$('#adm-msg').textContent=j.error==='full'?'Không đủ chỗ để khôi phục lượt này.':'Chưa cập nhật được.';else $('#adm-msg').textContent='';refresh()}catch(x){$('#adm-msg').textContent='Chưa cập nhật được, bạn thử lại nhé.'}b.disabled=false;return}
+ it.cx=!it.cx;save(list);renderAdm();syncButtons();$('#adm-msg').textContent='';});
+$('#adm-copy').addEventListener('click',async()=>{
+ const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+ const csv=['Mã,Lúc đặt,Hoạt động,Họ tên,Điện thoại,Email,Số người,Lời nhắn,Trạng thái',...admData().map(b=>[b.code,fmt(b.at),ACT[b.act]?.t,b.name,b.phone,b.email,b.qty,b.note,b.cx?'Đã huỷ':'Giữ chỗ'].map(q).join(','))].join('\n');
+ const ta=$('#csv');ta.value=csv;ta.hidden=false;
+ try{await navigator.clipboard.writeText(csv);$('#adm-msg').textContent='Đã sao chép CSV.'}catch(e){ta.select();$('#adm-msg').textContent='Hãy chọn và sao chép dữ liệu trong ô bên trên.'}
+});
+let armed=false;
+$('#adm-clear').addEventListener('click',()=>{if(!armed){armed=true;$('#adm-clear').textContent='Bấm lần nữa để xoá hết';$('#adm-msg').textContent='Thao tác này không hoàn tác được.';return}
+ armed=false;save([]);$('#adm-clear').textContent='Xoá toàn bộ dữ liệu thử';$('#adm-msg').textContent='Đã xoá.';renderAdm();syncButtons();});
+function route(){if(location.hash==='#quan-ly'){if(!adm.open)adm.showModal();openAdm()}}
+adm.addEventListener('close',()=>{if(location.hash==='#quan-ly'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
+addEventListener('hashchange',route);
+addEventListener('storage',e=>{if(e.key===KEY){syncButtons();if(adm.open)renderAdm()}});
+syncButtons();route();refresh();
+}
+</script>
+</body>
+</html>

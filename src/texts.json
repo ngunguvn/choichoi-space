@@ -1,0 +1,834 @@
+[
+{
+"name": "Triển lãm",
+"bbox": [
+1505,
+190,
+1893,
+266
+],
+"x": 1433.0253716127356,
+"y": 210.33800438134847,
+"w": 534.2294767724109,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Triển lãm",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931167
+}
+]
+},
+{
+"name": "Giới thiệu",
+"bbox": [
+970,
+262,
+1405,
+338
+],
+"x": 921.0253716127356,
+"y": 267.33800438134847,
+"w": 534.2294767724109,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Giới thiệu",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931167
+}
+]
+},
+{
+"name": "TRIỂN LÃM TRANH",
+"bbox": [
+1518,
+5708,
+2452,
+5823
+],
+"x": 1370.082421306343,
+"y": 5744.405515306098,
+"w": 1235.820420714445,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "TRIỂN LÃM TRANH",
+"f": "'CascadiaCode-Regular'",
+"s": 107.74950434356093
+}
+]
+},
+{
+"name": "Giờ mở cửa 10:00 - 17:00  Thời gian 26/12/2026 - 3/1/2027  Địa ",
+"bbox": [
+1384,
+6363,
+2678,
+7253
+],
+"x": 1330.0253716127365,
+"y": 6370.338004381352,
+"w": 1416.0721735414845,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Giờ mở cửa\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931164
+},
+{
+"t": "10:00 - 17:00\r",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931164
+},
+{
+"t": "\r",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931164
+},
+{
+"t": "Thời gian\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931164
+},
+{
+"t": "26/12/2026 - 3/1/2027\r",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931164
+},
+{
+"t": "\r",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931164
+},
+{
+"t": "Địa điểm:\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931164
+},
+{
+"t": "TIPSY ART\rLầu 2, Số 6B Nguyễn Cảnh Chân,\rP. Cầu Ông Lãnh, Tp. HCM",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931164
+}
+]
+},
+{
+"name": "và trò chuyện về những điều mình đang viết.  Thời gian 14:00 - ",
+"bbox": [
+400,
+9427,
+1097,
+10778
+],
+"x": 314.02537161273654,
+"y": 9444.338004381358,
+"w": 864.9126523771021,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "và trò chuyện về những điều mình đang viết.\r",
+"f": "'CascadiaCode-Italic'",
+"s": 75.00000098931163
+},
+{
+"t": "\rThời gian\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931163
+},
+{
+"t": "14:00 - 16:00 \r26/12/2026\r",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931163
+},
+{
+"t": "\r",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931163
+},
+{
+"t": "Số lượng tối đa\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931163
+},
+{
+"t": "20 chỗ\r\r",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931163
+},
+{
+"t": "Phí tham gia\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931163
+},
+{
+"t": "100K\r(bao gồm \r01 đồ uống)",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931163
+}
+]
+},
+{
+"name": "và trò chuyện về những cuốn sách mình đang đọc.  Thời gian 14:0",
+"bbox": [
+1676,
+9560,
+2373,
+10911
+],
+"x": 1619.0253716127363,
+"y": 9577.338152806944,
+"w": 806.999974817465,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "và trò chuyện về những cuốn sách mình đang đọc.\r",
+"f": "'CascadiaCode-Italic'",
+"s": 75.00000098931164
+},
+{
+"t": "\rThời gian\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931164
+},
+{
+"t": "14:00 - 16:00 \r27/12/2026\r",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931164
+},
+{
+"t": "\r",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931164
+},
+{
+"t": "Số lượng tối đa\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931164
+},
+{
+"t": "20 chỗ\r\r",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931164
+},
+{
+"t": "Phí tham gia\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931164
+},
+{
+"t": "100K\r(bao gồm \r01 đồ uống)",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931164
+}
+]
+},
+{
+"name": "cất điện thoại sang một bên và...",
+"bbox": [
+2200,
+8382,
+2953,
+8563
+],
+"x": 2195.0253716127363,
+"y": 8400.338004381356,
+"w": 801.8919221447726,
+"rot": 0.0,
+"j": 0,
+"runs": [
+{
+"t": "cất điện thoại sang một bên và...",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931169
+}
+]
+},
+{
+"name": "Vào cửa miễn phí",
+"bbox": [
+1689,
+7436,
+2386,
+7531
+],
+"x": 1638.0253716127365,
+"y": 7459.338004381352,
+"w": 802.3405920600732,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Vào cửa miễn phí",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931164
+}
+]
+},
+{
+"name": "Đăng ký",
+"bbox": [
+614,
+10970,
+918,
+11048
+],
+"x": 367.02537161273654,
+"y": 10975.338004381352,
+"w": 802.3405920600732,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Đăng ký",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931164
+}
+]
+},
+{
+"name": "Đăng ký",
+"bbox": [
+1879,
+11062,
+2183,
+11140
+],
+"x": 1632.0253716127365,
+"y": 11067.338004381352,
+"w": 802.3405920600732,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Đăng ký",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931164
+}
+]
+},
+{
+"name": "Đăng ký",
+"bbox": [
+2240,
+15099,
+2544,
+15177
+],
+"x": 1993.0253716127363,
+"y": 15104.338004381352,
+"w": 802.3405920600732,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Đăng ký",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931164
+}
+]
+},
+{
+"name": "Đăng ký copy",
+"bbox": [
+3136,
+10836,
+3440,
+10914
+],
+"x": 2889.0253716127363,
+"y": 10841.338004381352,
+"w": 802.3405920600732,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Đăng ký",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931164
+}
+]
+},
+{
+"name": "người bình thường",
+"bbox": [
+924,
+5856,
+3176,
+6415
+],
+"x": 777.1087048070885,
+"y": 5910.914657520923,
+"w": 2513.3647603467543,
+"rot": -1.1396159703214026,
+"j": 2,
+"runs": [
+{
+"t": "người bình thường",
+"f": "'SquarePeg-Regular'",
+"s": 496.2991721121237
+}
+]
+},
+{
+"name": "CHUỖI GẶP GỠ",
+"bbox": [
+1601,
+7795,
+2356,
+7937
+],
+"x": 1358.388770410834,
+"y": 7835.964996056466,
+"w": 1235.820420714445,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "CHUỖI GẶP GỠ",
+"f": "'CascadiaCode-Regular'",
+"s": 107.74950434356093
+}
+]
+},
+{
+"name": "XEM PHIM",
+"bbox": [
+1734,
+11600,
+2229,
+11675
+],
+"x": 1365.959184930329,
+"y": 11595.781602097042,
+"w": 1235.820420714445,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "XEM PHIM",
+"f": "'CascadiaCode-Regular'",
+"s": 107.74950434356093
+}
+]
+},
+{
+"name": "VỀ",
+"bbox": [
+2007,
+15491,
+2128,
+15601
+],
+"x": 1888.959184930329,
+"y": 15521.781602097042,
+"w": 357.9226020002052,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "VỀ",
+"f": "'CascadiaCode-Regular'",
+"s": 107.74950434356093
+}
+]
+},
+{
+"name": "(Soudain, 2026), đạo diễn Ryusuke Hamaguchi",
+"bbox": [
+802,
+12131,
+3492,
+12268
+],
+"x": 531.959184930329,
+"y": 12163.781602097042,
+"w": 3226.6738709612787,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "(Soudain, 2026), đạo diễn Ryusuke Hamaguchi",
+"f": "'CascadiaCode-Regular'",
+"s": 107.74950434356093
+}
+]
+},
+{
+"name": "no-phone gatherings",
+"bbox": [
+760,
+7906,
+3327,
+8463
+],
+"x": 25.108704807088543,
+"y": 7976.914657520923,
+"w": 4025.9638459354746,
+"rot": -1.1396159703214026,
+"j": 2,
+"runs": [
+{
+"t": "no-phone gatherings",
+"f": "'SquarePeg-Regular'",
+"s": 496.2991721121237
+}
+]
+},
+{
+"name": "All of a Sudden",
+"bbox": [
+1114,
+11681,
+3144,
+12077
+],
+"x": 937.1087048070885,
+"y": 11732.914657520923,
+"w": 2367.782637458745,
+"rot": -1.1396159703214026,
+"j": 2,
+"runs": [
+{
+"t": "All of a Sudden",
+"f": "'SquarePeg-Regular'",
+"s": 496.2991721121237
+}
+]
+},
+{
+"name": "cùng viết",
+"bbox": [
+283,
+8947,
+1340,
+9418
+],
+"x": 213.10870480708854,
+"y": 8917.914657520927,
+"w": 1178.1710976135078,
+"rot": -1.1396159703215356,
+"j": 2,
+"runs": [
+{
+"t": "cùng viết",
+"f": "'SquarePeg-Regular'",
+"s": 496.2991721121237
+}
+]
+},
+{
+"name": "và trò chuyện về những bức tranh mình đang vẽ.  Thời gian 14:00",
+"bbox": [
+2900,
+9299,
+3770,
+10650
+],
+"x": 2897.0253716127363,
+"y": 9316.338004381358,
+"w": 879.9746278464875,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "và trò chuyện về những bức tranh mình đang vẽ.\r",
+"f": "'CascadiaCode-Italic'",
+"s": 75.00000098931166
+},
+{
+"t": "\rThời gian\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931166
+},
+{
+"t": "14:00 - 16:00 \r26/12/2026\r",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931166
+},
+{
+"t": "\r",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931166
+},
+{
+"t": "Số lượng tối đa\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931166
+},
+{
+"t": "20 chỗ\r\r",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931166
+},
+{
+"t": "Phí tham gia\r",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931166
+},
+{
+"t": "100K\r(bao gồm \r01 đồ uống)",
+"f": "'CascadiaCode-SemiBold'",
+"s": 75.00000098931166
+}
+]
+},
+{
+"name": "cùng vẽ",
+"bbox": [
+2877,
+8846,
+3759,
+9260
+],
+"x": 2707.1087048070885,
+"y": 8761.914657520927,
+"w": 1178.1710976135078,
+"rot": -1.1396159703215356,
+"j": 2,
+"runs": [
+{
+"t": "cùng vẽ",
+"f": "'SquarePeg-Regular'",
+"s": 496.2991721121237
+}
+]
+},
+{
+"name": "cùng đọc",
+"bbox": [
+1538,
+9013,
+2567,
+9531
+],
+"x": 1454.1087048070885,
+"y": 9030.914657520927,
+"w": 1178.1710976135078,
+"rot": -1.1396159703215356,
+"j": 2,
+"runs": [
+{
+"t": "cùng đọc",
+"f": "'SquarePeg-Regular'",
+"s": 496.2991721121237
+}
+]
+},
+{
+"name": "Gặp gỡ",
+"bbox": [
+2008,
+302,
+2268,
+379
+],
+"x": 1871.0253716127354,
+"y": 306.33800438134847,
+"w": 534.2294767724109,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Gặp gỡ",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931167
+}
+]
+},
+{
+"name": "Xem Phim",
+"bbox": [
+2379,
+219,
+2724,
+276
+],
+"x": 2286.0253716127354,
+"y": 220.33800438134847,
+"w": 534.2294767724109,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Xem Phim",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931167
+}
+]
+},
+{
+"name": "Về Chơi Chơi",
+"bbox": [
+3287,
+272,
+3810,
+346
+],
+"x": 3179.0253716127354,
+"y": 290.33800438134847,
+"w": 742.2037999869858,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Về Chơi Chơi",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931167
+}
+]
+},
+{
+"name": "          Người bình thường thường không sống được bằng nghề vẽ",
+"bbox": [
+435,
+3136,
+2666,
+5122
+],
+"x": 432.02537161273654,
+"y": 3159.3380043813486,
+"w": 2276.8028005087144,
+"rot": 0.0,
+"j": 0,
+"runs": [
+{
+"t": "\t\t\t\t\t\t\t\t\t\tNgười bình thường thường không sống được bằng nghề vẽ tranh, nhưng vẽ tranh là để ",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931169
+},
+{
+"t": "được sống",
+"f": "'CascadiaCode-LightItalic'",
+"s": 75.00000098931169
+},
+{
+"t": ". \r\r\t\t\t\t\t\t\t\t\t\tSống thôi mà, sao phải vẽ? – có lẽ bạn sẽ hỏi. Nhưng nếu thay “vẽ” bằng bất kỳ hành vi nào khác, chẳng phải cũng như rứa cả sao? Sống thôi mà, sao phải bận rộn thế? Sống thôi mà, sao phải yêu ghét sân si? Sống thôi mà, sao phải hỏi lằm hỏi lốn? \r\r\t\t\t\t\t\t\t\t\t\tNhững tác phẩm trong triển lãm này không nhất thiết là câu trả lời, cũng chẳng gắng đặt vấn đề gì lớn lao ghê gớm. Chúng hết sức bình thường, y như những người vẽ chúng. Chúng vốn là một phần đời sống của họ. Tranh treo lên rồi, ai đồng thanh thì tương ứng, ai đồng khí thì tương cầu, ai nghĩ rằng mấy thứ này AI cũng vẽ được thì… thôi?\r\r\t\t\t\t\t\t\t\t\t\tCùng diễn ra trong tuần triển lãm là vài sự kiện nhỏ nhắn để người bình thường gặp gỡ, trò chuyện, tiếp ứng nhau, để thấy vẻ đẹp kỳ lạ phi thường trong mỗi người đều có thể chạm đến, và điều đó, xét cho cùng, cũng bình thường.",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931169
+}
+]
+},
+{
+"name": "Hải Dương Nha Đam Daila Vân Khánh Linh  Trang Nguyễn Xanh Biếc ",
+"bbox": [
+2923,
+3658,
+3561,
+4836
+],
+"x": 2920.0253716127363,
+"y": 3668.3380043813486,
+"w": 887.5989037312746,
+"rot": 0.0,
+"j": 0,
+"runs": [
+{
+"t": "Hải Dương\rNha Đam\rDaila Vân\rKhánh Linh \rTrang Nguyễn\rXanh Biếc\rThuỳ Dương\rNam Phương\rPhương Thảo\rHồ An \rBút Chì\r",
+"f": "'CascadiaCode-Regular'",
+"s": 91.66666222924881
+}
+]
+},
+{
+"name": "Nhóm hoạ sĩ tham gia triển lãm:",
+"bbox": [
+2922,
+3264,
+3458,
+3532
+],
+"x": 2919.0253716127363,
+"y": 3269.5752837551668,
+"w": 701.1529757531392,
+"rot": 0.0,
+"j": 0,
+"runs": [
+{
+"t": "Nhóm hoạ sĩ\rtham gia\rtriển lãm:",
+"f": "'CascadiaCode-LightItalic'",
+"s": 83.33333246686719
+}
+]
+},
+{
+"name": "Ở ngoại ô Paris, Marie-Lou (Virginie Efira) điều hành viện dưỡn",
+"bbox": [
+2142,
+12441,
+3849,
+14959
+],
+"x": 2142.0253716127363,
+"y": 12455.338004381349,
+"w": 1732.6924090570758,
+"rot": 0.0,
+"j": 0,
+"runs": [
+{
+"t": "Ở ngoại ô Paris, Marie-Lou (Virginie Efira) điều hành viện dưỡng lão \"Khu Vườn Tự Do\". Cô đang cố đưa vào một cách chăm sóc mới, lấy việc lắng nghe và giữ phẩm giá cho người già làm gốc, dù chính nhân viên của cô phản đối. Rồi cô tình cờ gặp Mari (Tao Okamoto), một đạo diễn sân khấu người Nhật đang mang bệnh nan y. Từ đó hai người phụ nữ thành bạn thân. Họ nói chuyện với nhau bằng tiếng Pháp, tiếng Nhật và cả những khoảng lặng, về sự sống, cái chết và cách con người chăm sóc nhau.",
+"f": "'CascadiaCode-LightItalic'",
+"s": 75.00000098931169
+},
+{
+"t": " \r\rĐây là phim đầu tiên Ryusuke Hamaguchi làm ngoài Nhật Bản. Phim giúp Efira và Okamoto cùng nhận giải Nữ diễn viên xuất sắc tại Cannes 2026, và được Nhật Bản chọn gửi đi tranh giải Oscar.\r\rPhim dài 196 phút. Trò chuyện 45 phút.\rHost bởi đạo diễn Sĩ Đăng.\r\rĐây là buổi chiếu phim không thu phí, chỉ dành cho mục đích thưởng thức và nghiên cứu. \r\rSố chỗ ngồi tối đa: 35 chỗ",
+"f": "'CascadiaCode-Light'",
+"s": 75.00000098931169
+}
+]
+},
+{
+"name": "Chơi Chơi là một không gian sáng tạo tại Sài Gòn, Việt Nam. Là ",
+"bbox": [
+1034,
+16110,
+3176,
+16638
+],
+"x": 1031.0253716127363,
+"y": 16116.338004381349,
+"w": 2151.230026367441,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Chơi Chơi là một không gian sáng tạo tại Sài Gòn, Việt Nam. Là phiên bản mới nhất của Toa Tàu (2014-2018) và Chơi Studio (2019-2026), Chơi Chơi mở các lớp học nghệ thuật, khởi xướng các hoạt động cộng đồng, và cung cấp các sản phẩm/tác phẩm như sách, tranh, workshop, show diễn...vv...",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931169
+}
+]
+},
+{
+"name": "Thông tin liên hệ xin gửi về choichoi.space@gmail.com",
+"bbox": [
+1523,
+16755,
+2743,
+16936
+],
+"x": 1060.0253716127363,
+"y": 16773.33800438135,
+"w": 2151.230026367441,
+"rot": 0.0,
+"j": 2,
+"runs": [
+{
+"t": "Thông tin liên hệ xin gửi về\r",
+"f": "'CascadiaCode-Regular'",
+"s": 75.00000098931169
+},
+{
+"t": "choichoi.space@gmail.com",
+"f": "'CascadiaCode-Italic'",
+"s": 75.00000098931169
+}
+]
+}
+]
