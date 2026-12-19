@@ -22,6 +22,12 @@ for _t in T:
         _r = _t['runs'][1]
         assert '\r\rSố chỗ ngồi' in _r['t']
         _t['runs'][1] = dict(_r, t=_r['t'].replace('\r\rSố chỗ ngồi', '\r\rThời gian: Từ 18:00 - 22:30\rNgày: 1/1/2027\r\rSố chỗ ngồi'))
+        # Ngu 20/12 00:17: câu "không thu phí" mới, đặt lên trên câu "Phim dài 196 phút"
+        _x = _t['runs'][1]['t']
+        _old = '\r\rĐây là buổi chiếu phim không thu phí, chỉ dành cho mục đích thưởng thức và nghiên cứu. '
+        assert _old in _x and '\r\rPhim dài 196 phút' in _x
+        _x = _x.replace(_old, '').replace('\r\rPhim dài 196 phút', '\r\rĐây là buổi chiếu phim không thu phí, chỉ dành cho mục đích thưởng thức và nghiên cứu. Người xem có thể donate cho ban tổ chức để cover chi phí nước uống và địa điểm.\r\rPhim dài 196 phút')
+        _t['runs'][1] = dict(_t['runs'][1], t=_x)
     if _t['name'].strip() == 'no-phone gatherings':
         _t['y'] -= 24
 def find(prefix, bbox_y=None):
