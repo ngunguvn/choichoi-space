@@ -26,7 +26,9 @@ for _t in T:
         _x = _t['runs'][1]['t']
         _old = '\r\rĐây là buổi chiếu phim không thu phí, chỉ dành cho mục đích thưởng thức và nghiên cứu. '
         assert _old in _x and '\r\rPhim dài 196 phút' in _x
-        _x = _x.replace(_old, '').replace('\r\rPhim dài 196 phút', '\r\rĐây là buổi chiếu phim không thu phí, chỉ dành cho mục đích thưởng thức và nghiên cứu. Người xem có thể donate cho ban tổ chức để cover chi phí nước uống và địa điểm.\r\rPhim dài 196 phút')
+        # Ngu 20/12 00:21: bỏ hẳn câu đó, thêm dòng chi phí dưới số chỗ ngồi
+        assert _x.count('Số chỗ ngồi tối đa: 35 chỗ') == 1
+        _x = _x.replace(_old, '').replace('Số chỗ ngồi tối đa: 35 chỗ', 'Số chỗ ngồi tối đa: 35 chỗ\rChi phí: miễn phí, donation-based.')
         _t['runs'][1] = dict(_t['runs'][1], t=_x)
     if _t['name'].strip() == 'no-phone gatherings':
         _t['y'] -= 24
