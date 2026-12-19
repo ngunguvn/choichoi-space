@@ -70,11 +70,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .cv .stk.artists{display:block}
  .cv .card .stk>*{position:relative;z-index:1;left:auto;top:auto}
  .hero{padding:0}
- .hcanvas{margin-top:86px}
- .cv .hcanvas .logo{top:-72px;left:50%;width:120px;transform:translateX(-50%)}
+ .hcanvas{margin-top:0}
+ .cv .hcanvas .logo{top:calc(100% + 20px);left:50%;width:120px;transform:translateX(-50%)}
  .hcanvas{display:block;position:relative;height:calc(3100 * var(--u))}
  .hcanvas .im{position:absolute;width:calc(var(--w) * var(--u))}
- .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px 16px 0}
+ .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:96px 16px 0}
  .cv .navl{font-size:15px;line-height:1;padding:12px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
  .cv .t{font-size:15px;line-height:1.55;margin-top:0}
  .cv .label{font-size:17px;text-align:center;margin:0}
@@ -234,7 +234,7 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
 <img class="im poster" src="i/poster.webp" alt="Poster phim All of a Sudden của Ryusuke Hamaguchi" style="--x:332;--y:1052;--w:1689" width="1689" height="2502" loading="lazy" decoding="async">
 <div class="fcol">
 <div class="stk al" style="--x:2142;--y:1055;--w:1733">
-<div class="t body ftxt a-left" style="--x:2142;--y:1055;--w:1733;--fs:75.0"><span class="l it">Ở ngoại ô Paris, Marie-Lou (Virginie Efira) điều hành viện dưỡng lão &quot;Khu Vườn Tự Do&quot;. Cô đang cố đưa vào một cách chăm sóc mới, lấy việc lắng nghe và giữ phẩm giá cho người già làm gốc, dù chính nhân viên của cô phản đối. Rồi cô tình cờ gặp Mari (Tao Okamoto), một đạo diễn sân khấu người Nhật đang mang bệnh nan y. Từ đó hai người phụ nữ thành bạn thân. Họ nói chuyện với nhau bằng tiếng Pháp, tiếng Nhật và cả những khoảng lặng, về sự sống, cái chết và cách con người chăm sóc nhau.</span><span class="l"> <br><br>Đây là phim đầu tiên Ryusuke Hamaguchi làm ngoài Nhật Bản. Phim giúp Efira và Okamoto cùng nhận giải Nữ diễn viên xuất sắc tại Cannes 2026, và được Nhật Bản chọn gửi đi tranh giải Oscar.<br><br>Phim dài 196 phút. Trò chuyện 45 phút.<br>Host bởi đạo diễn Sĩ Đăng.<br><br>Đây là buổi chiếu phim không thu phí, chỉ dành cho mục đích thưởng thức và nghiên cứu. <br><br>Thời gian: Từ 18:15 - 22:30<br>Ngày: 2/1/2027<br><br>Số chỗ ngồi tối đa: 35 chỗ</span></div>
+<div class="t body ftxt a-left" style="--x:2142;--y:1055;--w:1733;--fs:75.0"><span class="l it">Ở ngoại ô Paris, Marie-Lou (Virginie Efira) điều hành viện dưỡng lão &quot;Khu Vườn Tự Do&quot;. Cô đang cố đưa vào một cách chăm sóc mới, lấy việc lắng nghe và giữ phẩm giá cho người già làm gốc, dù chính nhân viên của cô phản đối. Rồi cô tình cờ gặp Mari (Tao Okamoto), một đạo diễn sân khấu người Nhật đang mang bệnh nan y. Từ đó hai người phụ nữ thành bạn thân. Họ nói chuyện với nhau bằng tiếng Pháp, tiếng Nhật và cả những khoảng lặng, về sự sống, cái chết và cách con người chăm sóc nhau.</span><span class="l"> <br><br>Đây là phim đầu tiên Ryusuke Hamaguchi làm ngoài Nhật Bản. Phim giúp Efira và Okamoto cùng nhận giải Nữ diễn viên xuất sắc tại Cannes 2026, và được Nhật Bản chọn gửi đi tranh giải Oscar.<br><br>Phim dài 196 phút. Trò chuyện 45 phút.<br>Host bởi đạo diễn Sĩ Đăng.<br><br>Đây là buổi chiếu phim không thu phí, chỉ dành cho mục đích thưởng thức và nghiên cứu. <br><br>Thời gian: Từ 18:00 - 22:30<br>Ngày: 1/1/2027<br><br>Số chỗ ngồi tối đa: 35 chỗ</span></div>
 <button type="button" class="pill reg" data-act="film" style="--x:2132;--y:3027;--w:549;--h:192">Đăng ký</button>
 </div>
 </div>
@@ -311,7 +311,7 @@ const ACT={
  viet:{k:'No-phone gatherings',t:'cùng viết',when:'Thứ Bảy 26/12/2026',time:'14:00 – 16:00',cap:20,fee:'100K (bao gồm 01 đồ uống)',p:'VI'},
  doc:{k:'No-phone gatherings',t:'cùng đọc',when:'Chủ Nhật 27/12/2026',time:'14:00 – 16:00',cap:20,fee:'100K (bao gồm 01 đồ uống)',p:'DO'},
  ve:{k:'No-phone gatherings',t:'cùng vẽ',when:'Thứ Bảy 26/12/2026',time:'14:00 – 16:00',cap:20,fee:'100K (bao gồm 01 đồ uống)',p:'VE'},
- film:{k:'Xem phim',t:'All of a Sudden',when:'Thứ Bảy 2/1/2027',time:'18:15 – 22:30',cap:35,fee:'Miễn phí, donation-based',p:'PH'}
+ film:{k:'Xem phim',t:'All of a Sudden',when:'Thứ Sáu 1/1/2027',time:'18:00 – 22:30',cap:35,fee:'Miễn phí, donation-based',p:'PH'}
 };
 const KEY='nbt-dangky-v1';
 const API='/api';

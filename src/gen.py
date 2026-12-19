@@ -20,7 +20,7 @@ for _t in T:
     if _t['name'].startswith('Ở ngoại ô'):
         _r = _t['runs'][1]
         assert '\r\rSố chỗ ngồi' in _r['t']
-        _t['runs'][1] = dict(_r, t=_r['t'].replace('\r\rSố chỗ ngồi', '\r\rThời gian: Từ 18:15 - 22:30\rNgày: 2/1/2027\r\rSố chỗ ngồi'))
+        _t['runs'][1] = dict(_r, t=_r['t'].replace('\r\rSố chỗ ngồi', '\r\rThời gian: Từ 18:00 - 22:30\rNgày: 1/1/2027\r\rSố chỗ ngồi'))
     if _t['name'].strip() == 'no-phone gatherings':
         _t['y'] -= 24
 def find(prefix, bbox_y=None):
