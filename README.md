@@ -21,6 +21,6 @@ Static site served by a Cloudflare Worker (static assets), deployed automaticall
 - In SePay: Cấu hình Công ty > Cấu hình chung > Cấu trúc mã thanh toán = prefix `CC`, 6 digits, numbers only.
 
 ## Confirmation email (Resend)
-- When a gathering is paid (SePay, or "Đã trả" in the manager view), the Worker emails the visitor once from `Chơi Chơi <ve@choichoi.space>` (`MAIL_FROM` overrides; replies go to choichoi.space@gmail.com, `MAIL_REPLY_TO` overrides). Text in `confirmationEmail` in worker/index.js.
+- When a gathering is paid (SePay, or "Đã trả" in the manager view), the Worker emails the visitor once from `Chơi Chơi <dangky@choichoi.space>` (`MAIL_FROM` overrides; replies go to choichoi.space@gmail.com, `MAIL_REPLY_TO` overrides). Text in `confirmationEmail` in worker/index.js.
 - Needs the secret `RESEND_API_KEY` and choichoi.space verified in Resend (DNS records in Cloudflare). The manager view shows "Đã gửi email" or the error, and has "Gửi lại email".
 - Email is required for paid gatherings, optional for the film.

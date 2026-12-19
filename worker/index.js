@@ -259,7 +259,7 @@ async function sendConfirmation(env, b) {
       method: "POST",
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
       body: JSON.stringify({
-        from: env.MAIL_FROM || "Chơi Chơi <ve@choichoi.space>",
+        from: env.MAIL_FROM || "Chơi Chơi <dangky@choichoi.space>",
         to: [b.email],
         reply_to: env.MAIL_REPLY_TO || "choichoi.space@gmail.com",
         subject, text, html,
