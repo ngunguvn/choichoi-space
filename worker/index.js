@@ -237,7 +237,7 @@ function confirmationEmail(b) {
     ? `Chào ${b.name},\n\n` +
       `Chơi Chơi đã nhận đăng ký ${b.qty} chỗ của bạn ở buổi chiếu phim ${title} (Soudain, 2026) của đạo diễn Ryusuke Hamaguchi.\n\n` +
       `Mã đăng ký: ${b.code}\nNgày: ${a.when}\nGiờ: ${a.time}\nĐịa điểm: ${VENUE}\nBản đồ: ${MAP}\n` +
-      `Chi phí: miễn phí, donation-based.\n\n` +
+      `Phí tham gia: miễn phí, donation-based.\n\n` +
       `Khi đến, bạn chỉ cần đọc tên hoặc mã đăng ký.\n` +
       `Có gì cần hỏi, bạn cứ trả lời email này nhé.\n\nHẹn gặp bạn!\nChơi Chơi\nhttps://choichoi.space`
     : `Chào ${b.name},\n\n` +
