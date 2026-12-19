@@ -16,7 +16,7 @@ _p = B['palette']; B['palette'] = [_p[0]-28, _p[1]+27, _p[2]-28, _p[3]+27]
 for _t in T:
     if _t['name'].startswith('cất điện thoại'):
         _t['x'] += 21; _t['y'] -= 48
-        _t['runs'] = [dict(_t['runs'][0], t='cất điện thoại\rsang một bên và\rtham gia các buổi\rgặp gỡ được điều\rphối bởi hoạ sĩ\rBút Chì', s=_t['runs'][0]['s'] * .85)]  # Ngu 19/12 23:58, theo hình Ngu gửi
+        _t['runs'] = [dict(_t['runs'][0], t='cất điện thoại\rsang một bên và\rtham gia các\rhoạt động được\rđiều phối bởi\rhoạ sĩ Bút Chì', s=_t['runs'][0]['s'] * .85)]  # Ngu 19/12 23:58, theo hình Ngu gửi
         _t['w'] = 1000
     if _t['name'].startswith('Ở ngoại ô'):
         _r = _t['runs'][1]
