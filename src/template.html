@@ -189,7 +189,7 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
      <label>Số điện thoại<input id="bk-phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
      <label>Số người<select id="bk-qty"></select></label>
     </div>
-    <label>Email <small>(để nhận thông tin xác nhận)</small><input id="bk-email" type="email" autocomplete="email"></label>
+    <label>Email <small id="bk-em-h">(không bắt buộc)</small><input id="bk-email" type="email" autocomplete="email"></label>
     <label>Lời nhắn <small>(không bắt buộc)</small><textarea id="bk-note"></textarea></label>
     <p class="err" id="bk-err" aria-live="polite"></p>
     <button class="go" type="submit" id="bk-go">Xác nhận đăng ký</button>
@@ -244,7 +244,7 @@ const ACT={
 };
 const KEY='nbt-dangky-v1';
 const API='/*API*/';
-let remote=null,PAY=null,AUTO=false,HOLD=60,PT=null;
+let remote=null,PAY=null,AUTO=false,HOLD=60,MAIL=false,PT=null;
 const money=v=>Number(v||0).toLocaleString('vi-VN')+'đ';
 const hhmm=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 if(API)document.querySelectorAll('.demo').forEach(p=>p.hidden=true);
@@ -273,12 +273,13 @@ function setLeft(a){
 }
 async function refresh(){
  if(!API)return;
- try{const r=await fetch(API+'/seats',{cache:'no-store'});const j=await r.json();if(j&&'pay' in j){PAY=j.pay;AUTO=!!j.auto;HOLD=+j.hold||60}if(j&&j.taken){remote=j.taken;syncButtons();if(dlg.open&&cur&&!$('#bk-form-v').hidden)setLeft(cur)}}catch(e){}
+ try{const r=await fetch(API+'/seats',{cache:'no-store'});const j=await r.json();if(j&&'pay' in j){PAY=j.pay;AUTO=!!j.auto;HOLD=+j.hold||60;MAIL=!!j.mail}if(j&&j.taken){remote=j.taken;syncButtons();if(dlg.open&&cur&&!$('#bk-form-v').hidden)setLeft(cur)}}catch(e){}
 }
 function openBk(a){
  cur=a;const A=ACT[a];
  $('#bk-k').textContent=A.k;$('#bk-t').textContent=A.t;
  $('#bk-meta').innerHTML=`<li>Ngày: <b>${esc(A.when)}</b></li><li>Giờ: <b>${esc(A.time)}</b></li><li>Địa điểm: <b>Tipsy Art, Lầu 2, 6B Nguyễn Cảnh Chân</b></li><li>Phí tham gia: <b>${esc(A.fee)}</b></li>`;
+ $('#bk-em-h').textContent=API&&A.price?'(để nhận email xác nhận)':'(không bắt buộc)';$('#bk-email').required=!!(API&&A.price);
  $('#bk-qty').value='1';setLeft(a);$('#bk-err').textContent='';
  $('#bk-form-v').hidden=false;$('#bk-done-v').hidden=true;
  dlg.showModal();setTimeout(()=>$('#bk-name').focus(),30);
@@ -310,7 +311,7 @@ function watchPay(code,until){
  PT=setInterval(async()=>{
   if(Date.now()>stop){clearInterval(PT);return}
   try{const r=await fetch(API+'/booking-status?code='+encodeURIComponent(code),{cache:'no-store'});const s=await r.json();
-   if(s.paid){clearInterval(PT);if($('#bk-code').textContent===code){$('#bk-pay').hidden=true;$('#bk-paid').hidden=false;$('#bk-dk').textContent='Đã thanh toán';$('#bk-dh').textContent='hẹn gặp bạn!';if(!dlg.open)dlg.showModal()}refresh()}
+   if(s.paid){clearInterval(PT);if($('#bk-code').textContent===code){$('#bk-pay').hidden=true;$('#bk-paid').textContent='Chơi Chơi đã nhận được tiền. Chỗ của bạn đã được xác nhận.'+(MAIL?' Email xác nhận đang được gửi tới hộp thư của bạn.':'');$('#bk-paid').hidden=false;$('#bk-dk').textContent='Đã thanh toán';$('#bk-dh').textContent='hẹn gặp bạn!';if(!dlg.open)dlg.showModal()}refresh()}
    else if(s.expired||s.cancelled){clearInterval(PT);if($('#bk-code').textContent===code){$('#bk-wait').innerHTML='<span>Đã hết thời gian giữ chỗ. Nếu bạn vừa chuyển khoản, Chơi Chơi sẽ liên hệ lại với bạn.</span>'}}
   }catch(e){}
  },5000);
@@ -328,6 +329,7 @@ $('#bk-f').addEventListener('submit',async e=>{
  const name=$('#bk-name').value.trim(),phone=$('#bk-phone').value.replace(/[\s.\-]/g,''),email=$('#bk-email').value.trim(),qty=+$('#bk-qty').value||1,note=$('#bk-note').value.trim();
  if(!name){err.textContent='Bạn cho biết họ tên nhé.';$('#bk-name').focus();return}
  if(!/^(\+?84|0)\d{9,10}$/.test(phone)){err.textContent='Số điện thoại chưa đúng (ví dụ 0901234567).';$('#bk-phone').focus();return}
+ if(API&&ACT[cur].price&&!email){err.textContent='Bạn cho biết email để nhận xác nhận nhé.';$('#bk-email').focus();return}
  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Email chưa đúng định dạng.';$('#bk-email').focus();return}
  if(API){
   const go=$('#bk-go'),a=cur;sending=true;go.disabled=true;go.textContent='Đang gửi…';
@@ -371,16 +373,18 @@ async function openAdm(){
 }
 $('#adm-login').addEventListener('submit',e=>{e.preventDefault();admKey=$('#adm-key').value.trim();if(!admKey)return;try{sessionStorage.setItem('nbt-adm',admKey)}catch(x){};$('#adm-key').value='';openAdm()});
 const payState=b=>!(b.total>0)?'Miễn phí':b.paid?'Đã trả':b.expired?'Hết hạn giữ chỗ':'Chờ chuyển khoản';
-const payCell=b=>!(b.total>0)?'<span class="pst">Miễn phí</span>':`<span class="pst ${b.paid?'ok':b.expired?'exp':'wait'}">${esc(payState(b))}</span><br><small>${b.paid_amount>0&&b.paid_amount!==b.total?'Đã nhận '+esc(money(b.paid_amount))+' / '+esc(money(b.total)):esc(money(b.total))}</small>`;
+const payCell=b=>!(b.total>0)?'<span class="pst">Miễn phí</span>':`<span class="pst ${b.paid?'ok':b.expired?'exp':'wait'}">${esc(payState(b))}</span><br><small>${b.paid_amount>0&&b.paid_amount!==b.total?'Đã nhận '+esc(money(b.paid_amount))+' / '+esc(money(b.total)):esc(money(b.total))}</small>${b.paid&&b.email?(b.emailed?'<br><small class="pst ok">Đã gửi email</small>':b.email_error?`<br><small class="pst exp" title="${esc(b.email_error)}">Email chưa gửi được</small>`:''):''}`;
 function renderAdm(){
  const list=admData();
  $('#adm-stats').innerHTML=Object.entries(ACT).map(([k,A])=>{const t=cnt(k,list),n=list.filter(b=>b.act===k&&!b.cx&&!b.expired).length,rev=list.filter(b=>b.act===k&&!b.cx&&b.paid).reduce((s,b)=>s+(+b.total||0),0);return `<div class="st"><h4>${esc(A.t)}</h4><p>${esc(A.when)} · ${esc(A.time)}</p><div class="n"><span>Đã đặt <b>${t}</b> / ${A.cap}</span><span>${n} lượt · còn ${A.cap-t}${A.price&&API?` · đã thu ${money(rev)}`:''}</span></div><div class="bar"><i style="width:${Math.min(100,t/A.cap*100)}%"></i></div></div>`}).join('');
  const q=$('#adm-q').value.trim().toLowerCase(),f=$('#adm-f').value;
  const rows=list.filter(b=>(!f||b.act===f)&&(!q||[b.code,b.name,b.phone,b.email].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.at-a.at);
- $('#adm-rows').innerHTML=rows.length?rows.map(b=>`<tr class="${b.cx?'cx':''}"><td><b>${esc(b.code)}</b></td><td>${esc(fmt(b.at))}</td><td>${esc(ACT[b.act]?.t||b.act)}</td><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td>${esc(b.email)}</td><td>${esc(b.qty)}</td><td>${payCell(b)}</td><td>${esc(b.note)}</td><td class="act">${API&&b.total>0&&!b.cx?`<button type="button" data-paid="${esc(b.code)}">${b.paid?'Bỏ đã trả':'Đã trả'}</button> `:''}<button type="button" data-tog="${esc(b.code)}">${b.cx?'Khôi phục':'Huỷ'}</button></td></tr>`).join(''):`<tr><td colspan="10" class="empty">Chưa có lượt đăng ký nào.</td></tr>`;
+ $('#adm-rows').innerHTML=rows.length?rows.map(b=>`<tr class="${b.cx?'cx':''}"><td><b>${esc(b.code)}</b></td><td>${esc(fmt(b.at))}</td><td>${esc(ACT[b.act]?.t||b.act)}</td><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td>${esc(b.email)}</td><td>${esc(b.qty)}</td><td>${payCell(b)}</td><td>${esc(b.note)}</td><td class="act">${API&&b.total>0&&!b.cx?`<button type="button" data-paid="${esc(b.code)}">${b.paid?'Bỏ đã trả':'Đã trả'}</button> `:''}${API&&b.paid&&b.email&&!b.cx?`<button type="button" data-mail="${esc(b.code)}">${b.emailed?'Gửi lại email':'Gửi email'}</button> `:''}<button type="button" data-tog="${esc(b.code)}">${b.cx?'Khôi phục':'Huỷ'}</button></td></tr>`).join(''):`<tr><td colspan="10" class="empty">Chưa có lượt đăng ký nào.</td></tr>`;
 }
 $('#adm-q').addEventListener('input',renderAdm);$('#adm-f').addEventListener('change',renderAdm);
 $('#adm-rows').addEventListener('click',async e=>{
+ const mb=e.target.closest('[data-mail]');
+ if(mb&&API){mb.disabled=true;$('#adm-msg').textContent='Đang gửi email…';try{const j=await admFetch({method:'POST',body:JSON.stringify({code:mb.dataset.mail,resend:true})});const it=j&&j.bookings&&j.bookings.find(x=>x.code===mb.dataset.mail);$('#adm-msg').textContent=it&&it.email_error?'Email chưa gửi được: '+it.email_error:'Đã gửi email.';refresh()}catch(x){$('#adm-msg').textContent='Chưa gửi được, bạn thử lại nhé.'}mb.disabled=false;return}
  const pb=e.target.closest('[data-paid]');
  if(pb&&API){const it=admData().find(x=>x.code===pb.dataset.paid);if(!it)return;pb.disabled=true;try{const j=await admFetch({method:'POST',body:JSON.stringify({code:it.code,paid:!it.paid})});$('#adm-msg').textContent=j&&j.ok?'':'Chưa cập nhật được.';refresh()}catch(x){$('#adm-msg').textContent='Chưa cập nhật được, bạn thử lại nhé.'}pb.disabled=false;return}
  const b=e.target.closest('[data-tog]');if(!b)return;const list=admData(),it=list.find(x=>x.code===b.dataset.tog);if(!it)return;

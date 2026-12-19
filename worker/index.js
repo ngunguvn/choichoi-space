@@ -4,9 +4,9 @@ import { DurableObject } from "cloudflare:workers";
 
 // Keep in step with ACT in src/template.html. price is per person, in đồng (0 = free).
 const ACTS = {
-  viet: { cap: 20, name: "cùng viết", p: "VI", price: 100000 },
-  doc: { cap: 20, name: "cùng đọc", p: "DO", price: 100000 },
-  ve: { cap: 20, name: "cùng vẽ", p: "VE", price: 100000 },
+  viet: { cap: 20, name: "cùng viết", p: "VI", price: 100000, when: "Thứ Bảy 26/12/2026", time: "14:00 – 16:00" },
+  doc: { cap: 20, name: "cùng đọc", p: "DO", price: 100000, when: "Chủ Nhật 27/12/2026", time: "14:00 – 16:00" },
+  ve: { cap: 20, name: "cùng vẽ", p: "VE", price: 100000, when: "Thứ Bảy 26/12/2026", time: "14:00 – 16:00" },
   film: { cap: 35, name: "All of a Sudden", p: "PH", price: 0 },
 };
 // Paid registrations get a SePay payment code: prefix CC + 6 digits (set the same template in SePay).
@@ -37,7 +37,7 @@ export class Bookings extends DurableObject {
       cancelled INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL
     )`);
-    for (const col of ["total INTEGER NOT NULL DEFAULT 0", "paid INTEGER NOT NULL DEFAULT 0", "paid_amount INTEGER NOT NULL DEFAULT 0", "paid_at TEXT"]) {
+    for (const col of ["total INTEGER NOT NULL DEFAULT 0", "paid INTEGER NOT NULL DEFAULT 0", "paid_amount INTEGER NOT NULL DEFAULT 0", "paid_at TEXT", "email_sent_at TEXT", "email_error TEXT"]) {
       try { this.sql.exec(`ALTER TABLE bookings ADD COLUMN ${col}`); } catch (e) { /* already there */ }
     }
     this.sql.exec("CREATE TABLE IF NOT EXISTS payments (txn_id TEXT PRIMARY KEY, code TEXT, amount INTEGER, content TEXT, received_at TEXT NOT NULL)");
@@ -89,7 +89,15 @@ export class Bookings extends DurableObject {
       code: r.code, act: r.act, name: r.name, phone: r.phone, email: r.email, qty: r.qty, note: r.note,
       cx: !!r.cancelled, at: Date.parse(r.created_at),
       total: r.total, paid: !!r.paid, paid_amount: r.paid_amount, paid_at: r.paid_at ? Date.parse(r.paid_at) : null, expired: this.expired(r),
+      emailed: r.email_sent_at ? Date.parse(r.email_sent_at) : null, email_error: r.email_error || "",
     }));
+  }
+
+  get(code) { return this.sql.exec("SELECT * FROM bookings WHERE code = ?", code).toArray()[0] || null; }
+
+  emailResult(code, ok, error) {
+    if (ok) this.sql.exec("UPDATE bookings SET email_sent_at = ?, email_error = NULL WHERE code = ?", new Date().toISOString(), code);
+    else this.sql.exec("UPDATE bookings SET email_error = ? WHERE code = ?", String(error || "").slice(0, 300), code);
   }
 
   status(code) {
@@ -107,14 +115,15 @@ export class Bookings extends DurableObject {
     const done = !r.paid && got >= r.total;
     this.sql.exec("UPDATE bookings SET paid_amount = ?, paid = CASE WHEN ? THEN 1 ELSE paid END, paid_at = CASE WHEN ? THEN ? ELSE paid_at END WHERE id = ?",
       got, done ? 1 : 0, done ? 1 : 0, new Date().toISOString(), r.id);
-    return { matched: true, completed: done };
+    return { matched: true, completed: done, booking: done && !r.cancelled && r.email && !r.email_sent_at ? this.get(code) : null };
   }
 
   setPaid(code, paid) {
-    const r = this.sql.exec("SELECT id FROM bookings WHERE code = ?", code).toArray()[0];
+    const r = this.sql.exec("SELECT * FROM bookings WHERE code = ?", code).toArray()[0];
     if (!r) return { ok: false, error: "missing" };
     this.sql.exec("UPDATE bookings SET paid = ?, paid_at = CASE WHEN ? THEN COALESCE(paid_at, ?) ELSE NULL END WHERE id = ?", paid ? 1 : 0, paid ? 1 : 0, new Date().toISOString(), r.id);
-    return { ok: true };
+    // Marked paid by hand: send the confirmation once, as when SePay reports the transfer.
+    return { ok: true, booking: paid && !r.paid && !r.cancelled && r.email && !r.email_sent_at ? this.get(code) : null };
   }
 
   setCancelled(code, cancelled) {
@@ -158,7 +167,7 @@ async function book(request, env) {
     note: clean(d.note, 500),
   };
   if (!ACTS[act] || !b.name || !/^0\d{9,10}$/.test(b.phone) || !(b.qty >= 1 && b.qty <= 5) ||
-      (b.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email))) {
+      (b.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)) || (ACTS[act].price > 0 && !b.email)) {
     return json({ ok: false, error: "input" }, 400);
   }
   return json(await store(env).book(b));
@@ -171,7 +180,14 @@ async function bookings(request, env) {
     const d = await readJson(request);
     if (!d || typeof d.code !== "string") return json({ ok: false, error: "input" }, 400);
     const code = clean(d.code, 20);
-    const r = "paid" in d ? await s.setPaid(code, !!d.paid) : await s.setCancelled(code, !!d.cancelled);
+    let r;
+    if (d.resend) {
+      // "Gửi lại email" in the manager view.
+      const b = await s.get(code);
+      r = b && b.paid && !b.cancelled && b.email ? { ok: true, booking: b } : { ok: false, error: "noemail" };
+    } else r = "paid" in d ? await s.setPaid(code, !!d.paid) : await s.setCancelled(code, !!d.cancelled);
+    if (r.booking) await sendConfirmation(env, r.booking);
+    delete r.booking;
     return json({ ...r, bookings: await s.list() });
   }
   return json({ ok: true, bookings: await s.list() });
@@ -200,15 +216,70 @@ async function sepayAuthorized(request, env, raw) {
   return false; // nothing configured: refuse
 }
 
+// ---------- confirmation email (Resend) ----------
+// Needs the secret RESEND_API_KEY and choichoi.space verified in Resend. MAIL_FROM overrides the sender.
+const VENUE = "Tipsy Art, Lầu 2, 6B Nguyễn Cảnh Chân, P. Cầu Ông Lãnh, Tp. HCM";
+const MAP = "https://maps.google.com/?q=Tipsy+Art+6B+Nguy%E1%BB%85n+C%E1%BA%A3nh+Ch%C3%A2n";
+const money = (v) => Number(v || 0).toLocaleString("vi-VN") + "đ";
+const escHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+function confirmationEmail(b) {
+  const a = ACTS[b.act] || { name: b.act, when: "", time: "" };
+  const subject = `Chơi Chơi xác nhận chỗ ${a.name} · ${b.code}`;
+  const text =
+    `Chào ${b.name},\n\n` +
+    `Chơi Chơi đã nhận được ${money(b.paid_amount || b.total)} cho ${b.qty} chỗ ở buổi ${a.name} (no-phone gatherings). Chỗ của bạn đã được xác nhận!\n\n` +
+    `Mã đăng ký: ${b.code}\nNgày: ${a.when}\nGiờ: ${a.time}\nĐịa điểm: ${VENUE}\nBản đồ: ${MAP}\n` +
+    `Phí tham gia đã bao gồm 01 đồ uống cho mỗi người.\n\n` +
+    `Khi đến, bạn chỉ cần đọc tên hoặc mã đăng ký.\n` +
+    `Có gì cần hỏi, bạn cứ trả lời email này nhé.\n\nHẹn gặp bạn!\nChơi Chơi\nhttps://choichoi.space`;
+  const body = escHtml(text)
+    .replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="color:#d9452f;text-decoration:underline">${u === MAP ? "Xem trên Google Maps" : u}</a>`)
+    .split(escHtml(b.code)).join(`<b style="background-color:#f4614a;color:#ffffff;padding:2px 8px;border-radius:6px">${escHtml(b.code)}</b>`)
+    .replace(/\n/g, "<br>");
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"></head>
+<body style="margin:0;padding:0;background-color:#eef5f6">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eef5f6" style="background-color:#eef5f6"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:520px;background-color:#ffffff;border-radius:18px;border:1px solid #d9e6e8">
+<tr><td style="padding:28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#173a45">
+<div style="font-size:22px;font-weight:bold;color:#f4614a;margin-bottom:4px">Chơi Chơi</div>
+<div style="font-size:13px;color:#5b7780;margin-bottom:18px">Triển lãm Người Bình Thường · 26.12.2026 – 3.1.2027</div>
+<div style="color:#173a45">${body}</div>
+</td></tr></table></td></tr></table></body></html>`;
+  return { subject, text, html };
+}
+
+async function sendConfirmation(env, b) {
+  const s = store(env);
+  if (!env.RESEND_API_KEY) { await s.emailResult(b.code, false, "Chưa cài RESEND_API_KEY"); return; }
+  const { subject, text, html } = confirmationEmail(b);
+  let res;
+  try {
+    res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({
+        from: env.MAIL_FROM || "Chơi Chơi <ve@choichoi.space>",
+        to: [b.email],
+        reply_to: env.MAIL_REPLY_TO || "choichoi.space@gmail.com",
+        subject, text, html,
+      }),
+    });
+  } catch (e) { await s.emailResult(b.code, false, "Không kết nối được Resend: " + e.message); return; }
+  await s.emailResult(b.code, res.ok, res.ok ? "" : `Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
+}
+
 // POST /api/sepay: SePay calls this for each incoming transfer. Must answer 2xx with {"success": true}.
-async function sepay(request, env) {
+async function sepay(request, env, ctx) {
   const raw = await request.text();
   if (raw.length > 20000) return json({ success: false }, 413);
   if (!(await sepayAuthorized(request, env, raw))) return json({ success: false, message: "unauthorized" }, 401);
   let t; try { t = JSON.parse(raw); } catch { return json({ success: false, message: "bad json" }, 400); }
   if (t.transferType !== "in") return json({ success: true });
   const found = String(t.code || "").toUpperCase().match(PAY_CODE) || String(t.content || "").toUpperCase().match(PAY_CODE);
-  await store(env).payment(String(t.id), found ? found[0] : "", Math.round(Number(t.transferAmount) || 0), clean(t.content, 300));
+  const r = await store(env).payment(String(t.id), found ? found[0] : "", Math.round(Number(t.transferAmount) || 0), clean(t.content, 300));
+  // Answer SePay right away; the email goes out in the background.
+  if (r.booking) ctx.waitUntil(sendConfirmation(env, r.booking));
   return json({ success: true });
 }
 
@@ -221,14 +292,14 @@ async function bookingStatus(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     const m = request.method;
     if (m === "GET" && pathname === "/api/seats") {
-      return json({ ok: true, taken: await store(env).taken(), pay: payInfo(env), auto: !!(env.SEPAY_SECRET || env.SEPAY_API_KEY), hold: holdMinutes(env) });
+      return json({ ok: true, taken: await store(env).taken(), pay: payInfo(env), auto: !!(env.SEPAY_SECRET || env.SEPAY_API_KEY), hold: holdMinutes(env), mail: !!env.RESEND_API_KEY });
     }
     if (m === "GET" && pathname === "/api/booking-status") return bookingStatus(request, env);
-    if (m === "POST" && pathname === "/api/sepay") return sepay(request, env);
+    if (m === "POST" && pathname === "/api/sepay") return sepay(request, env, ctx);
     if (m === "POST" && pathname === "/api/book") return book(request, env);
     if ((m === "GET" || m === "POST") && pathname === "/api/bookings") return bookings(request, env);
     if (pathname.startsWith("/api/")) return json({ ok: false, error: "not found" }, 404);
