@@ -32,6 +32,11 @@ for _t in T:
         _x = _x.replace('Trò chuyện 45 phút', 'Trò chuyện 60 phút')  # Ngu 20/12 00:22
         _x = _x.replace(_old, '').replace('Số chỗ ngồi tối đa: 35 chỗ', 'Số chỗ ngồi tối đa: 35 chỗ\rPhí tham gia: miễn phí, donation-based.')
         _t['runs'][1] = dict(_t['runs'][1], t=_x)
+    if _t['name'].startswith('Chơi Chơi là một không gian'):  # Ngu 20/12 00:25
+        for _r in _t['runs']:
+            if 'Là phiên bản mới nhất' in _r['t']:
+                _r['t'] = _r['t'].replace('Là phiên bản mới nhất', 'Là bản tiến hoá Pokemon mới nhất')
+        assert any('Pokemon' in _r['t'] for _r in _t['runs'])
     if _t['name'].strip() == 'no-phone gatherings':
         _t['y'] -= 24
 def find(prefix, bbox_y=None):
