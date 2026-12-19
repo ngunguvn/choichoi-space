@@ -36,6 +36,7 @@ for _t in T:
         for _r in _t['runs']:
             if 'Là phiên bản mới nhất' in _r['t']:
                 _r['t'] = _r['t'].replace('Là phiên bản mới nhất', 'Là bản tiến hoá Pokemon mới nhất')
+            _r['t'] = _r['t'].replace('sách, tranh, workshop, show diễn...vv...', 'sách, tranh, workshop...vv...')  # Ngu 20/12 00:30
         assert any('Pokemon' in _r['t'] for _r in _t['runs'])
     if _t['name'].strip() == 'no-phone gatherings':
         _t['y'] -= 24
