@@ -4,9 +4,9 @@ import { DurableObject } from "cloudflare:workers";
 
 // Keep in step with ACT in src/template.html. price is per person, in đồng (0 = free).
 const ACTS = {
-  viet: { cap: 20, name: "cùng viết", p: "VI", price: 100000, when: "Thứ Bảy 26/12/2026", time: "14:00 – 16:00" },
-  doc: { cap: 20, name: "cùng đọc", p: "DO", price: 100000, when: "Chủ Nhật 27/12/2026", time: "14:00 – 16:00" },
-  ve: { cap: 20, name: "cùng vẽ", p: "VE", price: 100000, when: "Thứ Bảy 26/12/2026", time: "14:00 – 16:00" },
+  viet: { cap: 20, name: "cùng viết", title: "Cùng Viết", p: "VI", price: 100000, when: "Thứ Bảy 26/12/2026", time: "14:00 – 16:00" },
+  doc: { cap: 20, name: "cùng đọc", title: "Cùng Đọc", p: "DO", price: 100000, when: "Chủ Nhật 27/12/2026", time: "14:00 – 16:00" },
+  ve: { cap: 20, name: "cùng vẽ", title: "Cùng Vẽ", p: "VE", price: 100000, when: "Thứ Bảy 26/12/2026", time: "14:00 – 16:00" },
   film: { cap: 35, name: "All of a Sudden", p: "PH", price: 0 },
 };
 // Paid registrations get a SePay payment code: prefix CC + 6 digits (set the same template in SePay).
@@ -224,11 +224,12 @@ const money = (v) => Number(v || 0).toLocaleString("vi-VN") + "đ";
 const escHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 function confirmationEmail(b) {
-  const a = ACTS[b.act] || { name: b.act, when: "", time: "" };
+  const a = ACTS[b.act] || { name: b.act, title: b.act, when: "", time: "" };
+  const title = a.title || a.name;
   const subject = `Chơi Chơi xác nhận chỗ ${a.name} · ${b.code}`;
   const text =
     `Chào ${b.name},\n\n` +
-    `Chơi Chơi đã nhận được ${money(b.paid_amount || b.total)} cho ${b.qty} chỗ ở buổi ${a.name} (no-phone gatherings). Chỗ của bạn đã được xác nhận!\n\n` +
+    `Chơi Chơi đã nhận được ${money(b.paid_amount || b.total)} cho ${b.qty} chỗ ở buổi No-Phone Gatherings - ${title}.\n\n` +
     `Mã đăng ký: ${b.code}\nNgày: ${a.when}\nGiờ: ${a.time}\nĐịa điểm: ${VENUE}\nBản đồ: ${MAP}\n` +
     `Phí tham gia đã bao gồm 01 đồ uống cho mỗi người.\n\n` +
     `Khi đến, bạn chỉ cần đọc tên hoặc mã đăng ký.\n` +
@@ -236,14 +237,15 @@ function confirmationEmail(b) {
   const body = escHtml(text)
     .replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="color:#d9452f;text-decoration:underline">${u === MAP ? "Xem trên Google Maps" : u}</a>`)
     .split(escHtml(b.code)).join(`<b style="background-color:#f4614a;color:#ffffff;padding:2px 8px;border-radius:6px">${escHtml(b.code)}</b>`)
+    .split(`No-Phone Gatherings - ${escHtml(title)}`).join(`No-Phone Gatherings - <i>${escHtml(title)}</i>`)
     .replace(/\n/g, "<br>");
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"></head>
 <body style="margin:0;padding:0;background-color:#eef5f6">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eef5f6" style="background-color:#eef5f6"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:520px;background-color:#ffffff;border-radius:18px;border:1px solid #d9e6e8">
 <tr><td style="padding:28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#173a45">
-<div style="font-size:22px;font-weight:bold;color:#f4614a;margin-bottom:4px">Chơi Chơi</div>
-<div style="font-size:13px;color:#5b7780;margin-bottom:18px">Triển lãm Người Bình Thường · 26.12.2026 – 3.1.2027</div>
+<div style="font-size:22px;font-weight:bold;color:#f4614a;margin-bottom:4px">Xác nhận đăng ký thành công</div>
+<div style="font-size:14px;color:#5b7780;margin-bottom:18px">No-Phone Gatherings - <i>${escHtml(title)}</i></div>
 <div style="color:#173a45">${body}</div>
 </td></tr></table></td></tr></table></body></html>`;
   return { subject, text, html };
