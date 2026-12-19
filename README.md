@@ -13,3 +13,9 @@ Static site served by a Cloudflare Worker (static assets), deployed automaticall
 - `GET /api/seats` and `POST /api/book` (worker/index.js) store registrations in one SQLite-backed Durable Object (`BOOKINGS`, created on deploy by the `v1` migration). One phone number can register once per activity, up to 5 people.
 - Manager view: open `https://choichoi.space/#quan-ly` and enter the manager password. It lists registrations, seats per activity, cancels or restores a registration, and copies everything as CSV.
 - The password is the secret `ADMIN_KEY`, set under the Worker's Settings > Variables and secrets. Without it the manager view refuses everyone.
+
+## Payments (gatherings, 100K per person)
+- A paid registration gets a code `CC` + 6 digits and a VietQR transfer (bank account in `vars` in `wrangler.jsonc`). Its seats are held for `HOLD_MINUTES` (60); unpaid holds then free their seats. The film is free and needs no payment.
+- SePay sends each incoming transfer to `POST https://choichoi.space/api/sepay` (webhook with API Key auth). The Worker finds the `CC` code in the transfer and marks the registration paid once the amount adds up; the visitor's popup turns to "Đã thanh toán" by itself.
+- Secret `SEPAY_API_KEY` (Worker Settings > Variables and secrets) must equal the API Key set in the SePay webhook. Without it the popup still shows the QR, and the manager marks payments by hand ("Đã trả").
+- In SePay: Cấu hình Công ty > Cấu hình chung > Cấu trúc mã thanh toán = prefix `CC`, 6 digits, numbers only.
