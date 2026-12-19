@@ -100,7 +100,7 @@ S.append(f'''<header id="top" class="cv hero" style="--h:3100">
 </header>''')
 
 top = 3100
-S.append(f'''<section id="gioi-thieu" class="cv intro" style="--h:2060">
+S.append(f'''<section id="gioi-thieu" class="cv intro" style="--h:1720">
 {text('Người bình thường thường', 'body para', top)}
 {stack(2919, 3100 + 59, 888, text('Nhóm hoạ sĩ', 'body small', top).replace('<br>', ' <br>') + chr(10) + text('Hải Dương', 'art', top), top, 'artists al')}
 </section>''')
