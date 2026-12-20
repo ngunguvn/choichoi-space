@@ -232,7 +232,8 @@ function confirmationEmail(b) {
   const title = a.title || a.name;
   const free = !(b.total > 0);
   const kind = free ? "Xem phim" : "No-Phone Gatherings";
-  const subject = `Chơi Chơi xác nhận chỗ ${a.name} · ${b.code}`;
+  // Ngu 20/12 08:17
+  const subject = free ? "Chơi Chơi xác nhận chỗ xem phim Thốt Nhiên (All of a Sudden)" : `Chơi Chơi xác nhận chỗ ${title.replace(/ /g, "-")}`;
   const text = free
     ? `Chào ${b.name},\n\n` +
       `Chơi Chơi đã nhận đăng ký ${b.qty} chỗ của bạn ở buổi chiếu phim ${title} (Soudain, 2026) của đạo diễn Ryusuke Hamaguchi.\n\n` +
