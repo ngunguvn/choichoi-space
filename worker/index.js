@@ -4,9 +4,12 @@ import { DurableObject } from "cloudflare:workers";
 
 // Keep in step with ACT in src/template.html. price is per person, in đồng (0 = free).
 const ACTS = {
-  viet: { cap: 20, name: "cùng viết", title: "Cùng Viết", p: "VI", price: 100000, when: "Thứ Ba 29/12/2026", time: "19:00 – 21:00" },
-  doc: { cap: 20, name: "cùng đọc", title: "Cùng Đọc", p: "DO", price: 100000, when: "Thứ Bảy 26/12/2026", time: "14:00 – 16:00" },
-  ve: { cap: 20, name: "cùng vẽ", title: "Cùng Vẽ", p: "VE", price: 100000, when: "Thứ Bảy 2/1/2027", time: "10:00 – 12:00" },
+  viet: { cap: 20, name: "cùng viết", title: "Cùng Viết", p: "VI", price: 100000, when: "Thứ Ba 29/12/2026", time: "19:00 – 21:00",
+    bring: "Chúng ta sẽ viết cùng nhau, nên bạn hãy mang theo sổ và bút của mình nhé." },
+  doc: { cap: 20, name: "cùng đọc", title: "Cùng Đọc", p: "DO", price: 100000, when: "Thứ Bảy 26/12/2026", time: "14:00 – 16:00",
+    bring: "Chúng ta sẽ đọc cùng nhau và chia sẻ về những gì mình đang đọc, nên bạn hãy mang theo cuốn sách bạn đang đọc/muốn đọc nhé." },
+  ve: { cap: 20, name: "cùng vẽ", title: "Cùng Vẽ", p: "VE", price: 100000, when: "Thứ Bảy 2/1/2027", time: "10:00 – 12:00",
+    bring: "Chúng ta sẽ vẽ cùng nhau, nên bạn hãy mang theo dụng cụ vẽ của mình nhé." },
   film: { cap: 35, name: "Thốt nhiên", title: "Thốt nhiên", p: "PH", price: 0, when: "Thứ Sáu 1/1/2027", time: "18:00 – 22:00" },
 };
 // Paid registrations get a SePay payment code: prefix CC + 6 digits (set the same template in SePay).
@@ -245,6 +248,7 @@ function confirmationEmail(b) {
     `Chơi Chơi đã nhận được ${money(b.paid_amount || b.total)} cho ${b.qty} chỗ ở buổi No-Phone Gatherings - ${title}.\n\n` +
     `Mã đăng ký: ${b.code}\nNgày: ${a.when}\nGiờ: ${a.time}\nĐịa điểm: ${VENUE}\nBản đồ: ${MAP}\n` +
     `Phí tham gia đã bao gồm 01 đồ uống cho mỗi người.\n\n` +
+    (a.bring ? `${a.bring}\n\n` : "") +
     `Khi đến, bạn chỉ cần đọc tên hoặc mã đăng ký.\n` +
     `Có gì cần hỏi, bạn cứ trả lời email này nhé.\n\nHẹn gặp bạn!\nChơi Chơi\nhttps://choichoi.space`;
   const body = escHtml(text)
