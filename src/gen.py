@@ -38,6 +38,8 @@ for _t in T:
                 _r['t'] = _r['t'].replace('Là phiên bản mới nhất', 'Là bản tiến hoá Pokemon mới nhất')
             _r['t'] = _r['t'].replace('sách, tranh, workshop, show diễn...vv...', 'sách, tranh, workshop...vv...')  # Ngu 20/12 00:30
         assert any('Pokemon' in _r['t'] for _r in _t['runs'])
+    if _t['name'].strip() == 'All of a Sudden':  # Ngu 20/12 08:13: tựa tiếng Việt
+        _t['runs'] = [dict(_t['runs'][0], t='Thốt nhiên')]
     if _t['name'].strip() == 'XEM PHIM':  # Ngu 20/12 08:07
         _t['runs'] = [dict(_t['runs'][0], t='XEM PHIM & TRÒ CHUYỆN')]
         _t['x'] -= 400; _t['w'] += 800  # nới khung hai bên, giữ tâm như PSD
@@ -167,7 +169,7 @@ S.append(f'''<section id="xem-phim" class="cv film" style="--h:4000">
 {text('All of a Sudden', 'script', top, 'h2')}
 {text('(Soudain, 2026)', 'label sub2', top, 'p')}
 <div class="fbody">
-{img('poster', top, 'Poster phim All of a Sudden của Ryusuke Hamaguchi', 'poster')}
+{img('poster', top, 'Poster phim Thốt nhiên (All of a Sudden) của Ryusuke Hamaguchi', 'poster')}
 <div class="fcol">
 {stack(*tbox('Ở ngoại ô Paris'), text('Ở ngoại ô Paris', 'body ftxt', top) + chr(10) + btn('film', (2132, 14427, 2681, 14619), top), top, 'al')}
 </div>
