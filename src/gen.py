@@ -144,7 +144,7 @@ S.append(f'''<section id="trien-lam" class="cv expo" style="--h:2490">
 
 top = 7650
 # Ngu 19/12 23:49: thu ngắn hình nền thẻ để khoảng trống dưới nút Đăng ký chỉ còn 1/4 (đơn vị PSD)
-BLOB_H = {'blob1': 2494 - 370, 'blob2': 2520 - 352, 'blob3': 2543 - 414}
+BLOB_H = {'blob1': 2494 - 370 + 100, 'blob2': 2520 - 352 + 100, 'blob3': 2543 - 414 + 100}  # +100: giãn dòng 1.32 (Ngu 20/12)
 cards = [('doc', 'cùng đọc', 'và trò chuyện về những cuốn', 'blob1', (487, 10906, 1035, 11097)),
          ('viet', 'cùng viết', 'và trò chuyện về những điều', 'blob2', (1770, 11006, 2319, 11198)),
          ('ve', 'cùng vẽ', 'và trò chuyện về những bức', 'blob3', (3027, 10780, 3576, 10972))]
