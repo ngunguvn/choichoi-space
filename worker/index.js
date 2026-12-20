@@ -7,7 +7,7 @@ const ACTS = {
   viet: { cap: 20, name: "cùng viết", title: "Cùng Viết", p: "VI", price: 100000, when: "Thứ Ba 29/12/2026", time: "19:00 – 21:00" },
   doc: { cap: 20, name: "cùng đọc", title: "Cùng Đọc", p: "DO", price: 100000, when: "Thứ Bảy 26/12/2026", time: "14:00 – 16:00" },
   ve: { cap: 20, name: "cùng vẽ", title: "Cùng Vẽ", p: "VE", price: 100000, when: "Thứ Bảy 2/1/2027", time: "10:00 – 12:00" },
-  film: { cap: 35, name: "All of a Sudden", title: "All of a Sudden", p: "PH", price: 0, when: "Thứ Sáu 1/1/2027", time: "18:00 – 22:30" },
+  film: { cap: 35, name: "All of a Sudden", title: "All of a Sudden", p: "PH", price: 0, when: "Thứ Sáu 1/1/2027", time: "18:00 – 22:00" },
 };
 // Paid registrations get a SePay payment code: prefix CC + 6 digits (set the same template in SePay).
 const PAY_CODE = /CC\d{6}/;

@@ -21,15 +21,13 @@ for _t in T:
     if _t['name'].startswith('Ở ngoại ô'):
         _r = _t['runs'][1]
         assert '\r\rSố chỗ ngồi' in _r['t']
-        _t['runs'][1] = dict(_r, t=_r['t'].replace('\r\rSố chỗ ngồi', '\r\rThời gian: Từ 18:00 - 22:30\rNgày: 1/1/2027\r\rSố chỗ ngồi'))
+        _t['runs'][1] = dict(_r, t=_r['t'].replace('\r\rSố chỗ ngồi', '\r\rThời gian: Từ 18:00 - 22:00\rNgày: 1/1/2027\r\rSố chỗ ngồi'))
         # Ngu 20/12 00:17: câu "không thu phí" mới, đặt lên trên câu "Phim dài 196 phút"
         _x = _t['runs'][1]['t']
         _old = '\r\rĐây là buổi chiếu phim không thu phí, chỉ dành cho mục đích thưởng thức và nghiên cứu. '
         assert _old in _x and '\r\rPhim dài 196 phút' in _x
         # Ngu 20/12 00:21: bỏ hẳn câu đó, thêm dòng chi phí dưới số chỗ ngồi
         assert _x.count('Số chỗ ngồi tối đa: 35 chỗ') == 1
-        assert _x.count('Trò chuyện 45 phút') == 1
-        _x = _x.replace('Trò chuyện 45 phút', 'Trò chuyện 60 phút')  # Ngu 20/12 00:22
         _x = _x.replace(_old, '').replace('Số chỗ ngồi tối đa: 35 chỗ', 'Số chỗ ngồi tối đa: 35 chỗ\rPhí tham gia: miễn phí, donation-based.')
         _t['runs'][1] = dict(_t['runs'][1], t=_x)
     if _t['name'].startswith('Chơi Chơi là một không gian'):  # Ngu 20/12 00:25
@@ -40,6 +38,9 @@ for _t in T:
                 _r['t'] = _r['t'].replace('Là phiên bản mới nhất', 'Là bản tiến hoá Pokemon mới nhất')
             _r['t'] = _r['t'].replace('sách, tranh, workshop, show diễn...vv...', 'sách, tranh, workshop...vv...')  # Ngu 20/12 00:30
         assert any('Pokemon' in _r['t'] for _r in _t['runs'])
+    if _t['name'].strip() == 'XEM PHIM':  # Ngu 20/12 08:07
+        _t['runs'] = [dict(_t['runs'][0], t='XEM PHIM & TRÒ CHUYỆN')]
+        _t['x'] -= 400; _t['w'] += 800  # nới khung hai bên, giữ tâm như PSD
     if _t['name'].strip() == 'no-phone gatherings':
         _t['y'] -= 24
 # Sửa chữ nhỏ trong mọi đoạn (Ngu 20/12)
