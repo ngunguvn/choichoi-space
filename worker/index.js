@@ -148,7 +148,7 @@ async function readJson(request) {
   try { return JSON.parse(text); } catch { return null; }
 }
 
-// The manager view (/#quan-ly) sends the ADMIN_KEY secret as a bearer token.
+// The manager view (/admin) sends the ADMIN_KEY secret as a bearer token.
 async function isAdmin(request, env) {
   const key = env.ADMIN_KEY || "";
   const got = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");

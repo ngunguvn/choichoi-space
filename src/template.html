@@ -153,6 +153,9 @@ textarea{min-height:72px;resize:vertical}
 #adm{max-width:1100px}
 #adm .box{padding:28px 24px}
 #adm h3{font-size:56px}
+.admpage #adm{position:static;display:block;max-height:none;overflow:visible;margin:32px auto;width:calc(100% - 24px)}
+.admpage #adm .x{display:none}
+.admpage .stage{display:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0 20px}
 .st{background:rgba(255,255,255,.08);border-radius:16px;padding:14px}
 .st h4{font:400 40px/1 "Square Peg",cursive;margin:0}
@@ -249,6 +252,7 @@ const ACT={
 };
 const KEY='nbt-dangky-v1';
 const API='/*API*/';
+const PAGE='/*PAGE*/';
 let remote=null,PAY=null,AUTO=false,HOLD=60,MAIL=false,PT=null;
 const money=v=>Number(v||0).toLocaleString('vi-VN')+'đ';
 const hhmm=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -327,7 +331,7 @@ document.addEventListener('click',e=>{
  const r=e.target.closest('.reg');if(r&&!r.disabled){openBk(r.dataset.act);return}
  const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close()}
 });
-[dlg,$('#adm')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+[dlg,$('#adm')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&!(PAGE==='admin'&&d.id==='adm'))d.close()}));
 const mkCode=p=>{const s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<4;i++)c+=s[Math.floor(Math.random()*s.length)];return `${p}-${c}`};
 $('#bk-f').addEventListener('submit',async e=>{
  e.preventDefault();if(sending)return;const err=$('#bk-err');err.textContent='';
@@ -406,7 +410,7 @@ $('#adm-copy').addEventListener('click',async()=>{
 let armed=false;
 $('#adm-clear').addEventListener('click',()=>{if(!armed){armed=true;$('#adm-clear').textContent='Bấm lần nữa để xoá hết';$('#adm-msg').textContent='Thao tác này không hoàn tác được.';return}
  armed=false;save([]);$('#adm-clear').textContent='Xoá toàn bộ dữ liệu thử';$('#adm-msg').textContent='Đã xoá.';renderAdm();syncButtons();});
-function route(){if(location.hash==='#quan-ly'){if(!adm.open)adm.showModal();openAdm()}}
+function route(){if(PAGE==='admin'){if(!adm.open)adm.show();openAdm();return}if(location.hash==='#quan-ly'){if(API){location.replace('/admin');return}if(!adm.open)adm.showModal();openAdm()}}
 adm.addEventListener('close',()=>{if(location.hash==='#quan-ly'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
 addEventListener('hashchange',route);
 addEventListener('storage',e=>{if(e.key===KEY){syncButtons();if(adm.open)renderAdm()}});

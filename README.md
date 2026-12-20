@@ -11,7 +11,7 @@ Static site served by a Cloudflare Worker (static assets), deployed automaticall
 
 ## Registrations
 - `GET /api/seats` and `POST /api/book` (worker/index.js) store registrations in one SQLite-backed Durable Object (`BOOKINGS`, created on deploy by the `v1` migration). One phone number can register once per activity, up to 5 people.
-- Manager view: open `https://choichoi.space/#quan-ly` and enter the manager password. It lists registrations, seats per activity, cancels or restores a registration, and copies everything as CSV.
+- Manager view: open `https://choichoi.space/admin` (the old `/#quan-ly` link redirects there) and enter the manager password. It lists registrations, seats per activity, cancels or restores a registration, and copies everything as CSV.
 - The password is the secret `ADMIN_KEY`, set under the Worker's Settings > Variables and secrets. Without it the manager view refuses everyone.
 
 ## Payments (gatherings, 100K per person)
