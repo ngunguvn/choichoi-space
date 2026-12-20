@@ -33,6 +33,8 @@ for _t in T:
         _x = _x.replace(_old, '').replace('Số chỗ ngồi tối đa: 35 chỗ', 'Số chỗ ngồi tối đa: 35 chỗ\rPhí tham gia: miễn phí, donation-based.')
         _t['runs'][1] = dict(_t['runs'][1], t=_x)
     if _t['name'].startswith('Chơi Chơi là một không gian'):  # Ngu 20/12 00:25
+        for _r in _t['runs']:  # Ngu 20/12 08:04: chữ Light thay vì Regular
+            if _r['f'].strip("'") == 'CascadiaCode-Regular': _r['f'] = "'CascadiaCode-Light'"
         for _r in _t['runs']:
             if 'Là phiên bản mới nhất' in _r['t']:
                 _r['t'] = _r['t'].replace('Là phiên bản mới nhất', 'Là bản tiến hoá Pokemon mới nhất')
