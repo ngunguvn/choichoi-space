@@ -40,6 +40,13 @@ for _t in T:
         assert any('Pokemon' in _r['t'] for _r in _t['runs'])
     if _t['name'].strip() == 'no-phone gatherings':
         _t['y'] -= 24
+# Sửa chữ nhỏ trong mọi đoạn (Ngu 20/12)
+for _old, _new in [('bằng nghề vẽ tranh', 'bằng việc vẽ tranh')]:
+    _n = 0
+    for _t in T:
+        for _r in _t['runs']:
+            _n += _r['t'].count(_old); _r['t'] = _r['t'].replace(_old, _new)
+    assert _n == 1, (_old, _n)
 def find(prefix, bbox_y=None):
     c = [t for t in T if t['name'].strip().startswith(prefix)]
     if bbox_y is not None: c = [t for t in c if t['bbox'][1] == bbox_y]
