@@ -172,7 +172,6 @@ th{font-weight:600;color:var(--soft);background:rgba(255,255,255,.05)}
 tr.cx td{opacity:.45;text-decoration:line-through}tr.cx td.act{opacity:1;text-decoration:none}
 td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:34px}
 .empty{text-align:center;color:var(--soft);padding:26px}
-#csv{min-height:110px;font-size:12.5px;margin-top:12px}
 .danger{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--soft)}
 .danger .go{min-height:40px;font-size:13px;padding:0 14px}
 </style>
@@ -233,10 +232,9 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
   <div class="tools">
    <input id="adm-q" type="search" placeholder="Tìm tên, số điện thoại, mã…" aria-label="Tìm">
    <select id="adm-f" aria-label="Lọc theo hoạt động"></select>
-   <button class="go" type="button" id="adm-copy">Sao chép CSV</button>
+   <button class="go" type="button" id="adm-copy">Download Excel</button>
   </div>
   <div class="tw"><table><thead><tr><th>Mã</th><th>Lúc đặt</th><th>Hoạt động</th><th>Họ tên</th><th>Điện thoại</th><th>Email</th><th>Số người</th><th>Thanh toán</th><th>Lời nhắn</th><th></th></tr></thead><tbody id="adm-rows"></tbody></table></div>
-  <textarea id="csv" readonly aria-label="Dữ liệu CSV" hidden></textarea>
   <div class="danger"><button class="go ghost" type="button" id="adm-clear">Xoá toàn bộ dữ liệu thử</button><span id="adm-msg" aria-live="polite"></span></div>
   </div>
  </div>
@@ -401,11 +399,36 @@ $('#adm-rows').addEventListener('click',async e=>{
  if(it.cx&&it.qty>ACT[it.act].cap-cnt(it.act,list)){$('#adm-msg').textContent='Không đủ chỗ để khôi phục lượt này.';return}
  if(API){b.disabled=true;try{const j=await admFetch({method:'POST',body:JSON.stringify({code:it.code,cancelled:!it.cx})});if(j&&!j.ok)$('#adm-msg').textContent=j.error==='full'?'Không đủ chỗ để khôi phục lượt này.':'Chưa cập nhật được.';else $('#adm-msg').textContent='';refresh()}catch(x){$('#adm-msg').textContent='Chưa cập nhật được, bạn thử lại nhé.'}b.disabled=false;return}
  it.cx=!it.cx;save(list);renderAdm();syncButtons();$('#adm-msg').textContent='';});
-$('#adm-copy').addEventListener('click',async()=>{
- const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
- const csv=['Mã,Lúc đặt,Hoạt động,Họ tên,Điện thoại,Email,Số người,Số tiền,Thanh toán,Lời nhắn,Trạng thái',...admData().map(b=>[b.code,fmt(b.at),ACT[b.act]?.t,b.name,b.phone,b.email,b.qty,b.total||0,payState(b),b.note,b.cx?'Đã huỷ':'Giữ chỗ'].map(q).join(','))].join('\n');
- const ta=$('#csv');ta.value=csv;ta.hidden=false;
- try{await navigator.clipboard.writeText(csv);$('#adm-msg').textContent='Đã sao chép CSV.'}catch(e){ta.select();$('#adm-msg').textContent='Hãy chọn và sao chép dữ liệu trong ô bên trên.'}
+/* Excel download: a minimal .xlsx (zip, stored) built in the browser */
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=~0;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return (~c)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ const h=(n,b)=>{const a=new Uint8Array(n);const v=new DataView(a.buffer);b(v);return a};
+ for(const [name,text] of files){const nm=enc.encode(name),d=enc.encode(text),c=crc32(d);
+  parts.push(h(30,v=>{v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0800,true);v.setUint32(14,c,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);v.setUint16(26,nm.length,true)}),nm,d);
+  cen.push(h(46,v=>{v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x0800,true);v.setUint32(16,c,true);v.setUint32(20,d.length,true);v.setUint32(24,d.length,true);v.setUint16(28,nm.length,true);v.setUint32(42,off,true)}),nm);
+  off+=30+nm.length+d.length}
+ const cl=cen.reduce((s,a)=>s+a.length,0);
+ return new Blob([...parts,...cen,h(22,v=>{v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,cl,true);v.setUint32(16,off,true)})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsx(rows,widths){const x=v=>String(v??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+ const data=rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{const ref=col(ci)+(ri+1),st=ri?'':' s="1"';return typeof v==='number'?`<c r="${ref}"${st}><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${x(v)}</t></is></c>`}).join('')}</row>`).join('');
+ const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+ return zip([
+  ['[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+  ['_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+  ['xl/workbook.xml',X+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Đăng ký" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+  ['xl/_rels/workbook.xml.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+  ['xl/styles.xml',X+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>'],
+  ['xl/worksheets/sheet1.xml',X+`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${data}</sheetData></worksheet>`]
+ ])}
+$('#adm-copy').addEventListener('click',()=>{
+ const rows=[['Mã','Lúc đặt','Hoạt động','Họ tên','Điện thoại','Email','Số người','Số tiền','Thanh toán','Lời nhắn','Trạng thái'],...admData().map(b=>[b.code,fmt(b.at),ACT[b.act]?.t||b.act,b.name,b.phone,b.email,+b.qty||0,+b.total||0,payState(b),b.note,b.cx?'Đã huỷ':'Giữ chỗ'])];
+ const d=new Date(),p=n=>String(n).padStart(2,'0');
+ const a=document.createElement('a');a.href=URL.createObjectURL(xlsx(rows,[12,18,14,24,14,28,9,11,16,30,10]));
+ a.download=`choichoi-dang-ky-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.xlsx`;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ $('#adm-msg').textContent='Đã tải file Excel.';
 });
 let armed=false;
 $('#adm-clear').addEventListener('click',()=>{if(!armed){armed=true;$('#adm-clear').textContent='Bấm lần nữa để xoá hết';$('#adm-msg').textContent='Thao tác này không hoàn tác được.';return}
