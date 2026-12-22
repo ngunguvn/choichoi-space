@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chơi Chơi – Quản lý</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Triển lãm tranh Người Bình Thường, 26.12.2026 – 3.1.2027 tại Tipsy Art, Sài Gòn. Vào cửa miễn phí. Kèm chuỗi gặp gỡ no-phone gatherings và buổi chiếu phim Thốt nhiên (All of a Sudden).">
+<meta name="description" content="Triển lãm tranh Người Bình Thường, 26.12.2026 – 3.1.2027 tại Tipsy Art, Sài Gòn. Vào cửa miễn phí. Kèm buổi gặp gỡ no-phone gathering và buổi chiếu phim Thốt nhiên (All of a Sudden).">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Người Bình Thường: triển lãm tranh">
 <meta property="og:description" content="26.12.2026 – 3.1.2027, Tipsy Art, Lầu 2, 6B Nguyễn Cảnh Chân. Vào cửa miễn phí.">
@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://choichoi.space/">
 <link rel="icon" type="image/png" href="i/icon.png">
 <link rel="apple-touch-icon" href="i/apple-touch-icon.png">
-<meta name="claude:search" content="Trang web triển lãm tranh Người Bình Thường tại Sài Gòn, kèm chuỗi gặp gỡ no-phone gatherings (cùng viết, cùng đọc, cùng vẽ), buổi chiếu phim Thốt nhiên (All of a Sudden) và giới thiệu không gian sáng tạo Chơi Chơi. Người xem bấm menu để đi tới từng phần và bấm Đăng ký để mở khung đặt chỗ, xem số chỗ còn lại. Nền mặt nước vẽ tay xanh biển chuyển ngọc, chữ viết tay trắng, chữ máy đánh chữ và nút hồng đỏ.">
+<meta name="claude:search" content="Trang web triển lãm tranh Người Bình Thường tại Sài Gòn, kèm buổi gặp gỡ no-phone gathering (cùng viết), buổi chiếu phim Thốt nhiên (All of a Sudden) và giới thiệu không gian sáng tạo Chơi Chơi. Người xem bấm menu để đi tới từng phần và bấm Đăng ký để mở khung đặt chỗ, xem số chỗ còn lại. Nền mặt nước vẽ tay xanh biển chuyển ngọc, chữ viết tay trắng, chữ máy đánh chữ và nút hồng đỏ.">
 <style>
 @font-face{font-family:"Cascadia";font-style:italic;font-weight:300 700;font-display:swap;src:url(f/cc-italic-vietnamese.woff2) format("woff2");unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
 @font-face{font-family:"Cascadia";font-style:italic;font-weight:300 700;font-display:swap;src:url(f/cc-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -96,7 +96,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .cv .pill{width:fit-content;height:auto;min-height:48px;padding:0 30px;font-size:15px;margin:22px auto 0}
  .lead{display:flex;align-items:center;justify-content:center;gap:14px}
  .cv .pal{width:120px;flex:none;margin:0}
- .tease{text-align:left}
+ .tease{text-align:center}
  .cards{display:grid;gap:22px;margin-top:30px}
  .card{display:flex;flex-direction:column;justify-content:center;position:relative;width:min(100%,330px);aspect-ratio:.56;margin:0 auto;padding:40px 34px 46px;box-sizing:border-box;text-align:center}
  .cv .card .blob{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:0}
@@ -192,7 +192,7 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
  <div class="box">
   <button class="x" type="button" data-close aria-label="Đóng">✕</button>
   <div id="bk-form-v">
-   <p class="kick" id="bk-k">No-phone gatherings</p>
+   <p class="kick" id="bk-k">No-phone gathering</p>
    <h3 id="bk-t">cùng viết</h3>
    <ul class="meta" id="bk-meta"></ul>
    <div class="seats"><p><span>Chỗ còn lại</span><b id="bk-left">20 / 20</b></p><div class="bar"><i id="bk-bar" style="width:0%"></i></div></div>
@@ -249,9 +249,9 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
 <script>
 {
 const ACT={
- viet:{k:'No-phone gatherings',t:'cùng viết',when:'Thứ Ba 29/12/2026',time:'19:00 – 21:00',cap:20,price:100000,fee:'100K (bao gồm 01 đồ uống)',p:'VI'},
- doc:{k:'No-phone gatherings',t:'cùng đọc',when:'Thứ Bảy 26/12/2026',time:'14:00 – 16:00',cap:20,price:100000,fee:'100K (bao gồm 01 đồ uống)',p:'DO'},
- ve:{k:'No-phone gatherings',t:'cùng vẽ',when:'Thứ Bảy 2/1/2027',time:'10:00 – 12:00',cap:20,price:100000,fee:'100K (bao gồm 01 đồ uống)',p:'VE'},
+ viet:{k:'No-phone gathering',t:'cùng viết',when:'Thứ Ba 29/12/2026',time:'19:00 – 21:00',cap:20,price:100000,fee:'100K (bao gồm 01 đồ uống)',p:'VI'},
+ doc:{k:'No-phone gathering',t:'cùng đọc',when:'Thứ Bảy 26/12/2026',time:'14:00 – 16:00',cap:20,price:100000,fee:'100K (bao gồm 01 đồ uống)',p:'DO'},
+ ve:{k:'No-phone gathering',t:'cùng vẽ',when:'Thứ Bảy 2/1/2027',time:'10:00 – 12:00',cap:20,price:100000,fee:'100K (bao gồm 01 đồ uống)',p:'VE'},
  film:{k:'Xem phim',t:'Thốt nhiên',when:'Thứ Sáu 1/1/2027',time:'18:00 – 22:00',cap:35,fee:'Miễn phí, donation-based',p:'PH'}
 };
 const KEY='nbt-dangky-v1';

@@ -16,8 +16,8 @@ _p = B['palette']; B['palette'] = [_p[0]-28, _p[1]+27, _p[2]-28, _p[3]+27]
 for _t in T:
     if _t['name'].startswith('cất điện thoại'):
         _t['x'] += 21; _t['y'] -= 48
-        _t['runs'] = [dict(_t['runs'][0], t='cùng đặt điện thoại\rsang một bên và\rtham gia các\u2029hoạt động\u2028được\u2029điều phối bởi\rhoạ sĩ Bút Chì', s=_t['runs'][0]['s'] * .85)]  # Ngu 19/12 23:58, theo hình Ngu gửi
-        _t['w'] = 1000
+        _t['runs'] = [dict(_t['runs'][0], t='điều phối bởi\rhoạ sĩ Bút Chì', s=_t['runs'][0]['s'] * .85)]  # Ngu 22/12: chỉ giữ hai dòng này
+        _t['w'] = 1000; _t['x'] = 2040 - 500; _t['y'] = 8500; _t['j'] = 2  # canh giữa dưới tựa (đã bỏ hình bảng màu)
     if _t['name'].startswith('Ở ngoại ô'):
         _r = _t['runs'][1]
         assert '\r\rSố chỗ ngồi' in _r['t']
@@ -45,6 +45,9 @@ for _t in T:
         _t['x'] -= 400; _t['w'] += 800  # nới khung hai bên, giữ tâm như PSD
     if _t['name'].strip() == 'no-phone gatherings':
         _t['y'] -= 24
+        _t['runs'] = [dict(_r, t=_r['t'].replace('gatherings', 'gathering')) for _r in _t['runs']]  # Ngu 22/12
+    if _t['name'].strip() == 'CHUỖI GẶP GỠ':  # Ngu 22/12: bỏ chữ "Chuỗi"
+        _t['runs'] = [dict(_t['runs'][0], t='GẶP GỠ')]
 # Sửa chữ nhỏ trong mọi đoạn (Ngu 20/12)
 for _old, _new in [('bằng nghề vẽ tranh', 'bằng việc vẽ tranh')]:
     _n = 0
@@ -145,19 +148,18 @@ S.append(f'''<section id="trien-lam" class="cv expo" style="--h:2490">
 top = 7650
 # Ngu 19/12 23:49: thu ngắn hình nền thẻ để khoảng trống dưới nút Đăng ký chỉ còn 1/4 (đơn vị PSD)
 BLOB_H = {'blob1': 2494 - 370 + 100, 'blob2': 2520 - 352 + 100, 'blob3': 2543 - 414 + 100}  # +100: giãn dòng 1.32 (Ngu 20/12)
-cards = [('doc', 'cùng đọc', 'và trò chuyện về những cuốn', 'blob1', (487, 10906, 1035, 11097)),
-         ('viet', 'cùng viết', 'và trò chuyện về những điều', 'blob2', (1770, 11006, 2319, 11198)),
-         ('ve', 'cùng vẽ', 'và trò chuyện về những bức', 'blob3', (3027, 10780, 3576, 10972))]
+# Ngu 22/12: bỏ hai buổi cùng đọc và cùng vẽ, chỉ còn cùng viết (ở giữa), kéo lên vì đã bỏ hình bảng màu
+CARD_UP = 300
+cards = [('viet', 'cùng viết', 'và trò chuyện về những điều', 'blob2', (1770, 11006, 2319, 11198))]
 ch = ''.join(f'''<article class="card" id="c-{a}">
-{img(blob, top, '', 'blob').replace('"\n', '"', 0).replace(';--w:', f';--bh:{BLOB_H[blob]};--w:', 1)}
-{text(tt, 'script sub', top, 'h3')}
-{stack(*tbox(body), text(body, 'body ctxt', top) + chr(10) + btn(a, pb, top), top)}
+{img(blob, top + CARD_UP, '', 'blob').replace('"\n', '"', 0).replace(';--w:', f';--bh:{BLOB_H[blob]};--w:', 1)}
+{text(tt, 'script sub', top + CARD_UP, 'h3')}
+{stack(*tbox(body), text(body, 'body ctxt', top + CARD_UP) + chr(10) + btn(a, pb, top + CARD_UP), top + CARD_UP)}
 </article>''' for a, tt, body, blob, pb in cards)
-S.append(f'''<section id="gap-go" class="cv gather" style="--h:3750">
+S.append(f'''<section id="gap-go" class="cv gather" style="--h:3450">
 {text('CHUỖI GẶP GỠ', 'label', top, 'p')}
 {text('no-phone gatherings', 'script', top, 'h2')}
 <div class="lead">
-{img('palette', top, 'Hộp màu nước và bảng pha màu', 'deco pal')}
 {text('cất điện thoại', 'body tease', top)}
 </div>
 <div class="cards">{ch}</div>
