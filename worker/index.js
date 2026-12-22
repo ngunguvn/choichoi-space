@@ -234,7 +234,7 @@ function confirmationEmail(b) {
   const a = ACTS[b.act] || { name: b.act, title: b.act, when: "", time: "" };
   const title = a.title || a.name;
   const free = !(b.total > 0);
-  const kind = free ? "Xem phim" : "No-Phone Gatherings";
+  const kind = free ? "Xem phim" : "No-Phone Gathering";
   // Ngu 20/12 08:17
   const subject = free ? "Chơi Chơi xác nhận chỗ xem phim Thốt Nhiên (All of a Sudden)" : `Chơi Chơi xác nhận chỗ ${title.replace(/ /g, "-")}`;
   const text = free
@@ -245,7 +245,7 @@ function confirmationEmail(b) {
       `Khi đến, bạn chỉ cần đọc tên hoặc mã đăng ký.\n` +
       `Có gì cần hỏi, bạn cứ trả lời email này nhé.\n\nHẹn gặp bạn!\nChơi Chơi\nhttps://choichoi.space`
     : `Chào ${b.name},\n\n` +
-    `Chơi Chơi đã nhận được ${money(b.paid_amount || b.total)} cho ${b.qty} chỗ ở buổi No-Phone Gatherings - ${title}.\n\n` +
+    `Chơi Chơi đã nhận được ${money(b.paid_amount || b.total)} cho ${b.qty} chỗ ở buổi No-Phone Gathering - ${title}.\n\n` +
     `Mã đăng ký: ${b.code}\nNgày: ${a.when}\nGiờ: ${a.time}\nĐịa điểm: ${VENUE}\nBản đồ: ${MAP}\n` +
     `Phí tham gia đã bao gồm 01 đồ uống cho mỗi người.\n\n` +
     (a.bring ? `${a.bring}\n\n` : "") +
@@ -254,7 +254,7 @@ function confirmationEmail(b) {
   const body = escHtml(text)
     .replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="color:#d9452f;text-decoration:underline">${u === MAP ? "Xem trên Google Maps" : u}</a>`)
     .split(escHtml(b.code)).join(`<b style="background-color:#f4614a;color:#ffffff;padding:2px 8px;border-radius:6px">${escHtml(b.code)}</b>`)
-    .split(`No-Phone Gatherings - ${escHtml(title)}`).join(`No-Phone Gatherings - <i>${escHtml(title)}</i>`)
+    .split(`No-Phone Gathering - ${escHtml(title)}`).join(`No-Phone Gathering - <i>${escHtml(title)}</i>`)
     .split(`phim ${escHtml(title)} `).join(`phim <i>${escHtml(title)}</i> `)
     .replace(/\n/g, "<br>");
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"></head>
