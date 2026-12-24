@@ -145,6 +145,33 @@ S.append(f'''<section id="trien-lam" class="cv expo" style="--h:2490">
 {stack(*tbox('Giờ mở cửa'), text('Giờ mở cửa', 'body info', top) + chr(10) + f'<span class="pill free" {pillbox(B["pill"], top)}>Vào cửa miễn phí</span>', top)}
 </section>''')
 
+# Ngu 24/12: phần Trò chuyện "giờ mình làm gì trời?" giữa Triển lãm và Gặp gỡ (theo hình Ngu gửi, hình người lấy từ nguoi1.psd / nguoi2.psd)
+top = 30000  # không có trong PSD gốc: toạ độ riêng, đơn vị PSD tính từ đầu phần này
+B['nguoi1'] = [788, top + 70, 788 + 3032, top + 70 + 1429]
+B['nguoi2'] = [108, top + 3150, 108 + 2697, top + 3150 + 1865]
+_L = "'CascadiaCode-Light'"; _R = "'CascadiaCode-Regular'"; _SB = "'CascadiaCode-SemiBold'"
+T += [
+    {'name': 'TRÒ CHUYỆN', 'x': 1370, 'y': top + 1050, 'w': 1236, 'rot': 0.0, 'j': 2,
+     'runs': [{'t': 'TRÒ CHUYỆN', 'f': _R, 's': 107.75}]},
+    {'name': 'giờ mình làm gì trời?', 'x': 640, 'y': top + 1230, 'w': 2800, 'rot': -1.14, 'j': 2,
+     'runs': [{'t': 'giờ mình làm gì trời?', 'f': "'SquarePeg-Regular'", 's': 440}]},
+    {'name': 'Mấy con AI', 'x': 1120, 'y': top + 1800, 'w': 1840, 'rot': 0.0, 'j': 2,
+     'runs': [{'t': 'Mấy con AI chẳng mấy chốc sẽ tiến hoá thành siêu AI và làm hết việc của loài người. '
+                    'Lúc ấy - tức là khoảng sang năm - chúng ta sẽ làm gì? Nhóm 11 hoạ sĩ của triển lãm '
+                    '"Người Bình Thường" sẽ cùng thảo luận xoay quanh chủ đề này, và mở rộng trò chuyện cùng khán giả.\r\r', 'f': _R, 's': 75},
+              {'t': 'Thời gian\r', 'f': _L, 's': 75}, {'t': '10:00 - 17:00\r26/12/2026\r\r', 'f': _SB, 's': 75},
+              {'t': 'Số lượng tối đa:\r', 'f': _L, 's': 75}, {'t': '30 chỗ\r\r', 'f': _SB, 's': 75},
+              {'t': 'Miễn phí tham gia', 'f': _SB, 's': 75}]},
+]
+_tx, _ty, _tw = tbox('Mấy con AI')
+S.append(f'''<section id="tro-chuyen" class="cv talk" style="--h:5100">
+{img('nguoi1', top, 'Bốn hoạ sĩ ngồi vẽ quanh một cuộn giấy dài trên sàn', 'ppl p1')}
+{text('TRÒ CHUYỆN', 'label', top, 'p')}
+{text('giờ mình làm gì trời?', 'script', top, 'h2')}
+{stack(_tx, _ty, _tw, text('Mấy con AI', 'body ttxt', top) + chr(10) + btn('talk', (_tx + _tw / 2 - 275, 0, _tx + _tw / 2 + 275, 192), top), top)}
+{img('nguoi2', top, 'Năm người ngồi vẽ màu nước trên sàn', 'ppl p2')}
+</section>''')
+
 top = 7650
 # Ngu 19/12 23:49: thu ngắn hình nền thẻ để khoảng trống dưới nút Đăng ký chỉ còn 1/4 (đơn vị PSD)
 BLOB_H = {'blob1': 2494 - 370 + 100, 'blob2': 2520 - 352 + 100, 'blob3': 2543 - 414 + 100}  # +100: giãn dòng 1.32 (Ngu 20/12)

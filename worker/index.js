@@ -10,6 +10,7 @@ const ACTS = {
     bring: "Chúng ta sẽ đọc cùng nhau và chia sẻ về những gì mình đang đọc, nên bạn hãy mang theo cuốn sách bạn đang đọc/muốn đọc nhé." },
   ve: { cap: 20, name: "cùng vẽ", title: "Cùng Vẽ", p: "VE", price: 100000, when: "Thứ Bảy 2/1/2027", time: "10:00 – 12:00",
     bring: "Chúng ta sẽ vẽ cùng nhau, nên bạn hãy mang theo dụng cụ vẽ của mình nhé." },
+  talk: { cap: 30, name: "giờ mình làm gì trời?", title: "giờ mình làm gì trời?", p: "TC", price: 0, when: "Thứ Bảy 26/12/2026", time: "10:00 – 17:00" },
   film: { cap: 35, name: "Thốt nhiên", title: "Thốt nhiên", p: "PH", price: 0, when: "Thứ Sáu 1/1/2027", time: "18:00 – 22:00" },
 };
 // Paid registrations get a SePay payment code: prefix CC + 6 digits (set the same template in SePay).
@@ -234,10 +235,18 @@ function confirmationEmail(b) {
   const a = ACTS[b.act] || { name: b.act, title: b.act, when: "", time: "" };
   const title = a.title || a.name;
   const free = !(b.total > 0);
-  const kind = free ? "Xem phim" : "No-Phone Gathering";
+  const talk = b.act === "talk";
+  const kind = talk ? "Trò chuyện" : free ? "Xem phim" : "No-Phone Gathering";
   // Ngu 20/12 08:17
-  const subject = free ? "Chơi Chơi xác nhận chỗ xem phim Thốt Nhiên (All of a Sudden)" : `Chơi Chơi xác nhận chỗ ${title.replace(/ /g, "-")}`;
-  const text = free
+  const subject = talk ? `Chơi Chơi xác nhận chỗ Trò chuyện "${title}"` : free ? "Chơi Chơi xác nhận chỗ xem phim Thốt Nhiên (All of a Sudden)" : `Chơi Chơi xác nhận chỗ ${title.replace(/ /g, "-")}`;
+  const text = talk
+    ? `Chào ${b.name},\n\n` +
+      `Chơi Chơi đã nhận đăng ký ${b.qty} chỗ của bạn ở buổi trò chuyện ${title} cùng nhóm 11 hoạ sĩ của triển lãm Người Bình Thường.\n\n` +
+      `Mã đăng ký: ${b.code}\nNgày: ${a.when}\nGiờ: ${a.time}\nĐịa điểm: ${VENUE}\nBản đồ: ${MAP}\n` +
+      `Phí tham gia: miễn phí.\n\n` +
+      `Khi đến, bạn chỉ cần đọc tên hoặc mã đăng ký.\n` +
+      `Có gì cần hỏi, bạn cứ trả lời email này nhé.\n\nHẹn gặp bạn!\nChơi Chơi\nhttps://choichoi.space`
+    : free
     ? `Chào ${b.name},\n\n` +
       `Chơi Chơi đã nhận đăng ký ${b.qty} chỗ của bạn ở buổi chiếu phim ${title} (Soudain, 2026) của đạo diễn Ryusuke Hamaguchi.\n\n` +
       `Mã đăng ký: ${b.code}\nNgày: ${a.when}\nGiờ: ${a.time}\nĐịa điểm: ${VENUE}\nBản đồ: ${MAP}\n` +
@@ -255,6 +264,7 @@ function confirmationEmail(b) {
     .replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="color:#d9452f;text-decoration:underline">${u === MAP ? "Xem trên Google Maps" : u}</a>`)
     .split(escHtml(b.code)).join(`<b style="background-color:#f4614a;color:#ffffff;padding:2px 8px;border-radius:6px">${escHtml(b.code)}</b>`)
     .split(`No-Phone Gathering - ${escHtml(title)}`).join(`No-Phone Gathering - <i>${escHtml(title)}</i>`)
+    .split(`trò chuyện ${escHtml(title)} `).join(`trò chuyện <i>${escHtml(title)}</i> `)
     .split(`phim ${escHtml(title)} `).join(`phim <i>${escHtml(title)}</i> `)
     .replace(/\n/g, "<br>");
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"></head>

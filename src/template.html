@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://choichoi.space/">
 <link rel="icon" type="image/png" href="i/icon.png">
 <link rel="apple-touch-icon" href="i/apple-touch-icon.png">
-<meta name="claude:search" content="Trang web triển lãm tranh Người Bình Thường tại Sài Gòn, kèm buổi gặp gỡ no-phone gathering (cùng viết), buổi chiếu phim Thốt nhiên (All of a Sudden) và giới thiệu không gian sáng tạo Chơi Chơi. Người xem bấm menu để đi tới từng phần và bấm Đăng ký để mở khung đặt chỗ, xem số chỗ còn lại. Nền mặt nước vẽ tay xanh biển chuyển ngọc, chữ viết tay trắng, chữ máy đánh chữ và nút hồng đỏ.">
+<meta name="claude:search" content="Trang web triển lãm tranh Người Bình Thường tại Sài Gòn, kèm buổi trò chuyện giờ mình làm gì trời?, buổi gặp gỡ no-phone gathering (cùng viết), buổi chiếu phim Thốt nhiên (All of a Sudden) và giới thiệu không gian sáng tạo Chơi Chơi. Người xem bấm menu để đi tới từng phần và bấm Đăng ký để mở khung đặt chỗ, xem số chỗ còn lại. Nền mặt nước vẽ tay xanh biển chuyển ngọc, chữ viết tay trắng, chữ máy đánh chữ và nút hồng đỏ.">
 <style>
 /*FONTS*/
 @font-face{font-family:"Square Peg";src:url(f/squarepeg.woff2) format("woff2");font-display:swap}
@@ -44,6 +44,7 @@ a{color:inherit}
 .script{font-family:"Square Peg",cursive;line-height:1.1;white-space:nowrap;margin-top:-.2em}
 .navl{text-decoration:none;border-radius:8px}
 .navl:hover{text-decoration:underline;text-underline-offset:.2em}
+.ppl{pointer-events:none}
 .blob{opacity:.302;mix-blend-mode:multiply;pointer-events:none}
 .card .blob{height:calc(var(--bh) * var(--u))}
 .t.tease{line-height:1.45}
@@ -99,6 +100,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .cv .poster{width:100%;max-width:420px;margin:24px auto}
  .ftxt{text-align:left}
  .cv .logo2{width:210px;margin:14px auto 18px}
+ .cv .ppl{width:calc(100% + 40px);max-width:none;margin:0 -20px}
+ .cv .ppl.p1{margin-bottom:8px}.cv .ppl.p2{margin-top:28px}
+ .talk{padding-top:24px}
  .about{text-align:center;padding-bottom:64px}
  .lienhe{display:flex;justify-content:center;gap:14px;margin-top:26px}
  .cv .lienhe .pill{margin:0;min-width:128px}
@@ -244,6 +248,7 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
 {
 const ACT={
  viet:{k:'No-phone gathering',t:'cùng viết',when:'Thứ Ba 29/12/2026',time:'19:00 – 21:00',cap:20,price:100000,fee:'100K (bao gồm 01 đồ uống)',p:'VI'},
+ talk:{k:'Trò chuyện',t:'giờ mình làm gì trời?',when:'Thứ Bảy 26/12/2026',time:'10:00 – 17:00',cap:30,fee:'Miễn phí',p:'TC'},
  film:{k:'Xem phim',t:'Thốt nhiên',when:'Thứ Sáu 1/1/2027',time:'18:00 – 22:00',cap:35,fee:'Miễn phí, donation-based',p:'PH'}
 };
 const KEY='nbt-dangky-v1';
