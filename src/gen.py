@@ -158,7 +158,7 @@ T += [
     {'name': 'Mấy con AI', 'x': 1120, 'y': top + 1800, 'w': 1840, 'rot': 0.0, 'j': 2,
      'runs': [{'t': 'Mấy con AI chẳng mấy chốc sẽ tiến hoá thành siêu AI và làm hết việc của loài người. '
                     'Lúc ấy - tức là khoảng sang năm - chúng ta sẽ làm gì? Nhóm 11 hoạ sĩ của triển lãm '
-                    '"Người Bình Thường" sẽ cùng thảo luận xoay quanh chủ đề này, và mở rộng trò chuyện cùng khán giả.\r\r', 'f': _R, 's': 75},
+                    '"Người Bình Thường" sẽ cùng thảo luận xoay quanh chủ đề này, và mở rộng trò chuyện cùng khán giả.\r\r', 'f': _L, 's': 75},
               {'t': 'Thời gian\r', 'f': _L, 's': 75}, {'t': '10:00 - 17:00\r26/12/2026\r\r', 'f': _SB, 's': 75},
               {'t': 'Số lượng tối đa:\r', 'f': _L, 's': 75}, {'t': '30 chỗ\r\r', 'f': _SB, 's': 75},
               {'t': 'Miễn phí tham gia', 'f': _SB, 's': 75}]},
