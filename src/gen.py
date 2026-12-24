@@ -116,7 +116,16 @@ def btn(act, bb, top):
 
 S = []
 top = 0
-nav = [('Giới thiệu', 'gioi-thieu'), ('Triển lãm', 'trien-lam'), ('Gặp gỡ', 'gap-go'), ('Xem Phim', 'xem-phim'), ('Về Chơi Chơi', 've-choi-choi')]
+# Ngu 24/12: bỏ "Giới thiệu", thêm "Trò chuyện", "Gặp gỡ" đổi thành "Sự kiện" (mỗi chữ mới đứng ở chỗ chữ cũ trong PSD)
+_navnew = {'Giới thiệu': 'Triển lãm', 'Triển lãm': 'Trò chuyện', 'Gặp gỡ': 'Sự kiện'}
+_navT = [t for t in T if t['name'].strip() in ('Giới thiệu', 'Triển lãm', 'Gặp gỡ', 'Xem Phim', 'Về Chơi Chơi')]
+for _t in _navT:
+    _t['name'] = 'NAV ' + _t['name'].strip()
+for _t in _navT:
+    _o = _t['name'][4:]
+    if _o in _navnew:
+        _t['runs'] = [dict(_t['runs'][0], t=_navnew[_o])]
+nav = [('NAV Giới thiệu', 'trien-lam'), ('NAV Triển lãm', 'tro-chuyen'), ('NAV Gặp gỡ', 'gap-go'), ('NAV Xem Phim', 'xem-phim'), ('NAV Về Chơi Chơi', 've-choi-choi')]
 lx0, ly0, lx1, ly1 = B['logo']
 S.append(f'''<header id="top" class="cv hero" style="--h:3100">
 <div class="hcanvas">
