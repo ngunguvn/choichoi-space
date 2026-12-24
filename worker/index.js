@@ -10,7 +10,7 @@ const ACTS = {
     bring: "Chúng ta sẽ đọc cùng nhau và chia sẻ về những gì mình đang đọc, nên bạn hãy mang theo cuốn sách bạn đang đọc/muốn đọc nhé." },
   ve: { cap: 20, name: "cùng vẽ", title: "Cùng Vẽ", p: "VE", price: 100000, when: "Thứ Bảy 2/1/2027", time: "10:00 – 12:00",
     bring: "Chúng ta sẽ vẽ cùng nhau, nên bạn hãy mang theo dụng cụ vẽ của mình nhé." },
-  talk: { cap: 30, name: "giờ mình làm gì trời?", title: "giờ mình làm gì trời?", p: "TC", price: 0, when: "Thứ Bảy 26/12/2026", time: "10:00 – 17:00" },
+  talk: { cap: 30, name: "giờ mình làm gì trời?", title: "giờ mình làm gì trời?", p: "TC", price: 0, when: "Thứ Bảy 26/12/2026", time: "14:30 – 16:30" },
   film: { cap: 35, name: "Thốt nhiên", title: "Thốt nhiên", p: "PH", price: 0, when: "Thứ Sáu 1/1/2027", time: "18:00 – 22:00" },
 };
 // Paid registrations get a SePay payment code: prefix CC + 6 digits (set the same template in SePay).
