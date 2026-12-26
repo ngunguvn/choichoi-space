@@ -53,7 +53,7 @@ a{color:inherit}
 .blob{opacity:.302;mix-blend-mode:multiply;pointer-events:none}
 .card .blob{height:calc(var(--bh) * var(--u))}
 .t.tease{line-height:1.45}
-#trien-lam h2.script,#tro-chuyen h2.script,#gap-go h2.script,#xem-phim h2.script{color:var(--red)} /* Ngu 20/12: tựa lớn màu cam như logo */
+#tro-chuyen h2.script,#gap-go h2.script,#xem-phim h2.script{color:var(--red)} /* Ngu 20/12: tựa lớn màu cam như logo */
 br.bm{display:none}
 @media (max-width:760px){br.bd{display:none}br.bm{display:inline}}
 .pill{height:calc(var(--h) * var(--u));border-radius:0;background:url(i/btn-viet.webp) center/100% 100% no-repeat;color:#fff;border:0;font:400 calc(75 * var(--u))/1 "Cascadia",monospace;display:flex;align-items:center;justify-content:center;text-decoration:none}
@@ -90,6 +90,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .cv .small{font-size:15px;margin-bottom:12px;text-align:center;white-space:nowrap}
  .cv .small br{display:none}
  .intro{display:flex;flex-direction:column}
+ .cv.intro .info{margin-top:30px}
  .ind{width:2.5em}
  .artists{display:block;margin:36px 0 0}
  .deco{width:62%;max-width:260px;margin:0 auto 10px}
@@ -197,23 +198,18 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
 <a class="im logo" href="#top" style="--x:266;--y:169;--w:637"><img src="i/logoc.webp" alt="Chơi Chơi" width="637" height="282"></a>
 </div>
 <nav class="nav" aria-label="Các phần của trang">
-<a class="t navl a-center" style="--x:921;--y:267;--w:534;--fs:75.0" href="#trien-lam">Triển lãm</a><a class="t navl a-center" style="--x:1433;--y:210;--w:534;--fs:75.0" href="#tro-chuyen">Trò chuyện</a><a class="t navl a-center" style="--x:1871;--y:306;--w:534;--fs:75.0" href="#gap-go">Sự kiện</a><a class="t navl a-center" style="--x:2286;--y:220;--w:534;--fs:75.0" href="#xem-phim">Xem Phim</a><a class="t navl a-center" style="--x:3179;--y:290;--w:742;--fs:75.0" href="#ve-choi-choi">Về Chơi Chơi</a>
+<a class="t navl a-center" style="--x:921;--y:267;--w:534;--fs:75.0" href="#gioi-thieu">Triển lãm</a><a class="t navl a-center" style="--x:1433;--y:210;--w:534;--fs:75.0" href="#tro-chuyen">Trò chuyện</a><a class="t navl a-center" style="--x:1871;--y:306;--w:534;--fs:75.0" href="#gap-go">Sự kiện</a><a class="t navl a-center" style="--x:2286;--y:220;--w:534;--fs:75.0" href="#xem-phim">Xem Phim</a><a class="t navl a-center" style="--x:3179;--y:290;--w:742;--fs:75.0" href="#ve-choi-choi">Về Chơi Chơi</a>
 </nav>
 </header>
-<section id="gioi-thieu" class="cv intro" style="--h:1720">
+<section id="gioi-thieu" class="cv intro" style="--h:1450">
 <div class="t body para a-left" style="--x:432;--y:59;--w:2277;--fs:75.0"><span class="l"><i class="ind"></i>Triển lãm nhỏ này là nỗ lực phi thường của một nhóm người bình thường để sống cho đã cái nư.</span></div>
+<div class="stk expoinfo" style="--x:942;--y:380;--w:1416">
+<div class="t body info a-center" style="--x:1330;--y:3270;--w:1416;--fs:75.0"><span class="l">Giờ mở cửa<br></span><span class="b">10:00 - 17:00<br></span><br><span class="l">Thời gian<br></span><span class="b">26/12/2026 - 3/1/2027<br></span><br><span class="l">Địa điểm:<br></span><span class="b">TIPSY ART<br>Lầu 2, Số 6B Nguyễn Cảnh Chân,<br>P. Cầu Ông Lãnh, Tp. HCM</span></div>
+<span class="pill free" style="--x:1544;--y:4291;--w:963;--h:190">Vào cửa miễn phí</span>
+</div>
 <div class="stk artists al" style="--x:2919;--y:59;--w:888">
 <div class="t body small a-left" style="--x:2919;--y:170;--w:701;--fs:83.3"><span class="l it">Nhóm hoạ sĩ <br>tham gia <br>triển lãm:</span></div>
 <div class="t art a-left" style="--x:2920;--y:568;--w:888;--fs:91.7">Hải Dương<br>Nha Đam<br>Daila Vân<br>Khánh Linh <br>Trang Nguyễn<br>Xanh Biếc<br>Thuỳ Dương<br>Nam Phương<br>Phương Thảo<br>Hồ An <br>Bút Chì</div>
-</div>
-</section>
-<section id="trien-lam" class="cv expo" style="--h:2490">
-<img class="im deco" src="i/supplies.webp" alt="Bút chì màu và hộp màu nước" style="--x:1754;--y:37;--w:837" width="837" height="465" loading="lazy" decoding="async">
-<p class="t label a-center" style="--x:1370;--y:584;--w:1236;--fs:107.7">TRIỂN LÃM TRANH</p>
-<h2 class="t script a-center" style="--x:777;--y:751;--w:2513;--fs:496.3;--r:-1.14deg">người bình thường</h2>
-<div class="stk" style="--x:1330;--y:1210;--w:1416">
-<div class="t body info a-center" style="--x:1330;--y:1210;--w:1416;--fs:75.0"><span class="l">Giờ mở cửa<br></span><span class="b">10:00 - 17:00<br></span><br><span class="l">Thời gian<br></span><span class="b">26/12/2026 - 3/1/2027<br></span><br><span class="l">Địa điểm:<br></span><span class="b">TIPSY ART<br>Lầu 2, Số 6B Nguyễn Cảnh Chân,<br>P. Cầu Ông Lãnh, Tp. HCM</span></div>
-<span class="pill free" style="--x:1544;--y:2231;--w:963;--h:190">Vào cửa miễn phí</span>
 </div>
 </section>
 <section id="tro-chuyen" class="cv talk" style="--h:5100">

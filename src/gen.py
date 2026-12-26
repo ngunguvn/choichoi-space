@@ -129,7 +129,7 @@ for _t in _navT:
     _o = _t['name'][4:]
     if _o in _navnew:
         _t['runs'] = [dict(_t['runs'][0], t=_navnew[_o])]
-nav = [('NAV Giới thiệu', 'trien-lam'), ('NAV Triển lãm', 'tro-chuyen'), ('NAV Gặp gỡ', 'gap-go'), ('NAV Xem Phim', 'xem-phim'), ('NAV Về Chơi Chơi', 've-choi-choi')]
+nav = [('NAV Giới thiệu', 'gioi-thieu'), ('NAV Triển lãm', 'tro-chuyen'), ('NAV Gặp gỡ', 'gap-go'), ('NAV Xem Phim', 'xem-phim'), ('NAV Về Chơi Chơi', 've-choi-choi')]
 lx0, ly0, lx1, ly1 = B['logo']
 S.append(f'''<header id="top" class="cv hero" style="--h:3100">
 <div class="hcanvas">
@@ -145,18 +145,14 @@ S.append(f'''<header id="top" class="cv hero" style="--h:3100">
 </header>''')
 
 top = 3100
-S.append(f'''<section id="gioi-thieu" class="cv intro" style="--h:1720">
+# Ngu 26/12: thông tin triển lãm dời lên ô trống dưới câu giới thiệu; bỏ hẳn phần Triển lãm bên dưới
+_ix, _iy, _iw = tbox('Giờ mở cửa')
+S.append(f'''<section id="gioi-thieu" class="cv intro" style="--h:1450">
 {text('Người bình thường thường', 'body para', top)}
+{stack(1650 - _iw / 2, 3480, _iw, text('Giờ mở cửa', 'body info', top) + chr(10) + f'<span class="pill free" {pillbox(B["pill"], top)}>Vào cửa miễn phí</span>', top, 'expoinfo')}
 {stack(2919, 3100 + 59, 888, text('Nhóm hoạ sĩ', 'body small', top).replace('<br>', ' <br>') + chr(10) + text('Hải Dương', 'art', top), top, 'artists al')}
 </section>''')
 
-top = 5160
-S.append(f'''<section id="trien-lam" class="cv expo" style="--h:2490">
-{img('supplies', top, 'Bút chì màu và hộp màu nước', 'deco')}
-{text('TRIỂN LÃM TRANH', 'label', top, 'p')}
-{text('người bình thường', 'script', top, 'h2')}
-{stack(*tbox('Giờ mở cửa'), text('Giờ mở cửa', 'body info', top) + chr(10) + f'<span class="pill free" {pillbox(B["pill"], top)}>Vào cửa miễn phí</span>', top)}
-</section>''')
 
 # Ngu 24/12: phần Trò chuyện "giờ mình làm gì trời?" giữa Triển lãm và Gặp gỡ (theo hình Ngu gửi, hình người lấy từ nguoi1.psd / nguoi2.psd)
 top = 30000  # không có trong PSD gốc: toạ độ riêng, đơn vị PSD tính từ đầu phần này
