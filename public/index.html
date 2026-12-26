@@ -326,7 +326,7 @@ td.act button{font:13px "Cascadia",monospace;color:#fff;background:transparent;b
 {
 const ACT={
  viet:{k:'No-phone gathering',t:'cùng viết',when:'Thứ Ba 29/12/2026',time:'19:00 – 21:00',cap:20,price:100000,fee:'100K (bao gồm 01 đồ uống)',p:'VI'},
- talk:{k:'Trò chuyện',t:'giờ mình làm gì trời?',when:'Thứ Bảy 26/12/2026',time:'14:30 – 16:30',cap:30,fee:'Miễn phí',p:'TC'},
+ talk:{k:'Trò chuyện',t:'giờ mình làm gì trời?',when:'Thứ Bảy 26/12/2026',time:'14:30 – 16:30',cap:30,fee:'Miễn phí',p:'TC',closed:'Đã diễn ra'},
  film:{k:'Xem phim',t:'Thốt nhiên',when:'Thứ Sáu 1/1/2027',time:'18:00 – 22:00',cap:35,fee:'Miễn phí, donation-based',p:'PH'}
 };
 const KEY='nbt-dangky-v1';
@@ -347,7 +347,7 @@ const left=a=>Math.max(0,ACT[a].cap-taken(a));
 const fmt=ts=>{const d=new Date(ts);const p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`};
 
 function syncButtons(){
- document.querySelectorAll('.reg').forEach(b=>{const l=left(b.dataset.act);b.disabled=l<=0;b.textContent=l<=0?'Hết chỗ':'Đăng ký'});
+ document.querySelectorAll('.reg').forEach(b=>{const l=left(b.dataset.act),c=ACT[b.dataset.act]?.closed;b.disabled=!!c||l<=0;b.textContent=c||(l<=0?'Hết chỗ':'Đăng ký')});
 }
 
 
