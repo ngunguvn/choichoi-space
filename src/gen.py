@@ -55,6 +55,10 @@ for _old, _new in [('bằng nghề vẽ tranh', 'bằng việc vẽ tranh')]:
         for _r in _t['runs']:
             _n += _r['t'].count(_old); _r['t'] = _r['t'].replace(_old, _new)
     assert _n == 1, (_old, _n)
+# Ngu 26/12: cả đoạn giới thiệu chỉ còn một câu
+for _t in T:
+    if _t['name'].strip().startswith('Người bình thường thường'):
+        _t['runs'] = [dict(_t['runs'][0], t='\t' * 10 + 'Triển lãm nhỏ này là nỗ lực phi thường của một nhóm người bình thường để sống cho đã cái nư.')]
 def find(prefix, bbox_y=None):
     c = [t for t in T if t['name'].strip().startswith(prefix)]
     if bbox_y is not None: c = [t for t in c if t['bbox'][1] == bbox_y]
